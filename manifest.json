@@ -1,0 +1,9 @@
+{
+  "name": "IsloTÉ — El Reino de las Infusiones",
+  "short_name": "IsloTÉ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#111915",
+  "theme_color": "#111915",
+  "orientation": "portrait"
+}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IsloTÉ App</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/app.css" />
+  <!-- Librería ligera para escaneo QR con cámara en navegador -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra superior fija -->
+    <header class="top-hud">
+      <div class="brand">
+        <span class="brand-leaf">🌿</span>
+        <h1>IsloTÉ</h1>
+      </div>
+      <div class="hud-stats">
+        <div class="hud-pill" title="Hojas de oro">
+          <span>🪙</span>
+          <strong id="hud-coins">50</strong>
+        </div>
+        <div class="hud-pill" title="Progreso Camino QR">
+          <span>📜</span>
+          <strong id="hud-qr-progress">0/8</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenedor principal de pantallas -->
+    <main class="app-content">
+      <!-- PESTAÑA 1: MASCOTA VIRTUAL -->
+      <section id="view-pet" class="view active">
+        <div class="pet-stage">
+          <div class="pet-aura"></div>
+          <!-- Capas de la mascota: sustituye el SVG por <img src="assets/gato_base.png"> cuando tengas tus dibujos -->
+          <div class="pet-layers">
+            <div id="pet-base-layer" class="layer">
+              <svg viewBox="0 0 200 200" class="cat-svg" aria-label="Gato de IsloTÉ">
+                <polygon points="45,75 60,25 90,60" fill="#2d3138" />
+                <polygon points="155,75 140,25 110,60" fill="#2d3138" />
+                <polygon points="55,68 63,36 82,58" fill="#c98a9e" />
+                <polygon points="145,68 137,36 118,58" fill="#c98a9e" />
+                <ellipse cx="100" cy="115" rx="62" ry="56" fill="#2d3138" />
+                <circle cx="77" cy="105" r="9" fill="#d4af37" />
+                <circle cx="123" cy="105" r="9" fill="#d4af37" />
+                <circle cx="77" cy="105" r="4" fill="#111" />
+                <circle cx="123" cy="105" r="4" fill="#111" />
+                <polygon points="95,120 105,120 100,126" fill="#e5989b" />
+                <path d="M90,130 Q100,138 110,130" stroke="#f3efe6" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div id="pet-outfit-layer" class="layer"></div>
+          </div>
+          <p id="pet-mood-text" class="pet-mood">Tu compañero botánico ronronea tranquilo.</p>
+        </div>
+
+        <!-- Métricas de cuidado -->
+        <div class="care-metrics">
+          <div class="metric">
+            <div class="metric-head"><span>🍵 Infusión</span><span id="val-hunger">75%</span></div>
+            <div class="progress-track"><div id="bar-hunger" class="progress-fill green" style="width: 75%"></div></div>
+          </div>
+          <div class="metric">
+            <div class="metric-head"><span>🌙 Energía</span><span id="val-energy">80%</span></div>
+            <div class="progress-track"><div id="bar-energy" class="progress-fill gold" style="width: 80%"></div></div>
+          </div>
+          <div class="metric">
+            <div class="metric-head"><span>✨ Ánimo</span><span id="val-happiness">70%</span></div>
+            <div class="progress-track"><div id="bar-happiness" class="progress-fill purple" style="width: 70%"></div></div>
+          </div>
+        </div>
+
+        <!-- Botones de cuidado -->
+        <div class="care-actions">
+          <button class="action-btn" data-care="feed">🍵 Dar infusión</button>
+          <button class="action-btn" data-care="rest">💤 Descansar</button>
+          <button class="action-btn" data-care="pet">🐾 Acariciar</button>
+        </div>
+
+        <!-- Armario de Outfits -->
+        <div class="card-block">
+          <div class="block-header">
+            <h2>Armario Botánico</h2>
+            <span class="hint">Desbloquea prendas en el Camino QR</span>
+          </div>
+          <div id="wardrobe-grid" class="wardrobe-grid"></div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 2: MINIJUEGOS -->
+      <section id="view-games" class="view">
+        <div class="section-intro">
+          <h2>Jardín de Pruebas</h2>
+          <p>Juega junto a tu gato para ganar monedas y mantener alto su ánimo.</p>
+        </div>
+        <div id="games-grid" class="games-grid"></div>
+      </section>
+
+      <!-- PESTAÑA 3: CAMINO QR (1 -> 8) -->
+      <section id="view-qr" class="view">
+        <div class="section-intro">
+          <h2>Camino de las 8 Infusiones</h2>
+          <p>Escanea cualquier código QR de IsloTÉ para avanzar paso a paso hasta la Cima.</p>
+        </div>
+
+        <div class="qr-controls">
+          <button id="btn-scan-camera" class="primary-btn">📷 Escanear QR con cámara</button>
+          <button id="btn-simulate-qr" class="secondary-btn" title="Atajo rápido para pruebas y exposición">⚡ Simular escaneo (Demo)</button>
+        </div>
+
+        <div id="qr-scanner-panel" class="scanner-panel hidden">
+          <div id="qr-reader-box"></div>
+          <button id="btn-close-scanner" class="secondary-btn">Cerrar cámara</button>
+        </div>
+
+        <div id="qr-steps-list" class="qr-steps-list"></div>
+      </section>
+
+      <!-- PESTAÑA 4: ORÁCULO (CHATBOT DIFY) -->
+      <section id="view-oracle" class="view">
+        <div class="oracle-header">
+          <div id="guardian-stage" class="guardian-avatar state-idle">
+            <span>🧙‍♀️</span>
+          </div>
+          <div>
+            <h2>La Guardiana del Invernadero</h2>
+            <p id="guardian-status" class="guardian-status">En reposo · Consulta tus dolencias o pide consejo</p>
+          </div>
+        </div>
+
+        <div id="oracle-messages" class="oracle-messages">
+          <div class="msg bot">
+            Bienvenido a mi invernadero. Dime qué malestar te aqueja o qué remedio buscas en IsloTÉ.
+          </div>
+        </div>
+
+        <form id="oracle-form" class="oracle-form">
+          <input id="oracle-input" type="text" placeholder="Escribe tu consulta..." autocomplete="off" required />
+          <button type="submit" class="primary-btn">Enviar</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Navegación inferior -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-target="view-pet">
+        <span class="nav-icon">🐱</span>
+        <span>Mascota</span>
+      </button>
+      <button class="nav-btn" data-target="view-games">
+        <span class="nav-icon">🎮</span>
+        <span>Juegos</span>
+      </button>
+      <button class="nav-btn" data-target="view-qr">
+        <span class="nav-icon">📷</span>
+        <span>Camino QR</span>
+      </button>
+      <button class="nav-btn" data-target="view-oracle">
+        <span class="nav-icon">🔮</span>
+        <span>Oráculo</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal para jugar minijuegos -->
+  <div id="game-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="game-modal-title">Minijuego</h3>
+        <button id="btn-close-game" class="icon-close">✕</button>
+      </div>
+      <div id="game-canvas-area" class="game-canvas-area"></div>
+    </div>
+  </div>
+
+  <!-- Notificación flotante -->
+  <div id="app-toast" class="toast hidden"></div>
+
+  <script src="js/state.js"></script>
+  <script src="js/pet.js"></script>
+  <script src="js/qr-path.js"></script>
+  <script src="js/minigames.js"></script>
+  <script src="js/oracle.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
