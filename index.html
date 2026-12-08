@@ -175,7 +175,33 @@
       <div id="game-canvas-area" class="game-canvas-area"></div>
     </div>
   </div>
+<!-- PANTALLA DE DESCARGA / INSTALACIÓN AL ABRIR EL ENLACE -->
+<div id="install-gate" class="install-gate hidden">
+  <div class="install-card">
+    <div class="install-badge">🌿</div>
+    <h2>Descarga la App de IsloTÉ</h2>
+    <p>Instálala en tu móvil para cuidar a tu gato, escanear los códigos QR de las infusiones y jugar a pantalla completa.</p>
 
+    <button id="btn-install-now" class="primary-btn install-main-btn">
+      📲 Descargar e Instalar App
+    </button>
+
+    <!-- Guía automática para iPhone / iPad -->
+    <div id="ios-install-guide" class="install-steps hidden">
+      <strong>Cómo instalar en iPhone:</strong>
+      <p>1. Pulsa el icono <b>Compartir</b> (cuadrado con flecha arriba) en la barra de Safari.</p>
+      <p>2. Selecciona <b>"Añadir a pantalla de inicio"</b>.</p>
+    </div>
+
+    <!-- Guía de respaldo si Chrome tarda en activar el prompt -->
+    <div id="fallback-install-guide" class="install-steps hidden">
+      <strong>Instalación rápida:</strong>
+      <p>Pulsa el menú <b>⋮</b> arriba a la derecha en tu navegador y elige <b>"Instalar aplicación"</b> o <b>"Añadir a pantalla de inicio"</b>.</p>
+    </div>
+
+    <button id="btn-skip-install" class="skip-link">Continuar en el navegador sin instalar</button>
+  </div>
+</div>
   <!-- Notificación flotante -->
   <div id="app-toast" class="toast hidden"></div>
 
@@ -184,6 +210,7 @@
   <script src="js/qr-path.js"></script>
   <script src="js/minigames.js"></script>
   <script src="js/oracle.js"></script>
+  <script src="js/install.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

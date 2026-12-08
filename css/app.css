@@ -497,3 +497,84 @@ body {
   z-index: 60;
   box-shadow: 0 4px 14px rgba(0,0,0,0.5);
 }
+/* Pantalla de Descarga / Instalación */
+.install-gate {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, #1f3027 0%, #090e0b 90%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.install-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-panel);
+  border: 1px solid var(--gold);
+  border-radius: 22px;
+  padding: 28px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+}
+
+.install-badge {
+  width: 74px;
+  height: 74px;
+  margin: 0 auto;
+  border-radius: 20px;
+  background: var(--bg-card);
+  border: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+}
+
+.install-card h2 {
+  color: var(--gold);
+  font-size: 1.35rem;
+}
+
+.install-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.install-main-btn {
+  padding: 14px 16px;
+  font-size: 1rem;
+  margin-top: 4px;
+}
+
+.install-steps {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: left;
+  font-size: 0.84rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.install-steps strong {
+  color: var(--gold);
+}
+
+.skip-link {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  text-decoration: underline;
+  font-size: 0.8rem;
+  cursor: pointer;
+  margin-top: 4px;
+}

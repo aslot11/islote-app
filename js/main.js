@@ -32,4 +32,10 @@ document.addEventListener("DOMContentLoaded", () => {
   QrPathModule.init();
   MinigamesModule.init();
   OracleModule.init();
+  window.updateHUD();
+  InstallModule.init();
+  PetModule.init();
+  QrPathModule.init();
+  MinigamesModule.init();
+  OracleModule.init();
 });
