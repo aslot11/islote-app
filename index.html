@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>IsloTÉ App</title>
+  <title>IsloTÉ — El Reino de las Infusiones</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/app.css" />
-  <!-- Librería ligera para escaneo QR con cámara en navegador -->
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
 </head>
 <body>
@@ -15,7 +17,10 @@
     <header class="top-hud">
       <div class="brand">
         <span class="brand-leaf">🌿</span>
-        <h1>IsloTÉ</h1>
+        <div>
+          <h1>ISLOTÉ</h1>
+          <span class="brand-sub">HERBOLARIO & COMPENDIO</span>
+        </div>
       </div>
       <div class="hud-stats">
         <div class="hud-pill" title="Hojas de oro">
@@ -26,6 +31,9 @@
           <span>📜</span>
           <strong id="hud-qr-progress">0/8</strong>
         </div>
+        <button id="btn-toggle-sound" class="hud-icon-btn" title="Activar o silenciar sonido" aria-label="Sonido">
+          🔊
+        </button>
       </div>
     </header>
 
@@ -34,26 +42,15 @@
       <!-- PESTAÑA 1: MASCOTA VIRTUAL -->
       <section id="view-pet" class="view active">
         <div class="pet-stage">
-          <div class="pet-aura"></div>
-          <!-- Capas de la mascota: sustituye el SVG por <img src="assets/gato_base.png"> cuando tengas tus dibujos -->
-          <div class="pet-layers">
-            <div id="pet-base-layer" class="layer">
-              <svg viewBox="0 0 200 200" class="cat-svg" aria-label="Gato de IsloTÉ">
-                <polygon points="45,75 60,25 90,60" fill="#2d3138" />
-                <polygon points="155,75 140,25 110,60" fill="#2d3138" />
-                <polygon points="55,68 63,36 82,58" fill="#c98a9e" />
-                <polygon points="145,68 137,36 118,58" fill="#c98a9e" />
-                <ellipse cx="100" cy="115" rx="62" ry="56" fill="#2d3138" />
-                <circle cx="77" cy="105" r="9" fill="#d4af37" />
-                <circle cx="123" cy="105" r="9" fill="#d4af37" />
-                <circle cx="77" cy="105" r="4" fill="#111" />
-                <circle cx="123" cy="105" r="4" fill="#111" />
-                <polygon points="95,120 105,120 100,126" fill="#e5989b" />
-                <path d="M90,130 Q100,138 110,130" stroke="#f3efe6" stroke-width="2.5" fill="none" stroke-linecap="round" />
-              </svg>
-            </div>
+          <div class="pet-frame-corner tl"></div>
+          <div class="pet-frame-corner br"></div>
+          <span class="stage-kicker">COMPAÑERO DEL INVERNADERO</span>
+
+          <div class="pet-layers" id="pet-stage-box">
+            <div id="pet-base-layer" class="layer"></div>
             <div id="pet-outfit-layer" class="layer"></div>
           </div>
+
           <p id="pet-mood-text" class="pet-mood">Tu compañero botánico ronronea tranquilo.</p>
         </div>
 
@@ -75,7 +72,7 @@
 
         <!-- Botones de cuidado -->
         <div class="care-actions">
-          <button class="action-btn" data-care="feed">🍵 Dar infusión</button>
+          <button class="action-btn" data-care="feed">🍵 Infusión</button>
           <button class="action-btn" data-care="rest">💤 Descansar</button>
           <button class="action-btn" data-care="pet">🐾 Acariciar</button>
         </div>
@@ -93,8 +90,9 @@
       <!-- PESTAÑA 2: MINIJUEGOS -->
       <section id="view-games" class="view">
         <div class="section-intro">
+          <span class="stage-kicker">PRUEBAS DE ALQUIMIA</span>
           <h2>Jardín de Pruebas</h2>
-          <p>Juega junto a tu gato para ganar monedas y mantener alto su ánimo.</p>
+          <p>Juega junto a tu gato para ganar hojas de oro y mantener alto su ánimo.</p>
         </div>
         <div id="games-grid" class="games-grid"></div>
       </section>
@@ -102,18 +100,19 @@
       <!-- PESTAÑA 3: CAMINO QR (1 -> 8) -->
       <section id="view-qr" class="view">
         <div class="section-intro">
+          <span class="stage-kicker">SENDERO DE LAS DOS HERMANAS</span>
           <h2>Camino de las 8 Infusiones</h2>
-          <p>Escanea cualquier código QR de IsloTÉ para avanzar paso a paso hasta la Cima.</p>
+          <p>Escanea cualquier código QR de IsloTÉ para revelar propiedades y prendas hasta alcanzar la Cima.</p>
         </div>
 
         <div class="qr-controls">
-          <button id="btn-scan-camera" class="primary-btn">📷 Escanear QR con cámara</button>
-          <button id="btn-simulate-qr" class="secondary-btn" title="Atajo rápido para pruebas y exposición">⚡ Simular escaneo (Demo)</button>
+          <button id="btn-scan-camera" class="primary-btn">📷 Escanear QR</button>
+          <button id="btn-simulate-qr" class="secondary-btn" title="Atajo rápido para pruebas y exposición">⚡ Simular QR (Demo)</button>
         </div>
 
         <div id="qr-scanner-panel" class="scanner-panel hidden">
           <div id="qr-reader-box"></div>
-          <button id="btn-close-scanner" class="secondary-btn">Cerrar cámara</button>
+          <button id="btn-close-scanner" class="secondary-btn" style="margin-top:8px;">Cerrar cámara</button>
         </div>
 
         <div id="qr-steps-list" class="qr-steps-list"></div>
@@ -123,9 +122,12 @@
       <section id="view-oracle" class="view">
         <div class="oracle-header">
           <div id="guardian-stage" class="guardian-avatar state-idle">
-            <span>🧙‍♀️</span>
+            <img id="guardian-img" src="assets/oracle/guardiana_idle.png" alt="La Guardiana"
+                 onerror="this.style.display='none'; document.getElementById('guardian-fallback').style.display='flex';" />
+            <span id="guardian-fallback" class="guardian-fallback">🧙‍♀️</span>
           </div>
           <div>
+            <span class="stage-kicker">ORÁCULO BOTÁNICO</span>
             <h2>La Guardiana del Invernadero</h2>
             <p id="guardian-status" class="guardian-status">En reposo · Consulta tus dolencias o pide consejo</p>
           </div>
@@ -175,36 +177,38 @@
       <div id="game-canvas-area" class="game-canvas-area"></div>
     </div>
   </div>
-<!-- PANTALLA DE DESCARGA / INSTALACIÓN AL ABRIR EL ENLACE -->
-<div id="install-gate" class="install-gate hidden">
-  <div class="install-card">
-    <div class="install-badge">🌿</div>
-    <h2>Descarga la App de IsloTÉ</h2>
-    <p>Instálala en tu móvil para cuidar a tu gato, escanear los códigos QR de las infusiones y jugar a pantalla completa.</p>
 
-    <button id="btn-install-now" class="primary-btn install-main-btn">
-      📲 Descargar e Instalar App
-    </button>
+  <!-- PANTALLA DE DESCARGA / INSTALACIÓN AL ABRIR EL ENLACE -->
+  <div id="install-gate" class="install-gate hidden">
+    <div class="install-card">
+      <div class="install-badge">🌿</div>
+      <span class="stage-kicker">EDICIÓN MÓVIL</span>
+      <h2>Descarga la App de IsloTÉ</h2>
+      <p>Instálala en tu móvil para cuidar a tu gato, escanear los códigos QR de las infusiones y jugar a pantalla completa.</p>
 
-    <!-- Guía automática para iPhone / iPad -->
-    <div id="ios-install-guide" class="install-steps hidden">
-      <strong>Cómo instalar en iPhone:</strong>
-      <p>1. Pulsa el icono <b>Compartir</b> (cuadrado con flecha arriba) en la barra de Safari.</p>
-      <p>2. Selecciona <b>"Añadir a pantalla de inicio"</b>.</p>
+      <button id="btn-install-now" class="primary-btn install-main-btn">
+        📲 Descargar e Instalar App
+      </button>
+
+      <div id="ios-install-guide" class="install-steps hidden">
+        <strong>Cómo instalar en iPhone:</strong>
+        <p>1. Pulsa el icono <b>Compartir</b> en la barra inferior de Safari.</p>
+        <p>2. Selecciona <b>"Añadir a pantalla de inicio"</b>.</p>
+      </div>
+
+      <div id="fallback-install-guide" class="install-steps hidden">
+        <strong>Instalación rápida:</strong>
+        <p>Pulsa el menú <b>⋮</b> arriba a la derecha en Chrome y elige <b>"Instalar aplicación"</b>.</p>
+      </div>
+
+      <button id="btn-skip-install" class="skip-link">Continuar en el navegador sin instalar</button>
     </div>
-
-    <!-- Guía de respaldo si Chrome tarda en activar el prompt -->
-    <div id="fallback-install-guide" class="install-steps hidden">
-      <strong>Instalación rápida:</strong>
-      <p>Pulsa el menú <b>⋮</b> arriba a la derecha en tu navegador y elige <b>"Instalar aplicación"</b> o <b>"Añadir a pantalla de inicio"</b>.</p>
-    </div>
-
-    <button id="btn-skip-install" class="skip-link">Continuar en el navegador sin instalar</button>
   </div>
-</div>
+
   <!-- Notificación flotante -->
   <div id="app-toast" class="toast hidden"></div>
 
+  <script src="js/audio.js"></script>
   <script src="js/state.js"></script>
   <script src="js/pet.js"></script>
   <script src="js/qr-path.js"></script>

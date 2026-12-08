@@ -1,13 +1,13 @@
 window.IsloteData = {
   OUTFITS: [
-    { id: "none", name: "Natural", icon: "🐾", unlockStep: 0 },
-    { id: "hat_leaf", name: "Boina de Hoja", icon: "🍃", unlockStep: 1 },
-    { id: "scarf_gold", name: "Bufanda Solar", icon: "🧣", unlockStep: 2 },
-    { id: "glasses_bot", name: "Lentes Alquimista", icon: "👓", unlockStep: 3 },
-    { id: "crown_flower", name: "Corona Silvestre", icon: "🌸", unlockStep: 4 },
-    { id: "cloak_mist", name: "Capa de Niebla", icon: "🧥", unlockStep: 5 },
-    { id: "amulet_te", name: "Amuleto IsloTÉ", icon: "🔮", unlockStep: 6 },
-    { id: "hat_witch", name: "Sombrero Guardiana", icon: "🎩", unlockStep: 7 }
+    { id: "none", name: "Natural", icon: "🐾", asset: null, unlockStep: 0 },
+    { id: "hat_leaf", name: "Boina Hoja", icon: "🍃", asset: "assets/outfits/hat_leaf.png", unlockStep: 1 },
+    { id: "scarf_gold", name: "Bufanda Solar", icon: "🧣", asset: "assets/outfits/scarf_gold.png", unlockStep: 2 },
+    { id: "glasses_bot", name: "Lentes Alquim.", icon: "👓", asset: "assets/outfits/glasses_bot.png", unlockStep: 3 },
+    { id: "crown_flower", name: "Corona Silvestre", icon: "🌸", asset: "assets/outfits/crown_flower.png", unlockStep: 4 },
+    { id: "cloak_mist", name: "Capa Niebla", icon: "🧥", asset: "assets/outfits/cloak_mist.png", unlockStep: 5 },
+    { id: "amulet_te", name: "Amuleto IsloTÉ", icon: "🔮", asset: "assets/outfits/amulet_te.png", unlockStep: 6 },
+    { id: "hat_witch", name: "Sombrero Guardiana", icon: "🎩", asset: "assets/outfits/hat_witch.png", unlockStep: 7 }
   ],
 
   QR_PATH: [
@@ -34,12 +34,13 @@ window.AppState = (function () {
   const STORAGE_KEY = "islote_app_state_v1";
   const defaultState = {
     coins: 50,
+    soundEnabled: true,
     pet: { hunger: 75, energy: 80, happiness: 70, equippedOutfit: "none" },
     qrStepsCompleted: 0,
     redeemedCodes: []
   };
 
-  let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(defaultState);
+  let state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
 
   function save() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -49,6 +50,11 @@ window.AppState = (function () {
   return {
     get: () => state,
     save,
+    toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      save();
+      return state.soundEnabled;
+    },
     addCoins(amount) {
       state.coins = Math.max(0, state.coins + amount);
       save();

@@ -1,4 +1,59 @@
 window.PetModule = (function () {
+  const CAT_FALLBACK_SVG = `
+    <svg viewBox="0 0 200 200" class="cat-svg" aria-label="Gato de IsloTÉ">
+      <polygon points="45,75 60,25 90,60" fill="#262b30" />
+      <polygon points="155,75 140,25 110,60" fill="#262b30" />
+      <polygon points="55,68 63,36 82,58" fill="#c98a9e" />
+      <polygon points="145,68 137,36 118,58" fill="#c98a9e" />
+      <ellipse cx="100" cy="115" rx="62" ry="56" fill="#262b30" />
+      <circle cx="77" cy="105" r="9" fill="#d4af37" />
+      <circle cx="123" cy="105" r="9" fill="#d4af37" />
+      <circle cx="77" cy="105" r="4" fill="#111" />
+      <circle cx="123" cy="105" r="4" fill="#111" />
+      <polygon points="95,120 105,120 100,126" fill="#e5989b" />
+      <path d="M90,130 Q100,138 110,130" stroke="#f3efe6" stroke-width="2.5" fill="none" stroke-linecap="round" />
+    </svg>
+  `;
+
+  function renderBaseCat() {
+    const baseLayer = document.getElementById("pet-base-layer");
+    const img = document.createElement("img");
+    img.src = "assets/pet/gato_base.png";
+    img.alt = "Gato de IsloTÉ";
+    img.className = "pet-asset-img";
+    img.onerror = () => {
+      baseLayer.innerHTML = CAT_FALLBACK_SVG;
+    };
+    baseLayer.innerHTML = "";
+    baseLayer.appendChild(img);
+  }
+
+  function renderOutfitLayer(outfitObj) {
+    const layer = document.getElementById("pet-outfit-layer");
+    layer.innerHTML = "";
+    if (!outfitObj || outfitObj.id === "none") return;
+
+    if (outfitObj.asset) {
+      const img = document.createElement("img");
+      img.src = outfitObj.asset;
+      img.alt = outfitObj.name;
+      img.className = "pet-asset-img";
+      img.onerror = () => {
+        layer.innerHTML = `<div class="outfit-badge-visual">${outfitObj.icon}</div>`;
+      };
+      layer.appendChild(img);
+    } else {
+      layer.innerHTML = `<div class="outfit-badge-visual">${outfitObj.icon}</div>`;
+    }
+  }
+
+  function triggerStagePop() {
+    const box = document.getElementById("pet-stage-box");
+    box.classList.remove("equip-pop");
+    void box.offsetWidth;
+    box.classList.add("equip-pop");
+  }
+
   function render() {
     const s = AppState.get();
     document.getElementById("val-hunger").textContent = `${s.pet.hunger}%`;
@@ -10,13 +65,8 @@ window.PetModule = (function () {
     document.getElementById("val-happiness").textContent = `${s.pet.happiness}%`;
     document.getElementById("bar-happiness").style.width = `${s.pet.happiness}%`;
 
-    // Capa de outfit sobre la mascota
     const outfitObj = IsloteData.OUTFITS.find(o => o.id === s.pet.equippedOutfit);
-    const layer = document.getElementById("pet-outfit-layer");
-    layer.innerHTML = outfitObj && outfitObj.id !== "none"
-      ? `<div class="outfit-badge-visual">${outfitObj.icon}</div>`
-      : "";
-
+    renderOutfitLayer(outfitObj);
     renderWardrobe();
   }
 
@@ -38,26 +88,32 @@ window.PetModule = (function () {
     grid.querySelectorAll(".outfit-item:not(.locked)").forEach(btn => {
       btn.addEventListener("click", () => {
         AppState.updatePet({ equippedOutfit: btn.dataset.outfit });
+        AudioFX.equip();
+        triggerStagePop();
         render();
-        showToast("Outfit equipado en tu gato");
+        showToast("Prenda equipada en tu gato");
       });
     });
   }
 
   function init() {
+    renderBaseCat();
     document.querySelectorAll(".action-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const s = AppState.get();
         const type = btn.dataset.care;
+        AudioFX.purr();
+        triggerStagePop();
+
         if (type === "feed") {
           AppState.updatePet({ hunger: s.pet.hunger + 15, happiness: s.pet.happiness + 5 });
-          document.getElementById("pet-mood-text").textContent = "¡Mmm! Una infusión tibia de IsloTÉ.";
+          document.getElementById("pet-mood-text").textContent = "«Mmm... Una infusión tibia de IsloTÉ.»";
         } else if (type === "rest") {
           AppState.updatePet({ energy: s.pet.energy + 20 });
-          document.getElementById("pet-mood-text").textContent = "Zzz... Tu gato recupera fuerzas.";
+          document.getElementById("pet-mood-text").textContent = "«Zzz... Tu compañero recupera fuerzas.»";
         } else if (type === "pet") {
           AppState.updatePet({ happiness: s.pet.happiness + 15 });
-          document.getElementById("pet-mood-text").textContent = "Purrrr... Está encantado contigo.";
+          document.getElementById("pet-mood-text").textContent = "«Purrrr... Está encantado contigo.»";
         }
         render();
       });
