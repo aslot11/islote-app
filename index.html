@@ -342,11 +342,12 @@
       </div>
       <div class="transmedia-links-list">
         <div class="tm-card">
+          <div class="tm-card">
           <div>
             <strong>📖 Novela Visual: El Peso del Olvido</strong>
             <p>Descubre el origen de las dos hermanas en el laboratorio real de IsloTÉ.</p>
           </div>
-          <a href="https://aslot11.github.io/terminal-transmedia1/" target="_blank" rel="noopener" class="primary-btn tm-btn">Abrir</a>
+          <button type="button" id="btn-launch-librojuego" class="primary-btn tm-btn">Jugar</button>
         </div>
         <div class="tm-card">
           <div>
@@ -428,5 +429,17 @@
   <script src="js/oracle.js"></script>
   <script src="js/install.js"></script>
   <script src="js/main.js"></script>
+
+  <!-- VISOR A PANTALLA COMPLETA DEL LIBRO JUEGO -->
+  <div id="librojuego-overlay" class="novel-overlay hidden">
+    <div class="novel-topbar">
+      <button type="button" id="btn-close-librojuego" class="secondary-btn novel-back-btn">
+        ← Volver a IsloTÉ
+      </button>
+      <span class="stage-kicker">EL PESO DEL OLVIDO</span>
+    </div>
+    <iframe id="librojuego-iframe" src="about:blank" title="Libro Juego IsloTÉ" allow="autoplay; fullscreen"></iframe>
+  </div>
+  
 </body>
 </html>

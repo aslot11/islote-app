@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IsloTé: El Peso del Olvido</title>
+  <!-- Tipografía Gótica Editorial (Cinzel Decorative + Cormorant Garamond) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main id="game-viewport" aria-label="Ventana principal del juego">
+    <!-- Contenedor 16:9 dinámico para <video> e <img> sin parpadeos -->
+    <div id="media-container" aria-live="off"></div>
+
+    <!-- Viñeta cinematográfica y marco interior sutil -->
+    <div class="cinematic-vignette" aria-hidden="true"></div>
+
+    <!-- Partículas atmosféricas -->
+    <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+
+    <!-- Distorsión visual por baja cordura (grietas en esquinas) -->
+    <div id="sanity-overlay" aria-hidden="true">
+      <svg class="sanity-crack crack-tl" viewBox="0 0 220 220" fill="none">
+        <path d="M0 0 L48 34 L38 78 L86 112 M48 34 L94 26 L132 54 M38 78 L18 124" stroke="currentColor" stroke-width="1.3" />
+      </svg>
+      <svg class="sanity-crack crack-br" viewBox="0 0 220 220" fill="none">
+        <path d="M220 220 L168 182 L178 136 L128 102 M168 182 L116 194 L82 162 M178 136 L204 88" stroke="currentColor" stroke-width="1.3" />
+      </svg>
+    </div>
+
+    <!-- Transición cinematográfica de diafragma entre escenas -->
+    <div id="scene-transition-iris" aria-hidden="true"></div>
+
+    <!-- MENÚ PRINCIPAL CINEMATOGRÁFICO -->
+    <div id="main-menu" class="main-menu">
+      <div id="main-menu-bg" class="main-menu-bg"></div>
+      <div class="main-menu-vignette"></div>
+      <div class="main-menu-frame" aria-hidden="true"></div>
+
+      <div class="main-menu-panel">
+        <span class="menu-subtitle">Crónica Interactiva · Edición Presentación</span>
+        <h1 class="menu-title">ISLOTÉ</h1>
+        <p class="menu-tagline">El Peso del Olvido</p>
+        <div class="menu-divider"></div>
+
+        <nav class="menu-actions" aria-label="Menú principal">
+          <button id="menu-btn-new" class="menu-btn menu-btn-primary" type="button">Nueva partida</button>
+          <button id="menu-btn-continue" class="menu-btn" type="button" disabled>Continuar</button>
+          <button id="menu-btn-settings" class="menu-btn" type="button">Ajustes</button>
+          <button id="menu-btn-director" class="menu-btn" type="button">Modo Director</button>
+        </nav>
+
+        <div id="preload-status" class="preload-status" aria-live="polite">
+          <span class="preload-dot"></span>
+          <span id="preload-text">Precargando recursos de la crónica...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DE PAYWALL Y PASARELA SIMULADA DE COMPRA -->
+    <div id="paywall-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Desbloquear juego completo">
+      <div id="app-overlay"></div>
+    </div>
+
+    <!-- MODAL UNIFICADO DE AJUSTES (Inicio y En Partida) -->
+    <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="settings-card">
+        <header class="settings-header">
+          <h2 id="settings-title">Ajustes</h2>
+          <button id="btn-close-settings" class="icon-close-btn" type="button" aria-label="Cerrar ajustes">&times;</button>
+        </header>
+
+        <div class="settings-tabs" role="tablist">
+          <button class="settings-tab is-active" data-tab="audio" type="button">Sonido</button>
+          <button class="settings-tab" data-tab="accessibility" type="button">Accesibilidad</button>
+          <button class="settings-tab" data-tab="saves" type="button">Partidas</button>
+          <button class="settings-tab" data-tab="director" type="button">Modo Director</button>
+        </div>
+
+        <!-- Pestaña Sonido -->
+        <section class="settings-pane is-active" data-pane="audio">
+          <label class="setting-row">
+            <span>Música ambiental <strong id="val-music">25%</strong></span>
+            <input id="slider-music" type="range" min="0" max="100" value="25" />
+          </label>
+          <label class="setting-row">
+            <span>Voces / Narrador <strong id="val-voice">90%</strong></span>
+            <input id="slider-voice" type="range" min="0" max="100" value="90" />
+          </label>
+          <label class="setting-row">
+            <span>Efectos de interfaz <strong id="val-sfx">45%</strong></span>
+            <input id="slider-sfx" type="range" min="0" max="100" value="45" />
+          </label>
+          <label class="setting-toggle">
+            <input id="toggle-mute" type="checkbox" />
+            <span>Silenciar todo el audio</span>
+          </label>
+        </section>
+
+        <!-- Pestaña Accesibilidad -->
+        <section class="settings-pane" data-pane="accessibility">
+          <label class="setting-row">
+            <span>Velocidad del texto</span>
+            <select id="select-text-speed">
+              <option value="slow">Lenta</option>
+              <option value="normal" selected>Normal</option>
+              <option value="fast">Rápida</option>
+              <option value="instant">Instantánea</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>Tamaño de fuente</span>
+            <select id="select-font-size">
+              <option value="normal" selected>Normal</option>
+              <option value="large">Grande</option>
+              <option value="xlarge">Muy grande</option>
+            </select>
+          </label>
+          <label class="setting-toggle">
+            <input id="toggle-reduce-motion" type="checkbox" />
+            <span>Desactivar temblores, zoom lento y distorsión de cordura</span>
+          </label>
+          <label class="setting-toggle">
+            <input id="toggle-particles" type="checkbox" checked />
+            <span>Mostrar partículas atmosféricas</span>
+          </label>
+        </section>
+
+        <!-- Pestaña Guardado / Ranuras -->
+        <section class="settings-pane" data-pane="saves">
+          <p id="autosave-info" class="save-hint">Sin autoguardado todavía.</p>
+          <div id="save-slots-list" class="save-slots-list"></div>
+        </section>
+
+        <!-- Pestaña Modo Director -->
+        <section class="settings-pane" data-pane="director">
+          <p class="save-hint">Salta directamente a cualquier escena para probar o presentar actos concretos.</p>
+          <div id="director-scene-list" class="director-scene-list"></div>
+        </section>
+
+        <footer id="settings-ingame-footer" class="settings-footer hidden">
+          <button id="btn-return-menu" class="menu-btn" type="button">Volver al menú principal</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Cortinilla Cinematográfica de Inicio de Escena -->
+    <div id="scene-curtain" class="hidden" aria-hidden="true">
+      <div class="curtain-content">
+        <span id="curtain-act" class="curtain-act">ACTO I</span>
+        <svg class="curtain-filigree" viewBox="0 0 260 28" fill="none" aria-hidden="true">
+          <path d="M8 14H106M154 14H252" stroke="currentColor" stroke-width="1" stroke-opacity="0.65" />
+          <path d="M130 4L138 14L130 24L122 14Z" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="130" cy="14" r="2.5" fill="currentColor" />
+          <path d="M98 14C104 8 112 8 118 14C112 20 104 20 98 14Z" stroke="currentColor" stroke-width="1" />
+          <path d="M162 14C156 8 148 8 142 14C148 20 156 20 162 14Z" stroke="currentColor" stroke-width="1" />
+        </svg>
+        <h1 id="curtain-title" class="curtain-title">El Espejo de las Gemelas</h1>
+      </div>
+    </div>
+
+    <!-- HUD Superior -->
+    <header id="hud-top">
+      <div id="scene-indicator">
+        <span id="act-label">ACTO I</span>
+        <span class="separator">✦</span>
+        <span id="scene-title">El Espejo de las Gemelas</span>
+      </div>
+
+      <div class="hud-controls">
+        <button id="btn-settings" class="hud-btn" type="button" aria-label="Abrir ajustes">
+          Ajustes
+        </button>
+        <button
+          id="btn-fullscreen-toggle"
+          type="button"
+          aria-label="Activar o salir de pantalla completa"
+          title="Pantalla Completa"
+        >
+          <svg class="icon-expand" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+          </svg>
+          <svg class="icon-compress" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
+          </svg>
+        </button>
+
+        <button
+          id="btn-profile-toggle"
+          type="button"
+          aria-label="Abrir o cerrar Grimorio Psicológico"
+          aria-expanded="false"
+          aria-controls="profile-modal"
+          title="Grimorio Psicológico"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Grimorio Psicológico con Probetas de Elixir -->
+    <aside id="profile-modal" class="hidden" role="dialog" aria-labelledby="profile-modal-title">
+      <div class="grimoire-inner">
+        <div class="profile-header">
+          <span class="grimoire-subtitle">Tratado del Alma · IsloTé</span>
+          <h2 id="profile-modal-title">Grimorio Psicológico</h2>
+
+          <div class="archetype-seal">
+            <span class="archetype-label">Arquetipo Activo</span>
+            <div id="archetype-name">Alquimista en Umbral</div>
+            <p id="archetype-desc">La balanza interior aún no se ha inclinado hacia el abismo.</p>
+          </div>
+        </div>
+
+        <!-- Probetas de Cristal Alquímico -->
+        <div class="vials-group">
+          <div class="vial-row">
+            <div class="vial-meta">
+              <span class="vial-title">Cordura</span>
+              <span id="val-cordura" class="vial-value">100%</span>
+            </div>
+            <div class="alchemical-vial" aria-hidden="true">
+              <div class="vial-neck"></div>
+              <div class="vial-tube">
+                <div id="bar-cordura" class="vial-liquid liquid-cordura" style="width: 100%"></div>
+                <div class="vial-ticks"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vial-row">
+            <div class="vial-meta">
+              <span class="vial-title">Rencor</span>
+              <span id="val-rencor" class="vial-value">0%</span>
+            </div>
+            <div class="alchemical-vial" aria-hidden="true">
+              <div class="vial-neck"></div>
+              <div class="vial-tube">
+                <div id="bar-rencor" class="vial-liquid liquid-rencor" style="width: 0%"></div>
+                <div class="vial-ticks"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vial-row">
+            <div class="vial-meta">
+              <span class="vial-title">Afecto Fraternal</span>
+              <span id="val-afectoFraternal" class="vial-value">50%</span>
+            </div>
+            <div class="alchemical-vial" aria-hidden="true">
+              <div class="vial-neck"></div>
+              <div class="vial-tube">
+                <div id="bar-afectoFraternal" class="vial-liquid liquid-afecto" style="width: 50%"></div>
+                <div class="vial-ticks"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Esencias Secundarias -->
+        <div class="secondary-stats">
+          <div class="mini-stat">
+            <span>Ego</span>
+            <strong id="val-ego">0%</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Alquimia</span>
+            <strong id="val-inclinacionAlquimia">0%</strong>
+          </div>
+          <div class="mini-stat">
+            <span>Paranoia</span>
+            <strong id="val-paranoia">0%</strong>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Caja de Diálogo de Terciopelo y Hierro Forjado con Filigrana Botánica -->
+    <section id="dialogue-box" data-speaker-role="narrator" aria-live="polite">
+      <svg class="corner-ornament top-left" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M2 46V14C2 7.37 7.37 2 14 2H46" stroke="currentColor" stroke-width="1.4" />
+        <path d="M7 34V16C7 11.03 11.03 7 16 7H34" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.65" />
+        <circle cx="13" cy="13" r="3" stroke="currentColor" stroke-width="1.1" />
+        <path d="M13 7C14.5 10 17 11.5 20 13C17 14.5 14.5 16 13 19C11.5 16 9 14.5 6 13C9 11.5 11.5 10 13 7Z" fill="currentColor" fill-opacity="0.35" />
+      </svg>
+      <svg class="corner-ornament top-right" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M2 46V14C2 7.37 7.37 2 14 2H46" stroke="currentColor" stroke-width="1.4" />
+        <path d="M7 34V16C7 11.03 11.03 7 16 7H34" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.65" />
+        <circle cx="13" cy="13" r="3" stroke="currentColor" stroke-width="1.1" />
+        <path d="M13 7C14.5 10 17 11.5 20 13C17 14.5 14.5 16 13 19C11.5 16 9 14.5 6 13C9 11.5 11.5 10 13 7Z" fill="currentColor" fill-opacity="0.35" />
+      </svg>
+      <svg class="corner-ornament bottom-left" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M2 46V14C2 7.37 7.37 2 14 2H46" stroke="currentColor" stroke-width="1.4" />
+        <path d="M7 34V16C7 11.03 11.03 7 16 7H34" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.65" />
+        <circle cx="13" cy="13" r="3" stroke="currentColor" stroke-width="1.1" />
+      </svg>
+      <svg class="corner-ornament bottom-right" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M2 46V14C2 7.37 7.37 2 14 2H46" stroke="currentColor" stroke-width="1.4" />
+        <path d="M7 34V16C7 11.03 11.03 7 16 7H34" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.65" />
+        <circle cx="13" cy="13" r="3" stroke="currentColor" stroke-width="1.1" />
+      </svg>
+
+      <!-- Placa de Latón Grabada para el Hablante -->
+      <div class="speaker-plaque">
+        <span class="plaque-rivet" aria-hidden="true"></span>
+        <span id="speaker-name">Narrador</span>
+        <span class="plaque-rivet" aria-hidden="true"></span>
+      </div>
+
+      <!-- Indicador Discreto de Planos (Progreso de Escena) -->
+      <div id="step-progress-dots" aria-label="Progreso de planos en la escena"></div>
+
+      <!-- Texto Narrativo con Máquina de Escribir -->
+      <p id="dialogue-text"></p>
+
+      <!-- Botón Siguiente refinado -->
+      <button id="btn-next-step" type="button" aria-label="Siguiente paso">
+        <span>Continuar</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- Overlay de Decisiones estilo Tarot Alquímico con blur(8px) -->
+    <section id="decisions-overlay" class="hidden" aria-label="Toma de decisiones">
+      <div class="decisions-inner">
+        <div class="decisions-header">
+          <span class="decisions-kicker">Bifurcación del Destino</span>
+          <p class="decisions-prompt">Elige qué esencia guiará tu mano</p>
+        </div>
+        <div id="choices-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Carga secuencial de lógica y datos -->
+  <script src="js/state.js" defer></script>
+  <script src="js/data/act1.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/atmosphere.js" defer></script>
+  <script src="js/engine.js" defer></script>
+</body>
+</html>
