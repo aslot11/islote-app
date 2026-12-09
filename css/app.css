@@ -314,49 +314,156 @@ body {
   text-align: center;
 }
 
-/* Oráculo */
-.oracle-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 12px;
+/* === ORÁCULO (LA GUARDIANA DEL INVERNADERO) === */
+#view-oracle {
+  gap: 10px;
+  height: 100%;
 }
 
-.guardian-avatar {
-  width: 54px;
-  height: 54px;
+.oracle-sanctuary {
+  position: relative;
+  background: radial-gradient(circle at 50% 25%, #24382d 0%, #111915 82%);
+  border: 1px solid var(--border-gold);
+  border-radius: 18px;
+  padding: 14px 14px 12px;
+  text-align: center;
+  overflow: hidden;
+  box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.6);
+  flex-shrink: 0;
+}
+
+.oracle-spores {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  background-image:
+    radial-gradient(circle at 18% 28%, rgba(212, 175, 55, 0.4) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 82% 35%, rgba(155, 107, 206, 0.45) 0 2px, transparent 3px),
+    radial-gradient(circle at 74% 78%, rgba(92, 163, 118, 0.4) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 26% 74%, rgba(212, 175, 55, 0.35) 0 1.5px, transparent 2.5px);
+  animation: ambientDrift 5.5s ease-in-out infinite alternate;
+}
+
+.oracle-reset-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(15, 22, 18, 0.78);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  z-index: 4;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.oracle-reset-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.guardian-medallion {
+  width: 92px;
+  height: 92px;
+  margin: 2px auto 8px;
   border-radius: 50%;
-  background: var(--bg-card);
+  background: radial-gradient(circle, #2b4034 0%, #101713 85%);
   border: 2px solid var(--gold);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.8rem;
-  flex-shrink: 0;
+  position: relative;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 16px rgba(212, 175, 55, 0.2);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
 }
 
-.guardian-avatar.state-thinking {
-  animation: pulseOracle 1s infinite;
+.guardian-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(212, 175, 55, 0.45);
+  pointer-events: none;
+  animation: spinSlow 18s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.guardian-medallion img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  animation: floatCat 3.6s ease-in-out infinite;
+}
+
+.guardian-fallback {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* Estados visuales dinámicos de la Guardiana */
+.guardian-medallion.state-thinking {
   border-color: var(--purple);
+  box-shadow: 0 0 22px rgba(155, 107, 206, 0.6);
+  animation: pulseOracle 1.15s infinite;
 }
 
-@keyframes pulseOracle {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.08); }
+.guardian-medallion.state-thinking .guardian-ring {
+  border-color: var(--purple);
+  animation-duration: 3.5s;
+}
+
+.guardian-medallion.state-speaking {
+  border-color: var(--sage);
+  box-shadow: 0 0 22px rgba(92, 163, 118, 0.55);
+}
+
+.oracle-title-block h2 {
+  font-size: 1.02rem;
+  color: var(--text-main);
+  margin: 1px 0 3px;
 }
 
 .guardian-status {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--gold);
+}
+
+.state-thinking ~ .oracle-title-block .status-dot {
+  background: var(--purple);
+  box-shadow: 0 0 8px var(--purple);
+}
+
+.state-speaking ~ .oracle-title-block .status-dot {
+  background: var(--sage);
+  box-shadow: 0 0 8px var(--sage);
+}
+
+/* Pergamino de mensajes */
 .oracle-messages {
   flex: 1;
-  min-height: 240px;
-  background: var(--bg-panel);
+  min-height: 170px;
+  background: linear-gradient(180deg, #131c17 0%, #0e1511 100%);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 12px;
@@ -364,32 +471,119 @@ body {
   flex-direction: column;
   gap: 10px;
   overflow-y: auto;
+  box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.45);
 }
 
 .msg {
-  max-width: 85%;
-  padding: 10px 12px;
-  border-radius: 12px;
-  font-size: 0.88rem;
-  line-height: 1.4;
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 14px;
+  line-height: 1.45;
+  animation: fadeInView 0.25s ease;
 }
 
 .msg.bot {
   background: var(--bg-card);
   align-self: flex-start;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-gold);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.msg-author {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.msg.bot .msg-body {
+  font-family: var(--font-editorial);
+  font-size: 1.04rem;
+  color: var(--text-main);
+}
+
+.msg.bot .msg-body strong {
+  color: var(--gold-soft);
+  font-weight: 600;
 }
 
 .msg.user {
-  background: var(--sage);
-  color: #0b120e;
+  background: linear-gradient(135deg, #d4af37, #b38e24);
+  color: #0b110e;
   align-self: flex-end;
-  font-weight: 500;
+  border-bottom-right-radius: 4px;
+  font-size: 0.86rem;
+  font-weight: 600;
 }
 
+/* Indicador de destilación mientras piensa */
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 2px;
+}
+
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: dotBounce 1.2s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1.15); opacity: 1; }
+}
+
+/* Píldoras de consulta rápida */
+.oracle-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+
+.oracle-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.oracle-chip {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-gold);
+  color: var(--text-main);
+  font-size: 0.75rem;
+  padding: 6px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.oracle-chip:hover {
+  background: var(--bg-card);
+  border-color: var(--gold);
+}
+
+.oracle-chip:active {
+  transform: scale(0.96);
+}
+
+/* Formulario de envío */
 .oracle-form {
   display: flex;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .oracle-form input {
@@ -399,7 +593,17 @@ body {
   border-radius: 12px;
   padding: 10px 12px;
   color: var(--text-main);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+}
+
+.oracle-form input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.oracle-send-btn {
+  padding: 10px 14px;
+  white-space: nowrap;
 }
 
 /* Navegación Inferior */

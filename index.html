@@ -156,32 +156,71 @@
         <div id="qr-steps-list" class="qr-steps-list"></div>
       </section>
 
-      <!-- PESTAÑA 4: ORÁCULO (CHATBOT DIFY) -->
-      <section id="view-oracle" class="view">
-        <div class="oracle-header">
-          <div id="guardian-stage" class="guardian-avatar state-idle">
-            <img id="guardian-img" src="assets/oracle/guardiana_idle.png" alt="La Guardiana"
-                 onerror="this.style.display='none'; document.getElementById('guardian-fallback').style.display='flex';" />
-            <span id="guardian-fallback" class="guardian-fallback">🧙‍♀️</span>
-          </div>
-          <div>
-            <span class="stage-kicker">ORÁCULO BOTÁNICO</span>
-            <h2>La Guardiana del Invernadero</h2>
-            <p id="guardian-status" class="guardian-status">En reposo · Consulta tus dolencias o pide consejo</p>
+     <!-- PESTAÑA 4: ORÁCULO (CHATBOT DIFY) -->
+     <section id="view-oracle" class="view">
+      <!-- Altar escénico de la Guardiana -->
+      <div class="oracle-sanctuary">
+        <div class="pet-frame-corner tl"></div>
+        <div class="pet-frame-corner br"></div>
+        <div class="oracle-spores"></div>
+
+        <button id="btn-reset-oracle" class="oracle-reset-btn" title="Iniciar nueva consulta">
+          🔄 Nueva consulta
+        </button>
+
+        <div id="guardian-stage" class="guardian-medallion state-idle">
+          <div class="guardian-ring"></div>
+          <img id="guardian-img" src="assets/oracle/guardiana_idle.png" alt="La Guardiana del Invernadero"
+               onerror="this.style.display='none'; document.getElementById('guardian-fallback').style.display='flex';" />
+          <div id="guardian-fallback" class="guardian-fallback">
+            <svg viewBox="0 0 100 100" width="54" height="54" aria-hidden="true">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <path d="M50 20 C65 36, 65 60, 50 78 C35 60, 35 36, 50 20 Z" fill="rgba(92,163,118,0.28)" stroke="#d4af37" stroke-width="1.8"/>
+              <line x1="50" y1="24" x2="50" y2="82" stroke="#d4af37" stroke-width="1.5"/>
+              <circle cx="50" cy="48" r="5" fill="#d4af37"/>
+            </svg>
           </div>
         </div>
 
-        <div id="oracle-messages" class="oracle-messages">
-          <div class="msg bot">
-            Bienvenido a mi invernadero. Dime qué malestar te aqueja o qué remedio buscas en IsloTÉ.
-          </div>
+        <div class="oracle-title-block">
+          <span class="stage-kicker">ORÁCULO DEL HERBARIO</span>
+          <h2>La Guardiana del Invernadero</h2>
+          <p id="guardian-status" class="guardian-status">
+            <span class="status-dot"></span> En reposo · Escucha tus dolencias
+          </p>
         </div>
+      </div>
 
-        <form id="oracle-form" class="oracle-form">
-          <input id="oracle-input" type="text" placeholder="Escribe tu consulta..." autocomplete="off" required />
-          <button type="submit" class="primary-btn">Enviar</button>
-        </form>
-      </section>
+      <!-- Pergamino de conversación -->
+      <div id="oracle-messages" class="oracle-messages">
+        <div class="msg bot">
+          <span class="msg-author">LA GUARDIANA</span>
+          <div class="msg-body">Bienvenido a mi invernadero. Dime qué malestar te aqueja o qué remedio buscas entre las infusiones de <strong>IsloTÉ</strong>.</div>
+        </div>
+      </div>
+
+      <!-- Consultas rápidas de 1 toque -->
+      <div class="oracle-chips" id="oracle-quick-chips">
+        <button type="button" class="oracle-chip" data-prompt="Me siento pesado después de comer, ¿qué infusión me recomiendas?">
+          🍵 Digestión pesada
+        </button>
+        <button type="button" class="oracle-chip" data-prompt="Me cuesta dormir y tengo la mente agitada, ¿qué remedio tienes?">
+          🌙 Insomnio y nervios
+        </button>
+        <button type="button" class="oracle-chip" data-prompt="Estoy agotado y necesito vitalidad suave sin nerviosismo.">
+          ⚡ Falta de energía
+        </button>
+        <button type="button" class="oracle-chip" data-prompt="Háblame del reino de IsloTÉ y de las dos hermanas.">
+          🌿 Las Dos Hermanas
+        </button>
+      </div>
+
+      <!-- Barra de entrada -->
+      <form id="oracle-form" class="oracle-form">
+        <input id="oracle-input" type="text" placeholder="Describe tus síntomas o pregunta..." autocomplete="off" required />
+        <button type="submit" id="oracle-submit-btn" class="primary-btn oracle-send-btn">✨ Consultar</button>
+      </form>
+    </section>
     </main>
 
     <!-- Navegación inferior -->
