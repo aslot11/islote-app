@@ -6,6 +6,7 @@ window.OracleModule = (function () {
 
   let conversationId = "";
   let isBusy = false;
+  let activeTypeTimer = null;
 
   function setGuardianState(state, label) {
     const medallion = document.getElementById("guardian-stage");
@@ -13,16 +14,12 @@ window.OracleModule = (function () {
     const statusEl = document.getElementById("guardian-status");
 
     if (medallion) medallion.className = `guardian-medallion state-${state}`;
-    if (statusEl) {
-      statusEl.innerHTML = `<span class="status-dot"></span> ${label}`;
-    }
-
+    if (statusEl) statusEl.innerHTML = `<span class="status-dot"></span> ${label}`;
     if (img && img.style.display !== "none") {
       img.src = `assets/oracle/guardiana_${state}.png`;
     }
   }
 
-  // Escapa HTML peligroso y convierte **negritas** y saltos de línea de Dify
   function formatBotMessage(rawText) {
     const escaped = String(rawText)
       .replace(/&/g, "&amp;")
@@ -35,22 +32,85 @@ window.OracleModule = (function () {
       .replace(/\n/g, "<br>");
   }
 
-  function appendMessage(text, sender) {
+  // Divide el HTML formateado en tokens seguros para que la máquina de escribir no rompa etiquetas (#13)
+  function tokenizeHtml(htmlString) {
+    const parts = htmlString.split(/(<[^>]+>)/g).filter(Boolean);
+    const tokens = [];
+    parts.forEach(part => {
+      if (part.startsWith("<") && part.endsWith(">")) {
+        tokens.push(part);
+      } else {
+        for (let i = 0; i < part.length; i += 2) {
+          tokens.push(part.slice(i, i + 2));
+        }
+      }
+    });
+    return tokens;
+  }
+
+  function appendMessage(text, sender, options = {}) {
+    const { save = true, typewriter = false } = options;
     const box = document.getElementById("oracle-messages");
     const div = document.createElement("div");
     div.className = `msg ${sender}`;
 
-    if (sender === "bot") {
-      div.innerHTML = `
-        <span class="msg-author">LA GUARDIANA</span>
-        <div class="msg-body">${formatBotMessage(text)}</div>
-      `;
-    } else {
-      div.textContent = text;
+    if (save && window.AppState) {
+      AppState.pushOracleMessage(sender, text);
     }
 
-    box.appendChild(div);
-    box.scrollTop = box.scrollHeight;
+    if (sender === "bot") {
+      const formattedHtml = formatBotMessage(text);
+      div.innerHTML = `
+        <span class="msg-author">LA GUARDIANA</span>
+        <div class="msg-body"></div>
+      `;
+      box.appendChild(div);
+      const bodyEl = div.querySelector(".msg-body");
+
+      if (!typewriter) {
+        bodyEl.innerHTML = formattedHtml;
+        box.scrollTop = box.scrollHeight;
+        return;
+      }
+
+      // Efecto máquina de escribir sincronizado con estado "speaking" (#13)
+      if (activeTypeTimer) clearInterval(activeTypeTimer);
+      setGuardianState("speaking", "La Guardiana responde...");
+
+      const tokens = tokenizeHtml(formattedHtml);
+      let idx = 0;
+      let built = "";
+
+      const finishTyping = () => {
+        if (activeTypeTimer) {
+          clearInterval(activeTypeTimer);
+          activeTypeTimer = null;
+        }
+        bodyEl.innerHTML = formattedHtml;
+        box.scrollTop = box.scrollHeight;
+        setTimeout(() => {
+          if (!isBusy) setGuardianState("idle", "En reposo · Escucha tus dolencias");
+        }, 1200);
+      };
+
+      // Tocar la burbuja completa el texto al instante
+      div.addEventListener("click", finishTyping, { once: true });
+
+      activeTypeTimer = setInterval(() => {
+        if (idx >= tokens.length) {
+          finishTyping();
+          return;
+        }
+        built += tokens[idx];
+        idx += 1;
+        bodyEl.innerHTML = built;
+        box.scrollTop = box.scrollHeight;
+      }, 22);
+    } else {
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
   }
 
   function showTypingIndicator() {
@@ -83,9 +143,14 @@ window.OracleModule = (function () {
     submitBtn.disabled = true;
 
     if (window.AudioFX) AudioFX.tap();
-    appendMessage(query, "user");
+    appendMessage(query, "user", { save: true });
     setGuardianState("thinking", "Consultando las hojas antiguas...");
     showTypingIndicator();
+
+    // Contexto automático del jugador enviado a Dify (#16)
+    const s = AppState.get();
+    const catName = s.pet.name ? s.pet.name : "aún sin nombre";
+    const contextualQuery = `[Contexto App IsloTÉ: Compañero gato="${catName}", Progreso Camino QR=${s.qrStepsCompleted}/8]\n\n${query}`;
 
     try {
       const response = await fetch(DIFY_CONFIG.endpoint, {
@@ -95,8 +160,11 @@ window.OracleModule = (function () {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          inputs: {},
-          query,
+          inputs: {
+            nombre_gato: catName,
+            progreso_qr: `${s.qrStepsCompleted}/8`
+          },
+          query: contextualQuery,
           response_mode: "blocking",
           conversation_id: conversationId,
           user: "islote-app-user"
@@ -108,42 +176,59 @@ window.OracleModule = (function () {
 
       removeTypingIndicator();
       if (window.AudioFX) AudioFX.oracle();
-      setGuardianState("speaking", "La Guardiana responde");
-      appendMessage(data.answer || "Las hojas guardan silencio por un instante. Prueba a formular de nuevo tu consulta.", "bot");
+      const answerText = data.answer || "Las hojas guardan silencio por un instante. Prueba a formular de nuevo tu consulta.";
+      appendMessage(answerText, "bot", { save: true, typewriter: true });
     } catch (error) {
       removeTypingIndicator();
       if (window.AudioFX) AudioFX.error();
       setGuardianState("idle", "En reposo · Sin conexión con el Oráculo");
-      appendMessage("La niebla impide conectar con el invernadero ahora mismo. Revisa tu conexión e inténtalo de nuevo.", "bot");
+      appendMessage("La niebla impide conectar con el invernadero ahora mismo. Revisa tu conexión e inténtalo de nuevo.", "bot", { save: false, typewriter: true });
     } finally {
       isBusy = false;
       input.disabled = false;
       submitBtn.disabled = false;
       input.focus();
-      setTimeout(() => {
-        if (!isBusy) setGuardianState("idle", "En reposo · Escucha tus dolencias");
-      }, 3200);
     }
+  }
+
+  function renderInitialHistory() {
+    const box = document.getElementById("oracle-messages");
+    const history = AppState.get().oracleHistory || [];
+    const catName = AppState.get().pet.name;
+
+    box.innerHTML = "";
+    if (history.length === 0) {
+      const greeting = catName
+        ? `Bienvenido a mi invernadero junto a **${catName}**. Dime qué malestar te aqueja o qué remedio buscas entre las infusiones de **IsloTÉ**.`
+        : `Bienvenido a mi invernadero. Dime qué malestar te aqueja o qué remedio buscas entre las infusiones de **IsloTÉ**.`;
+      appendMessage(greeting, "bot", { save: true, typewriter: false });
+      return;
+    }
+
+    history.forEach(item => {
+      appendMessage(item.text, item.sender, { save: false, typewriter: false });
+    });
   }
 
   function resetConversation() {
     if (isBusy) return;
+    if (activeTypeTimer) {
+      clearInterval(activeTypeTimer);
+      activeTypeTimer = null;
+    }
     conversationId = "";
+    AppState.clearOracleHistory();
     if (window.AudioFX) AudioFX.tap();
-    const box = document.getElementById("oracle-messages");
-    box.innerHTML = `
-      <div class="msg bot">
-        <span class="msg-author">LA GUARDIANA</span>
-        <div class="msg-body">El aire del invernadero se renueva. Dime, ¿qué nueva dolencia o infusión deseas consultar?</div>
-      </div>
-    `;
+    renderInitialHistory();
     setGuardianState("idle", "En reposo · Escucha tus dolencias");
-    if (window.showToast) showToast("Consulta con la Guardiana reiniciada");
+    if (window.showToast) showToast("Historial del Oráculo reiniciado");
   }
 
   function init() {
     const form = document.getElementById("oracle-form");
     const input = document.getElementById("oracle-input");
+
+    renderInitialHistory();
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -153,7 +238,6 @@ window.OracleModule = (function () {
       askGuardian(text);
     });
 
-    // Consultas rápidas
     document.querySelectorAll(".oracle-chip").forEach(chip => {
       chip.addEventListener("click", () => {
         const prompt = chip.dataset.prompt;
@@ -161,7 +245,6 @@ window.OracleModule = (function () {
       });
     });
 
-    // Reiniciar conversación
     const resetBtn = document.getElementById("btn-reset-oracle");
     if (resetBtn) {
       resetBtn.addEventListener("click", resetConversation);

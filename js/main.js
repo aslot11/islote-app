@@ -2,8 +2,6 @@ window.updateHUD = function () {
   const s = AppState.get();
   document.getElementById("hud-coins").textContent = s.coins;
   document.getElementById("hud-qr-progress").textContent = `${s.qrStepsCompleted}/8`;
-  const soundBtn = document.getElementById("btn-toggle-sound");
-  if (soundBtn) soundBtn.textContent = s.soundEnabled ? "🔊" : "🔇";
 };
 
 window.showToast = function (message) {
@@ -15,6 +13,7 @@ window.showToast = function (message) {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Navegación entre las 4 pestañas principales
   const navButtons = document.querySelectorAll(".nav-btn");
   const views = document.querySelectorAll(".view");
 
@@ -28,14 +27,93 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  document.getElementById("btn-toggle-sound").addEventListener("click", () => {
+  // Interruptor global de sonido
+  const soundBtn = document.getElementById("btn-toggle-sound");
+  const syncSoundIcon = () => {
+    soundBtn.textContent = AppState.get().soundEnabled ? "🔊" : "🔇";
+  };
+  syncSoundIcon();
+  soundBtn.addEventListener("click", () => {
     const enabled = AppState.toggleSound();
+    syncSoundIcon();
     if (enabled) AudioFX.tap();
     showToast(enabled ? "Sonido activado" : "Sonido silenciado");
   });
 
+  // Modal Universo IsloTÉ — Puente Transmedia (#24)
+  const tmModal = document.getElementById("transmedia-modal");
+  document.getElementById("btn-transmedia-portal").addEventListener("click", () => {
+    AudioFX.tap();
+    tmModal.classList.remove("hidden");
+  });
+  document.getElementById("btn-close-transmedia").addEventListener("click", () => {
+    tmModal.classList.add("hidden");
+  });
+  document.getElementById("btn-jump-qr-from-tm").addEventListener("click", () => {
+    tmModal.classList.add("hidden");
+    document.querySelector('.nav-btn[data-target="view-qr"]').click();
+  });
+
+  // Menú oculto de Exposición / Demo al pulsar 3 veces el logo (#28)
+  let secretTapCount = 0;
+  let secretTapTimer = null;
+  const demoModal = document.getElementById("demo-admin-modal");
+
+  document.getElementById("brand-secret-trigger").addEventListener("click", () => {
+    secretTapCount += 1;
+    clearTimeout(secretTapTimer);
+    secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1200);
+
+    if (secretTapCount >= 3) {
+      secretTapCount = 0;
+      AudioFX.oracle();
+      demoModal.classList.remove("hidden");
+    }
+  });
+
+  document.getElementById("btn-close-demo-admin").addEventListener("click", () => {
+    demoModal.classList.add("hidden");
+  });
+
+  document.getElementById("demo-add-coins").addEventListener("click", () => {
+    AppState.addCoins(100);
+    AudioFX.coin();
+    PetModule.render();
+    showToast("🪙 +100 Hojas de Oro añadidas");
+  });
+
+  document.getElementById("demo-max-pet").addEventListener("click", () => {
+    AppState.updatePet({ hunger: 100, energy: 100, happiness: 100 });
+    AudioFX.buy();
+    PetModule.render();
+    showToast("💚 Barras de la mascota al 100%");
+  });
+
+  document.getElementById("demo-set-step7").addEventListener("click", () => {
+    AppState.setQrStepDirect(7);
+    AudioFX.unlock();
+    QrPathModule.render();
+    PetModule.render();
+    MinigamesModule.render();
+    demoModal.classList.add("hidden");
+    showToast("📜 Progreso fijado en Paso 7/8");
+  });
+
+  document.getElementById("demo-set-step8").addEventListener("click", () => {
+    AppState.setQrStepDirect(8);
+    QrPathModule.render();
+    PetModule.render();
+    MinigamesModule.render();
+    demoModal.classList.add("hidden");
+    QrPathModule.triggerSummitCelebration();
+  });
+
+  document.getElementById("demo-reset-all").addEventListener("click", () => {
+    AppState.resetAll();
+  });
+
+  // Inicializar todos los módulos
   window.updateHUD();
-  InstallModule.init();
   PetModule.init();
   QrPathModule.init();
   MinigamesModule.init();

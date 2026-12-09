@@ -13,9 +13,9 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Barra superior fija -->
+    <!-- Barra superior fija (3 toques en .brand abre menú oculto #28) -->
     <header class="top-hud">
-      <div class="brand">
+      <div class="brand" id="brand-secret-trigger" title="IsloTÉ">
         <span class="brand-leaf">🌿</span>
         <div>
           <h1>ISLOTÉ</h1>
@@ -31,6 +31,9 @@
           <span>📜</span>
           <strong id="hud-qr-progress">0/8</strong>
         </div>
+        <button id="btn-transmedia-portal" class="hud-icon-btn" title="Universo IsloTÉ" aria-label="Universo IsloTÉ">
+          🌌
+        </button>
         <button id="btn-toggle-sound" class="hud-icon-btn" title="Activar o silenciar sonido" aria-label="Sonido">
           🔊
         </button>
@@ -39,24 +42,44 @@
 
     <!-- Contenedor principal de pantallas -->
     <main class="app-content">
-      
       <!-- PESTAÑA 1: MASCOTA VIRTUAL -->
       <section id="view-pet" class="view active">
+        <!-- Barra de Racha Diaria (#2) -->
+        <div class="streak-bar">
+          <div class="streak-info">
+            <span class="streak-flame">🔥</span>
+            <div>
+              <strong id="streak-days-label">Racha: 1 día</strong>
+              <span class="streak-sub">Cuida a tu compañero cada día</span>
+            </div>
+          </div>
+          <button id="btn-daily-chest" class="primary-btn streak-btn">🎁 Cofre (+15 🪙)</button>
+        </div>
+
         <div class="pet-stage theme-default" id="pet-stage-card">
           <div id="pet-bg-ambient" class="pet-bg-ambient"></div>
           <div class="pet-frame-corner tl"></div>
           <div class="pet-frame-corner br"></div>
-          <span id="stage-location-label" class="stage-kicker">INVERNADERO BASE</span>
+
+          <div class="stage-top-meta">
+            <span id="stage-location-label" class="stage-kicker">INVERNADERO BASE</span>
+            <!-- Nombre editable del gato (#1) -->
+            <button id="btn-edit-pet-name" class="pet-name-pill" title="Cambiar nombre del gato">
+              🐾 <span id="pet-name-display">Bautizar gato</span> ✏️
+            </button>
+          </div>
 
           <!-- Burbuja de estado cuando necesita algo -->
           <div id="pet-need-bubble" class="pet-need-bubble hidden">🍵</div>
 
+          <!-- Escenario táctil: permite frotar con el dedo (#3) -->
           <div class="pet-layers state-calm" id="pet-stage-box">
             <div id="pet-base-layer" class="layer"></div>
             <div id="pet-outfit-layer" class="layer"></div>
             <div id="pet-particles-layer" class="particles-layer"></div>
           </div>
 
+          <span class="rub-hint">Desliza el dedo sobre tu gato para acariciarlo</span>
           <p id="pet-mood-text" class="pet-mood">«Tu compañero botánico ronronea tranquilo.»</p>
         </div>
 
@@ -87,7 +110,7 @@
             <span class="care-cost">5 🪙</span>
           </button>
           <button class="action-btn" data-care="pet">
-            <span class="care-label">🐾 Acariciar</span>
+            <span class="care-label">🐾 Mimo Extra</span>
             <span class="care-cost">5 🪙</span>
           </button>
         </div>
@@ -99,7 +122,6 @@
             <button class="subtab-btn" data-subtab="shop">🌿 Tienda Botánica (🪙)</button>
           </div>
 
-          <!-- Subpestaña A: Armario de Outfits -->
           <div id="subpanel-wardrobe" class="subpanel active">
             <div class="block-header">
               <h2>Prendas Desbloqueadas</h2>
@@ -108,7 +130,6 @@
             <div id="wardrobe-grid" class="wardrobe-grid"></div>
           </div>
 
-          <!-- Subpestaña B: Tienda de Escenarios y Elixires -->
           <div id="subpanel-shop" class="subpanel hidden">
             <div class="block-header">
               <h2>Elixires Alquímicos</h2>
@@ -130,22 +151,33 @@
         <div class="section-intro">
           <span class="stage-kicker">PRUEBAS DE ALQUIMIA</span>
           <h2>Jardín de Pruebas</h2>
-          <p>Juega junto a tu gato para ganar hojas de oro y mantener alto su ánimo.</p>
+          <p>Supera el reto sin fallar para ganar monedas y medallas. ¡Si pierdes la ronda no habrá recompensa!</p>
         </div>
+
+        <!-- Selector de Dificultad (#8) -->
+        <div class="difficulty-bar" id="difficulty-selector">
+          <button type="button" class="diff-btn active" data-diff="aprendiz">
+            🌱 Aprendiz <span>(Normal)</span>
+          </button>
+          <button type="button" class="diff-btn" data-diff="maestro">
+            🔥 Maestro <span>(x2 🪙)</span>
+          </button>
+        </div>
+
         <div id="games-grid" class="games-grid"></div>
       </section>
 
-      <!-- PESTAÑA 3: CAMINO QR (1 -> 8) -->
+      <!-- PESTAÑA 3: CAMINO QR (MAPA SERPENTEANTE BASE -> CIMA #22) -->
       <section id="view-qr" class="view">
         <div class="section-intro">
           <span class="stage-kicker">SENDERO DE LAS DOS HERMANAS</span>
-          <h2>Camino de las 8 Infusiones</h2>
-          <p>Escanea cualquier código QR de IsloTÉ para revelar propiedades y prendas hasta alcanzar la Cima.</p>
+          <h2>Camino a la Cima</h2>
+          <p>Escanea códigos QR de IsloTÉ para ascender el sendero. Toca cualquier nodo abierto para abrir su ficha del Grimorio.</p>
         </div>
 
         <div class="qr-controls">
           <button id="btn-scan-camera" class="primary-btn">📷 Escanear QR</button>
-          <button id="btn-simulate-qr" class="secondary-btn" title="Atajo rápido para pruebas y exposición">⚡ Simular QR (Demo)</button>
+          <button id="btn-simulate-qr" class="secondary-btn" title="Atajo rápido para pruebas">⚡ Simular QR (Demo)</button>
         </div>
 
         <div id="qr-scanner-panel" class="scanner-panel hidden">
@@ -153,74 +185,70 @@
           <button id="btn-close-scanner" class="secondary-btn" style="margin-top:8px;">Cerrar cámara</button>
         </div>
 
-        <div id="qr-steps-list" class="qr-steps-list"></div>
+        <!-- Mapa visual del sendero (#22) -->
+        <div class="trail-map-wrapper">
+          <div class="trail-summit-banner">🏔️ LA CIMA DEL REINO</div>
+          <div id="qr-trail-map" class="qr-trail-map"></div>
+          <div class="trail-base-banner">🌱 BASE DEL INVERNADERO</div>
+        </div>
       </section>
 
-     <!-- PESTAÑA 4: ORÁCULO (CHATBOT DIFY) -->
-     <section id="view-oracle" class="view">
-      <!-- Altar escénico de la Guardiana -->
-      <div class="oracle-sanctuary">
-        <div class="pet-frame-corner tl"></div>
-        <div class="pet-frame-corner br"></div>
-        <div class="oracle-spores"></div>
+      <!-- PESTAÑA 4: ORÁCULO (CHATBOT DIFY) -->
+      <section id="view-oracle" class="view">
+        <div class="oracle-sanctuary">
+          <div class="pet-frame-corner tl"></div>
+          <div class="pet-frame-corner br"></div>
+          <div class="oracle-spores"></div>
 
-        <button id="btn-reset-oracle" class="oracle-reset-btn" title="Iniciar nueva consulta">
-          🔄 Nueva consulta
-        </button>
+          <button id="btn-reset-oracle" class="oracle-reset-btn" title="Borrar historial y empezar nueva consulta">
+            🔄 Nueva consulta
+          </button>
 
-        <div id="guardian-stage" class="guardian-medallion state-idle">
-          <div class="guardian-ring"></div>
-          <img id="guardian-img" src="assets/oracle/guardiana_idle.png" alt="La Guardiana del Invernadero"
-               onerror="this.style.display='none'; document.getElementById('guardian-fallback').style.display='flex';" />
-          <div id="guardian-fallback" class="guardian-fallback">
-            <svg viewBox="0 0 100 100" width="54" height="54" aria-hidden="true">
-              <circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="4 3"/>
-              <path d="M50 20 C65 36, 65 60, 50 78 C35 60, 35 36, 50 20 Z" fill="rgba(92,163,118,0.28)" stroke="#d4af37" stroke-width="1.8"/>
-              <line x1="50" y1="24" x2="50" y2="82" stroke="#d4af37" stroke-width="1.5"/>
-              <circle cx="50" cy="48" r="5" fill="#d4af37"/>
-            </svg>
+          <div id="guardian-stage" class="guardian-medallion state-idle">
+            <div class="guardian-ring"></div>
+            <img id="guardian-img" src="assets/oracle/guardiana_idle.png" alt="La Guardiana del Invernadero"
+                 onerror="this.style.display='none'; document.getElementById('guardian-fallback').style.display='flex';" />
+            <div id="guardian-fallback" class="guardian-fallback">
+              <svg viewBox="0 0 100 100" width="54" height="54" aria-hidden="true">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <path d="M50 20 C65 36, 65 60, 50 78 C35 60, 35 36, 50 20 Z" fill="rgba(92,163,118,0.28)" stroke="#d4af37" stroke-width="1.8"/>
+                <line x1="50" y1="24" x2="50" y2="82" stroke="#d4af37" stroke-width="1.5"/>
+                <circle cx="50" cy="48" r="5" fill="#d4af37"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="oracle-title-block">
+            <span class="stage-kicker">ORÁCULO DEL HERBARIO</span>
+            <h2>La Guardiana del Invernadero</h2>
+            <p id="guardian-status" class="guardian-status">
+              <span class="status-dot"></span> En reposo · Escucha tus dolencias
+            </p>
           </div>
         </div>
 
-        <div class="oracle-title-block">
-          <span class="stage-kicker">ORÁCULO DEL HERBARIO</span>
-          <h2>La Guardiana del Invernadero</h2>
-          <p id="guardian-status" class="guardian-status">
-            <span class="status-dot"></span> En reposo · Escucha tus dolencias
-          </p>
+        <div id="oracle-messages" class="oracle-messages"></div>
+
+        <div class="oracle-chips" id="oracle-quick-chips">
+          <button type="button" class="oracle-chip" data-prompt="Me siento pesado después de comer, ¿qué infusión me recomiendas?">
+            🍵 Digestión pesada
+          </button>
+          <button type="button" class="oracle-chip" data-prompt="Me cuesta dormir y tengo la mente agitada, ¿qué remedio tienes?">
+            🌙 Insomnio y nervios
+          </button>
+          <button type="button" class="oracle-chip" data-prompt="Estoy agotado y necesito vitalidad suave sin nerviosismo.">
+            ⚡ Falta de energía
+          </button>
+          <button type="button" class="oracle-chip" data-prompt="Háblame del reino de IsloTÉ y de las dos hermanas.">
+            🌿 Las Dos Hermanas
+          </button>
         </div>
-      </div>
 
-      <!-- Pergamino de conversación -->
-      <div id="oracle-messages" class="oracle-messages">
-        <div class="msg bot">
-          <span class="msg-author">LA GUARDIANA</span>
-          <div class="msg-body">Bienvenido a mi invernadero. Dime qué malestar te aqueja o qué remedio buscas entre las infusiones de <strong>IsloTÉ</strong>.</div>
-        </div>
-      </div>
-
-      <!-- Consultas rápidas de 1 toque -->
-      <div class="oracle-chips" id="oracle-quick-chips">
-        <button type="button" class="oracle-chip" data-prompt="Me siento pesado después de comer, ¿qué infusión me recomiendas?">
-          🍵 Digestión pesada
-        </button>
-        <button type="button" class="oracle-chip" data-prompt="Me cuesta dormir y tengo la mente agitada, ¿qué remedio tienes?">
-          🌙 Insomnio y nervios
-        </button>
-        <button type="button" class="oracle-chip" data-prompt="Estoy agotado y necesito vitalidad suave sin nerviosismo.">
-          ⚡ Falta de energía
-        </button>
-        <button type="button" class="oracle-chip" data-prompt="Háblame del reino de IsloTÉ y de las dos hermanas.">
-          🌿 Las Dos Hermanas
-        </button>
-      </div>
-
-      <!-- Barra de entrada -->
-      <form id="oracle-form" class="oracle-form">
-        <input id="oracle-input" type="text" placeholder="Describe tus síntomas o pregunta..." autocomplete="off" required />
-        <button type="submit" id="oracle-submit-btn" class="primary-btn oracle-send-btn">✨ Consultar</button>
-      </form>
-    </section>
+        <form id="oracle-form" class="oracle-form">
+          <input id="oracle-input" type="text" placeholder="Describe tus síntomas o pregunta..." autocomplete="off" required />
+          <button type="submit" id="oracle-submit-btn" class="primary-btn oracle-send-btn">✨ Consultar</button>
+        </form>
+      </section>
     </main>
 
     <!-- Navegación inferior -->
@@ -244,27 +272,127 @@
     </nav>
   </div>
 
-  <!-- Modal ornamental para jugar minijuegos -->
+  <!-- MODAL 1: MINIJUEGOS -->
   <div id="game-modal" class="modal hidden">
     <div class="modal-card alembic-modal">
       <span class="pet-frame-corner tl"></span>
       <span class="pet-frame-corner br"></span>
-
       <div class="modal-head">
         <div>
-          <span class="stage-kicker">PRUEBA DEL INVERNADERO</span>
+          <span id="game-modal-diff-tag" class="stage-kicker">MODO APRENDIZ</span>
           <h3 id="game-modal-title">Minijuego</h3>
         </div>
         <button id="btn-close-game" class="icon-close" aria-label="Cerrar juego">✕</button>
       </div>
-
-      <!-- Franja del compañero gato (se oculta automáticamente en modo Web) -->
       <div id="game-pet-banner" class="game-pet-banner">
         <span id="game-pet-avatar" class="game-pet-avatar">🐱</span>
         <span id="game-pet-reaction" class="game-pet-reaction">Tu gato observa atento la prueba...</span>
       </div>
-
       <div id="game-canvas-area" class="game-canvas-area"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: BAUTIZAR AL GATO (#1) -->
+  <div id="pet-name-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="stage-kicker">VÍNCULO BOTÁNICO</span>
+          <h3>Nombra a tu Compañero</h3>
+        </div>
+        <button id="btn-close-name-modal" class="icon-close">✕</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;">
+        Elige un nombre para tu gato del invernadero. La Guardiana y sus mensajes lo recordarán.
+      </p>
+      <form id="pet-name-form" style="display:flex;flex-direction:column;gap:10px;">
+        <input id="pet-name-input" type="text" maxlength="18" placeholder="Ej. Sombra, Salvia, Ámbar..." class="styled-input" required />
+        <button type="submit" class="primary-btn">✨ Guardar nombre</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: FICHA AMPLIADA DE GRIMORIO EN CAMINO QR (#19) -->
+  <div id="qr-detail-modal" class="modal hidden">
+    <div class="modal-card grimoire-modal">
+      <span class="pet-frame-corner tl"></span>
+      <span class="pet-frame-corner br"></span>
+      <div class="modal-head">
+        <div>
+          <span id="qr-detail-kicker" class="stage-kicker">PASO 1 DE 8</span>
+          <h3 id="qr-detail-title">Título Infusión</h3>
+        </div>
+        <button id="btn-close-qr-detail" class="icon-close">✕</button>
+      </div>
+      <div id="qr-detail-body" class="grimoire-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: UNIVERSO ISLOTÉ — PUENTE TRANSMEDIA (#24) -->
+  <div id="transmedia-modal" class="modal hidden">
+    <div class="modal-card grimoire-modal">
+      <span class="pet-frame-corner tl"></span>
+      <span class="pet-frame-corner br"></span>
+      <div class="modal-head">
+        <div>
+          <span class="stage-kicker">ECOSISTEMA TRANSMEDIA</span>
+          <h3>Universo IsloTÉ</h3>
+        </div>
+        <button id="btn-close-transmedia" class="icon-close">✕</button>
+      </div>
+      <div class="transmedia-links-list">
+        <div class="tm-card">
+          <div>
+            <strong>📖 Novela Visual: El Peso del Olvido</strong>
+            <p>Descubre el origen de las dos hermanas en el laboratorio real de IsloTÉ.</p>
+          </div>
+          <a href="https://aslot11.github.io/terminal-transmedia1/" target="_blank" rel="noopener" class="primary-btn tm-btn">Abrir</a>
+        </div>
+        <div class="tm-card">
+          <div>
+            <strong>🍵 Herbolario & Tienda Oficial</strong>
+            <p>Explora las infusiones físicas con códigos QR desbloqueables.</p>
+          </div>
+          <button type="button" id="btn-jump-qr-from-tm" class="secondary-btn tm-btn">Ir a QR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: MENÚ OCULTO DE EXPOSICIÓN / DEMO (#28) -->
+  <div id="demo-admin-modal" class="modal hidden">
+    <div class="modal-card" style="border-color: var(--purple);">
+      <div class="modal-head">
+        <div>
+          <span class="stage-kicker" style="color:var(--purple);">CONTROL DE PRESENTACIÓN</span>
+          <h3>Panel de Demo en Clase</h3>
+        </div>
+        <button id="btn-close-demo-admin" class="icon-close">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button id="demo-add-coins" class="primary-btn">🪙 Sumar +100 Hojas de Oro</button>
+        <button id="demo-max-pet" class="secondary-btn">💚 Rellenar barras del gato al 100%</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button id="demo-set-step7" class="secondary-btn">📜 Ir al Paso 7/8</button>
+          <button id="demo-set-step8" class="secondary-btn">🏔️ Ir a la Cima (8/8)</button>
+        </div>
+        <button id="demo-reset-all" class="danger-btn">🗑️ Reiniciar App a cero</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY DE CELEBRACIÓN DE LA CIMA (#23) -->
+  <div id="summit-celebration-overlay" class="celebration-overlay hidden">
+    <div id="petals-container" class="petals-container"></div>
+    <div class="celebration-card">
+      <div class="celebration-crown">👑</div>
+      <span class="stage-kicker">CUMBRE DEL REINO ALCANZADA</span>
+      <h2>¡Has Completado el Camino de IsloTÉ!</h2>
+      <p>Las 8 infusiones han revelado su sabiduría. Has desbloqueado el reto secreto final: <strong>Duelo en la Cima</strong>.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+        <button id="btn-play-summit-now" class="primary-btn" style="padding:13px;">⚔️ Jugar Duelo en la Cima</button>
+        <button id="btn-close-celebration" class="skip-link">Continuar explorando</button>
+      </div>
     </div>
   </div>
 
@@ -275,22 +403,16 @@
       <span class="stage-kicker">EDICIÓN MÓVIL</span>
       <h2>Descarga la App de IsloTÉ</h2>
       <p>Instálala en tu móvil para cuidar a tu gato, escanear los códigos QR de las infusiones y jugar a pantalla completa.</p>
-
-      <button id="btn-install-now" class="primary-btn install-main-btn">
-        📲 Descargar e Instalar App
-      </button>
-
+      <button id="btn-install-now" class="primary-btn install-main-btn">📲 Descargar e Instalar App</button>
       <div id="ios-install-guide" class="install-steps hidden">
         <strong>Cómo instalar en iPhone:</strong>
         <p>1. Pulsa el icono <b>Compartir</b> en la barra inferior de Safari.</p>
         <p>2. Selecciona <b>"Añadir a pantalla de inicio"</b>.</p>
       </div>
-
       <div id="fallback-install-guide" class="install-steps hidden">
         <strong>Instalación rápida:</strong>
         <p>Pulsa el menú <b>⋮</b> arriba a la derecha en Chrome y elige <b>"Instalar aplicación"</b>.</p>
       </div>
-
       <button id="btn-skip-install" class="skip-link">Continuar en el navegador sin instalar</button>
     </div>
   </div>
