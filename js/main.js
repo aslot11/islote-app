@@ -130,8 +130,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Inicializar todos los módulos
-  InstallModule.init();
   window.updateHUD();
+  InstallModule.init();
   PetModule.init();
   QrPathModule.init();
   MinigamesModule.init();
