@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
     tmModal.classList.add("hidden");
     document.querySelector('.nav-btn[data-target="view-qr"]').click();
   });
-  
+
   // Visor integrado del Libro Juego a pantalla completa
   const novelOverlay = document.getElementById("librojuego-overlay");
   const novelIframe = document.getElementById("librojuego-iframe");
@@ -130,6 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Inicializar todos los módulos
+  InstallModule.init();
   window.updateHUD();
   PetModule.init();
   QrPathModule.init();
