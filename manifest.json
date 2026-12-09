@@ -1,25 +1,25 @@
 {
-  "id": "./",
+  "id": "/islote-app/",
   "name": "IsloTÉ — El Reino de las Infusiones",
   "short_name": "IsloTÉ",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/islote-app/index.html",
+  "scope": "/islote-app/",
   "display": "standalone",
   "background_color": "#101713",
   "theme_color": "#101713",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "./icon.png",
+      "src": "/islote-app/icon.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icon.png",
+      "src": "/islote-app/icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "maskable"
     }
   ]
 }
