@@ -15,36 +15,39 @@ window.PetModule = (function () {
     </svg>
   `;
 
-  function renderBaseCat() {
+  function renderCatImage(outfitObj) {
     const baseLayer = document.getElementById("pet-base-layer");
+    const badgeLayer = document.getElementById("pet-outfit-layer");
+    badgeLayer.innerHTML = "";
+
+    const targetSrc = (outfitObj && outfitObj.asset) ? outfitObj.asset : "assets/pet/gato_base.png";
     const img = document.createElement("img");
-    img.src = "assets/pet/gato_base.png";
-    img.alt = "Gato de IsloTÉ";
+    img.src = targetSrc;
+    img.alt = outfitObj ? `Gato con ${outfitObj.name}` : "Gato de IsloTÉ";
     img.className = "pet-asset-img";
+
     img.onerror = () => {
-      baseLayer.innerHTML = CAT_FALLBACK_SVG;
+      // Si aún no has subido la foto de ese outfit, intenta cargar el gato base + emoji
+      if (targetSrc !== "assets/pet/gato_base.png") {
+        const baseFallback = document.createElement("img");
+        baseFallback.src = "assets/pet/gato_base.png";
+        baseFallback.className = "pet-asset-img";
+        baseFallback.onerror = () => {
+          baseLayer.innerHTML = CAT_FALLBACK_SVG;
+        };
+        baseLayer.innerHTML = "";
+        baseLayer.appendChild(baseFallback);
+      } else {
+        baseLayer.innerHTML = CAT_FALLBACK_SVG;
+      }
+
+      if (outfitObj && outfitObj.id !== "none") {
+        badgeLayer.innerHTML = `<div class="outfit-badge-visual">${outfitObj.icon}</div>`;
+      }
     };
+
     baseLayer.innerHTML = "";
     baseLayer.appendChild(img);
-  }
-
-  function renderOutfitLayer(outfitObj) {
-    const layer = document.getElementById("pet-outfit-layer");
-    layer.innerHTML = "";
-    if (!outfitObj || outfitObj.id === "none") return;
-
-    if (outfitObj.asset) {
-      const img = document.createElement("img");
-      img.src = outfitObj.asset;
-      img.alt = outfitObj.name;
-      img.className = "pet-asset-img";
-      img.onerror = () => {
-        layer.innerHTML = `<div class="outfit-badge-visual">${outfitObj.icon}</div>`;
-      };
-      layer.appendChild(img);
-    } else {
-      layer.innerHTML = `<div class="outfit-badge-visual">${outfitObj.icon}</div>`;
-    }
   }
 
   function triggerStagePop() {
@@ -66,7 +69,7 @@ window.PetModule = (function () {
     document.getElementById("bar-happiness").style.width = `${s.pet.happiness}%`;
 
     const outfitObj = IsloteData.OUTFITS.find(o => o.id === s.pet.equippedOutfit);
-    renderOutfitLayer(outfitObj);
+    renderCatImage(outfitObj);
     renderWardrobe();
   }
 
@@ -97,7 +100,6 @@ window.PetModule = (function () {
   }
 
   function init() {
-    renderBaseCat();
     document.querySelectorAll(".action-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const s = AppState.get();

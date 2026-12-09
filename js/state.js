@@ -1,13 +1,13 @@
 window.IsloteData = {
   OUTFITS: [
-    { id: "none", name: "Natural", icon: "🐾", asset: null, unlockStep: 0 },
-    { id: "hat_leaf", name: "Boina Hoja", icon: "🍃", asset: "assets/outfits/hat_leaf.png", unlockStep: 1 },
-    { id: "scarf_gold", name: "Bufanda Solar", icon: "🧣", asset: "assets/outfits/scarf_gold.png", unlockStep: 2 },
-    { id: "glasses_bot", name: "Lentes Alquim.", icon: "👓", asset: "assets/outfits/glasses_bot.png", unlockStep: 3 },
-    { id: "crown_flower", name: "Corona Silvestre", icon: "🌸", asset: "assets/outfits/crown_flower.png", unlockStep: 4 },
-    { id: "cloak_mist", name: "Capa Niebla", icon: "🧥", asset: "assets/outfits/cloak_mist.png", unlockStep: 5 },
-    { id: "amulet_te", name: "Amuleto IsloTÉ", icon: "🔮", asset: "assets/outfits/amulet_te.png", unlockStep: 6 },
-    { id: "hat_witch", name: "Sombrero Guardiana", icon: "🎩", asset: "assets/outfits/hat_witch.png", unlockStep: 7 }
+    { id: "none", name: "Natural", icon: "🐾", asset: "assets/pet/gato_base.png", unlockStep: 0 },
+    { id: "hat_leaf", name: "Boina Hoja", icon: "🍃", asset: "assets/pet/gato_hat_leaf.png", unlockStep: 1 },
+    { id: "scarf_gold", name: "Bufanda Solar", icon: "🧣", asset: "assets/pet/gato_scarf_gold.png", unlockStep: 2 },
+    { id: "glasses_bot", name: "Lentes Alquim.", icon: "👓", asset: "assets/pet/gato_glasses_bot.png", unlockStep: 3 },
+    { id: "crown_flower", name: "Corona Silvestre", icon: "🌸", asset: "assets/pet/gato_crown_flower.png", unlockStep: 4 },
+    { id: "cloak_mist", name: "Capa Niebla", icon: "🧥", asset: "assets/pet/gato_cloak_mist.png", unlockStep: 5 },
+    { id: "amulet_te", name: "Amuleto IsloTÉ", icon: "🔮", asset: "assets/pet/gato_amulet_te.png", unlockStep: 6 },
+    { id: "hat_witch", name: "Sombrero Guardiana", icon: "🎩", asset: "assets/pet/gato_hat_witch.png", unlockStep: 7 }
   ],
 
   QR_PATH: [
