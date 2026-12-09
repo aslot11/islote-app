@@ -39,51 +39,89 @@
 
     <!-- Contenedor principal de pantallas -->
     <main class="app-content">
+      
       <!-- PESTAÑA 1: MASCOTA VIRTUAL -->
       <section id="view-pet" class="view active">
-        <div class="pet-stage">
+        <div class="pet-stage theme-default" id="pet-stage-card">
+          <div id="pet-bg-ambient" class="pet-bg-ambient"></div>
           <div class="pet-frame-corner tl"></div>
           <div class="pet-frame-corner br"></div>
-          <span class="stage-kicker">COMPAÑERO DEL INVERNADERO</span>
+          <span id="stage-location-label" class="stage-kicker">INVERNADERO BASE</span>
 
-          <div class="pet-layers" id="pet-stage-box">
+          <!-- Burbuja de estado cuando necesita algo -->
+          <div id="pet-need-bubble" class="pet-need-bubble hidden">🍵</div>
+
+          <div class="pet-layers state-calm" id="pet-stage-box">
             <div id="pet-base-layer" class="layer"></div>
             <div id="pet-outfit-layer" class="layer"></div>
+            <div id="pet-particles-layer" class="particles-layer"></div>
           </div>
 
-          <p id="pet-mood-text" class="pet-mood">Tu compañero botánico ronronea tranquilo.</p>
+          <p id="pet-mood-text" class="pet-mood">«Tu compañero botánico ronronea tranquilo.»</p>
         </div>
 
         <!-- Métricas de cuidado -->
         <div class="care-metrics">
-          <div class="metric">
+          <div class="metric" id="metric-hunger">
             <div class="metric-head"><span>🍵 Infusión</span><span id="val-hunger">75%</span></div>
             <div class="progress-track"><div id="bar-hunger" class="progress-fill green" style="width: 75%"></div></div>
           </div>
-          <div class="metric">
+          <div class="metric" id="metric-energy">
             <div class="metric-head"><span>🌙 Energía</span><span id="val-energy">80%</span></div>
             <div class="progress-track"><div id="bar-energy" class="progress-fill gold" style="width: 80%"></div></div>
           </div>
-          <div class="metric">
+          <div class="metric" id="metric-happiness">
             <div class="metric-head"><span>✨ Ánimo</span><span id="val-happiness">70%</span></div>
             <div class="progress-track"><div id="bar-happiness" class="progress-fill purple" style="width: 70%"></div></div>
           </div>
         </div>
 
-        <!-- Botones de cuidado -->
+        <!-- Botones de cuidado con coste en monedas -->
         <div class="care-actions">
-          <button class="action-btn" data-care="feed">🍵 Infusión</button>
-          <button class="action-btn" data-care="rest">💤 Descansar</button>
-          <button class="action-btn" data-care="pet">🐾 Acariciar</button>
+          <button class="action-btn" data-care="feed">
+            <span class="care-label">🍵 Infusión</span>
+            <span class="care-cost">10 🪙</span>
+          </button>
+          <button class="action-btn" data-care="rest">
+            <span class="care-label">💤 Descansar</span>
+            <span class="care-cost">5 🪙</span>
+          </button>
+          <button class="action-btn" data-care="pet">
+            <span class="care-label">🐾 Acariciar</span>
+            <span class="care-cost">5 🪙</span>
+          </button>
         </div>
 
-        <!-- Armario de Outfits -->
+        <!-- Bloque con pestañas: Armario (QR) y Tienda Botánica (Monedas) -->
         <div class="card-block">
-          <div class="block-header">
-            <h2>Armario Botánico</h2>
-            <span class="hint">Desbloquea prendas en el Camino QR</span>
+          <div class="subtabs-bar">
+            <button class="subtab-btn active" data-subtab="wardrobe">👗 Armario (QR)</button>
+            <button class="subtab-btn" data-subtab="shop">🌿 Tienda Botánica (🪙)</button>
           </div>
-          <div id="wardrobe-grid" class="wardrobe-grid"></div>
+
+          <!-- Subpestaña A: Armario de Outfits -->
+          <div id="subpanel-wardrobe" class="subpanel active">
+            <div class="block-header">
+              <h2>Prendas Desbloqueadas</h2>
+              <span class="hint">Avanza en el Camino QR</span>
+            </div>
+            <div id="wardrobe-grid" class="wardrobe-grid"></div>
+          </div>
+
+          <!-- Subpestaña B: Tienda de Escenarios y Elixires -->
+          <div id="subpanel-shop" class="subpanel hidden">
+            <div class="block-header">
+              <h2>Elixires Alquímicos</h2>
+              <span class="hint">Uso inmediato</span>
+            </div>
+            <div id="shop-elixirs-grid" class="shop-list"></div>
+
+            <div class="block-header" style="margin-top: 12px;">
+              <h2>Escenarios del Reino</h2>
+              <span class="hint">Cambia el entorno del gato</span>
+            </div>
+            <div id="shop-backgrounds-grid" class="shop-list"></div>
+          </div>
         </div>
       </section>
 
@@ -167,13 +205,26 @@
     </nav>
   </div>
 
-  <!-- Modal para jugar minijuegos -->
+  <!-- Modal ornamental para jugar minijuegos -->
   <div id="game-modal" class="modal hidden">
-    <div class="modal-card">
+    <div class="modal-card alembic-modal">
+      <span class="pet-frame-corner tl"></span>
+      <span class="pet-frame-corner br"></span>
+
       <div class="modal-head">
-        <h3 id="game-modal-title">Minijuego</h3>
-        <button id="btn-close-game" class="icon-close">✕</button>
+        <div>
+          <span class="stage-kicker">PRUEBA DEL INVERNADERO</span>
+          <h3 id="game-modal-title">Minijuego</h3>
+        </div>
+        <button id="btn-close-game" class="icon-close" aria-label="Cerrar juego">✕</button>
       </div>
+
+      <!-- Franja del compañero gato (se oculta automáticamente en modo Web) -->
+      <div id="game-pet-banner" class="game-pet-banner">
+        <span id="game-pet-avatar" class="game-pet-avatar">🐱</span>
+        <span id="game-pet-reaction" class="game-pet-reaction">Tu gato observa atento la prueba...</span>
+      </div>
+
       <div id="game-canvas-area" class="game-canvas-area"></div>
     </div>
   </div>
