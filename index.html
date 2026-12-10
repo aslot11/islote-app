@@ -193,42 +193,94 @@
         </div>
       </section>
 
-      <!-- PESTAÑA 4: ORÁCULO (CHATBOT DIFY) -->
+      <!-- PESTAÑA 4: ORÁCULO — ESCENARIO DE NOVELA VISUAL -->
       <section id="view-oracle" class="view">
-        <div class="oracle-sanctuary">
-          <div class="pet-frame-corner tl"></div>
-          <div class="pet-frame-corner br"></div>
-          <div class="oracle-spores"></div>
+        <div class="vn-oracle-stage">
+          <!-- Fondo del invernadero (usa respaldo CSS hasta que subas invernadero_bg.jpg) -->
+          <img id="vn-oracle-bg" class="vn-oracle-bg" src="assets/oracle/invernadero_bg.jpg" alt=""
+               onerror="this.style.display='none';" />
+          <div class="vn-greenhouse-arch" aria-hidden="true"></div>
+          <div class="vn-oracle-vignette" aria-hidden="true"></div>
+          <div class="oracle-spores" aria-hidden="true"></div>
 
-          <button id="btn-reset-oracle" class="oracle-reset-btn" title="Borrar historial y empezar nueva consulta">
-            🔄 Nueva consulta
-          </button>
+          <!-- HUD superior transparente -->
+          <div class="vn-oracle-hud">
+            <div id="guardian-status" class="vn-status-pill">
+              <span class="status-dot"></span>
+              <span id="guardian-status-text">En reposo · Escucha tus dolencias</span>
+            </div>
+            <button type="button" id="btn-reset-oracle" class="vn-reset-btn" title="Iniciar nueva consulta">
+              🔄 Nueva consulta
+            </button>
+          </div>
 
-          <div id="guardian-stage" class="guardian-medallion state-idle">
-            <div class="guardian-ring"></div>
+          <!-- Susurro flotante con la última pregunta del usuario -->
+          <div id="vn-user-whisper" class="vn-user-whisper hidden">
+            <span class="whisper-label">TU CONSULTA</span>
+            <p id="vn-whisper-text"></p>
+          </div>
+
+          <!-- Sprite de medio cuerpo de La Guardiana -->
+          <div id="guardian-stage" class="vn-guardian-wrap state-idle">
+            <div class="vn-guardian-aura"></div>
             <img id="guardian-img" src="assets/oracle/guardiana_idle.png" alt="La Guardiana del Invernadero"
                  onerror="this.style.display='none'; document.getElementById('guardian-fallback').style.display='flex';" />
-            <div id="guardian-fallback" class="guardian-fallback">
-              <svg viewBox="0 0 100 100" width="54" height="54" aria-hidden="true">
-                <circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="4 3"/>
-                <path d="M50 20 C65 36, 65 60, 50 78 C35 60, 35 36, 50 20 Z" fill="rgba(92,163,118,0.28)" stroke="#d4af37" stroke-width="1.8"/>
-                <line x1="50" y1="24" x2="50" y2="82" stroke="#d4af37" stroke-width="1.5"/>
-                <circle cx="50" cy="48" r="5" fill="#d4af37"/>
+
+            <!-- Respaldo visual místico mientras subes los 3 PNG -->
+            <div id="guardian-fallback" class="vn-guardian-fallback">
+              <div class="vn-emblem-ring outer"></div>
+              <div class="vn-emblem-ring inner"></div>
+              <svg viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+                <path d="M60 16 C82 38, 82 72, 60 98 C38 72, 38 38, 60 16 Z"
+                      fill="rgba(92,163,118,0.22)" stroke="#d4af37" stroke-width="1.8"/>
+                <path d="M60 32 C72 48, 72 68, 60 86 C48 68, 48 48, 60 32 Z"
+                      fill="rgba(212,175,55,0.14)" stroke="#e6c86e" stroke-width="1.1"/>
+                <line x1="60" y1="22" x2="60" y2="104" stroke="#d4af37" stroke-width="1.5"/>
+                <circle cx="60" cy="56" r="5" fill="#d4af37"/>
               </svg>
             </div>
           </div>
 
-          <div class="oracle-title-block">
-            <span class="stage-kicker">ORÁCULO DEL HERBARIO</span>
-            <h2>La Guardiana del Invernadero</h2>
-            <p id="guardian-status" class="guardian-status">
-              <span class="status-dot"></span> En reposo · Escucha tus dolencias
-            </p>
+          <!-- Caja narrativa de terciopelo estilo El Peso del Olvido -->
+          <div id="vn-dialogue-box" class="vn-dialogue-box">
+            <svg class="vn-corner tl" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M2 34V10C2 5.58 5.58 2 10 2H34" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="9" cy="9" r="2.2" fill="currentColor"/>
+            </svg>
+            <svg class="vn-corner tr" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M2 34V10C2 5.58 5.58 2 10 2H34" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="9" cy="9" r="2.2" fill="currentColor"/>
+            </svg>
+            <svg class="vn-corner bl" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M2 34V10C2 5.58 5.58 2 10 2H34" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="9" cy="9" r="2.2" fill="currentColor"/>
+            </svg>
+            <svg class="vn-corner br" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M2 34V10C2 5.58 5.58 2 10 2H34" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="9" cy="9" r="2.2" fill="currentColor"/>
+            </svg>
+
+            <!-- Placa de latón del hablante -->
+            <div class="vn-speaker-plaque">
+              <span class="vn-rivet"></span>
+              <span>🌿 LA GUARDIANA</span>
+              <span class="vn-rivet"></span>
+            </div>
+
+            <!-- Texto con máquina de escribir -->
+            <div id="vn-dialogue-text" class="vn-dialogue-text"></div>
+
+            <!-- Controles de paginación de la respuesta -->
+            <div class="vn-dialogue-footer">
+              <div id="vn-page-dots" class="vn-page-dots"></div>
+              <button type="button" id="btn-vn-next" class="vn-next-btn hidden">
+                Continuar ➔
+              </button>
+            </div>
           </div>
         </div>
 
-        <div id="oracle-messages" class="oracle-messages"></div>
-
+        <!-- Píldoras de consulta rápida -->
         <div class="oracle-chips" id="oracle-quick-chips">
           <button type="button" class="oracle-chip" data-prompt="Me siento pesado después de comer, ¿qué infusión me recomiendas?">
             🍵 Digestión pesada
@@ -244,8 +296,9 @@
           </button>
         </div>
 
+        <!-- Barra de entrada -->
         <form id="oracle-form" class="oracle-form">
-          <input id="oracle-input" type="text" placeholder="Describe tus síntomas o pregunta..." autocomplete="off" required />
+          <input id="oracle-input" type="text" placeholder="Susurra tu dolencia o pregunta..." autocomplete="off" required />
           <button type="submit" id="oracle-submit-btn" class="primary-btn oracle-send-btn">✨ Consultar</button>
         </form>
       </section>
