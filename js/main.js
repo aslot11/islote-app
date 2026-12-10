@@ -54,21 +54,38 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector('.nav-btn[data-target="view-qr"]').click();
   });
 
-  // Visor integrado del Libro Juego a pantalla completa
+  // Visor integrado del Libro Juego a pantalla completa + control de orientación
   const novelOverlay = document.getElementById("librojuego-overlay");
   const novelIframe = document.getElementById("librojuego-iframe");
 
   document.getElementById("btn-launch-librojuego").addEventListener("click", () => {
     AudioFX.oracle();
     tmModal.classList.add("hidden");
+    novelOverlay.classList.remove("force-landscape");
     novelIframe.src = "librojuego/index.html";
     novelOverlay.classList.remove("hidden");
+
+    if (screen.orientation && screen.orientation.lock) {
+      screen.orientation.lock("landscape").catch(() => {});
+    }
+  });
+
+  document.getElementById("btn-rotate-librojuego").addEventListener("click", () => {
+    AudioFX.tap();
+    novelOverlay.classList.toggle("force-landscape");
   });
 
   document.getElementById("btn-close-librojuego").addEventListener("click", () => {
     AudioFX.tap();
     novelOverlay.classList.add("hidden");
+    novelOverlay.classList.remove("force-landscape");
     novelIframe.src = "about:blank";
+
+    if (screen.orientation && screen.orientation.lock) {
+      screen.orientation.lock("portrait").catch(() => {
+        if (screen.orientation.unlock) screen.orientation.unlock();
+      });
+    }
   });
 
   // Menú oculto de Exposición / Demo al pulsar 3 veces el logo (#28)

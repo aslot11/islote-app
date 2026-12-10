@@ -1,4 +1,4 @@
-const CACHE_NAME = "islote-pwa-v4";
+const CACHE_NAME = "islote-pwa-v5";
 const CORE_ASSETS = [
   "/islote-app/",
   "/islote-app/index.html",
