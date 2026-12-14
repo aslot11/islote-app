@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jardín de Pruebas — IsloTÉ Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+  <style>
+    body {
+      background: #090e0b;
+      padding: 24px 14px;
+      display: block;
+    }
+    .web-games-wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+      background: radial-gradient(circle at top, #18261f 0%, #0e1511 80%);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 24px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+    .web-games-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .web-games-header h1 {
+      color: var(--gold);
+      font-size: 1.5rem;
+      margin: 4px 0 6px;
+    }
+    .web-games-header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .web-games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="web-games-wrapper">
+    <div class="web-games-header">
+      <span class="stage-kicker">UNIVERSO ISLOTÉ · EDICIÓN WEB</span>
+      <h1>🌿 Jardín de Pruebas Alquímicas</h1>
+      <p>Pon a prueba tus reflejos, memoria y precisión destilando los remedios del reino.</p>
+    </div>
+
+    <div class="difficulty-bar" id="web-diff-bar" style="max-width:360px;margin:0 auto;">
+      <button type="button" class="diff-btn active" data-diff="aprendiz">🌱 Aprendiz</button>
+      <button type="button" class="diff-btn" data-diff="maestro">🔥 Maestro</button>
+    </div>
+
+    <div id="web-games-grid" class="web-games-grid"></div>
+  </div>
+
+  <!-- Modal compartido sin franja de mascota -->
+  <div id="game-modal" class="modal hidden">
+    <div class="modal-card alembic-modal">
+      <span class="pet-frame-corner tl"></span>
+      <span class="pet-frame-corner br"></span>
+      <div class="modal-head">
+        <div>
+          <span id="web-modal-diff" class="stage-kicker">MODO APRENDIZ</span>
+          <h3 id="game-modal-title">Minijuego</h3>
+        </div>
+        <button id="btn-close-game" class="icon-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="game-canvas-area" class="game-canvas-area"></div>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/minigames.js"></script>
+  <script>
+    (function () {
+      const WEB_GAMES = [
+        { id: "cosecha", title: "1. Cosecha o Poda", desc: "Recolecta brotes sanos antes de que se marchiten y evita esporas.", minScore: 70 },
+        { id: "infusion", title: "2. Prepara la Infusión", desc: "Memoriza el orden exacto de los ingredientes curativos.", minScore: 90 },
+        { id: "malestar", title: "3. Freno al Malestar", desc: "Disipa las nubes oscuras antes de que alcancen el brote.", minScore: 80 },
+        { id: "equilibrio", title: "4. Equilibrio en el Reino", desc: "Fija 3 pulsos áureos consecutivos en el alambique.", minScore: 100 }
+      ];
+
+      let currentDiff = "aprendiz";
+      const grid = document.getElementById("web-games-grid");
+
+      grid.innerHTML = WEB_GAMES.map(g => `
+        <div class="game-card">
+          <div>
+            <strong>🎮 ${g.title}</strong>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">${g.desc}</p>
+          </div>
+          <button class="primary-btn" data-web-game="${g.id}" style="white-space:nowrap;">Jugar</button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("#web-diff-bar .diff-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          AudioFX.tap();
+          currentDiff = btn.dataset.diff;
+          document.querySelectorAll("#web-diff-bar .diff-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+
+      grid.querySelectorAll("button[data-web-game]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const g = WEB_GAMES.find(item => item.id === btn.dataset.webGame);
+          if (!g) return;
+          AudioFX.tap();
+          document.getElementById("game-modal-title").textContent = g.title;
+          document.getElementById("web-modal-diff").textContent =
+            currentDiff === "maestro" ? "🔥 MODO MAESTRO" : "🌱 MODO APRENDIZ";
+          document.getElementById("game-modal").classList.remove("hidden");
+
+          MinigamesModule.mountGame(g.id, document.getElementById("game-canvas-area"), {
+            mode: "web",
+            difficulty: currentDiff,
+            minScore: g.minScore
+          });
+        });
+      });
+
+      document.getElementById("btn-close-game").addEventListener("click", () => {
+        document.getElementById("game-modal").classList.add("hidden");
+      });
+    })();
+  </script>
+</body>
+</html>
