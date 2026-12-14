@@ -1118,40 +1118,33 @@
     toggleFullscreen() {
       const target = document.getElementById("game-viewport") || document.documentElement;
       const isNativeFull = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-      const isTheater = target.classList.contains("is-theater-mode");
 
-      if (isNativeFull || isTheater) {
-        target.classList.remove("is-theater-mode");
-        if (this.dom.btnFullscreenToggle) {
-          this.dom.btnFullscreenToggle.classList.remove("is-fullscreen");
-        }
-        if (isNativeFull) {
-          if (document.exitFullscreen) {
-            document.exitFullscreen().catch(() => {});
-          } else if (document.webkitExitFullscreen) {
-            document.webkitExitFullscreen();
-          }
+      if (isNativeFull) {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
         }
         return;
       }
 
-      const activateTheaterFallback = () => {
-        target.classList.add("is-theater-mode");
-        if (this.dom.btnFullscreenToggle) {
-          this.dom.btnFullscreenToggle.classList.add("is-fullscreen");
+      // Si está incrustado dentro de Wix (iframe de terceros) y Wix bloquea fullscreen, abrir en pestaña completa
+      const openStandalone = () => {
+        if (window.self !== window.top) {
+          window.open(window.location.href, "_blank", "noopener,noreferrer");
         }
       };
 
       if (target.requestFullscreen) {
-        target.requestFullscreen().catch(activateTheaterFallback);
+        target.requestFullscreen().catch(openStandalone);
       } else if (target.webkitRequestFullscreen) {
         try {
           target.webkitRequestFullscreen();
         } catch (e) {
-          activateTheaterFallback();
+          openStandalone();
         }
       } else {
-        activateTheaterFallback();
+        openStandalone();
       }
     }
 
