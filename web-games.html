@@ -873,21 +873,34 @@
 
   <script src="js/audio.js"></script>
   <script src="js/minigames.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/minigames.js"></script>
   <script>
-    (function () {
-      /* --- CAMBIO ENTRE PESTAÑAS (ARCADE / TEST / ORÁCULO) --- */
-      document.querySelectorAll(".hub-tab").forEach(tab => {
-        tab.addEventListener("click", () => {
-          if (window.AudioFX) AudioFX.tap();
-          const target = tab.dataset.section;
-          document.querySelectorAll(".hub-tab").forEach(t => t.classList.remove("active"));
-          document.querySelectorAll(".hub-panel").forEach(p => p.classList.remove("active"));
-          tab.classList.add("active");
-          document.getElementById(`panel-${target}`).classList.add("active");
+    document.addEventListener("DOMContentLoaded", function () {
+      function safeTap() {
+        try {
+          if (window.AudioFX && typeof AudioFX.tap === "function") AudioFX.tap();
+        } catch (e) {}
+      }
+
+      /* --- 1. CAMBIO ENTRE PESTAÑAS (ARCADE / TEST / ORÁCULO) --- */
+      const tabs = document.querySelectorAll(".hub-tab");
+      const panels = document.querySelectorAll(".hub-panel");
+
+      tabs.forEach(tab => {
+        tab.addEventListener("click", function (e) {
+          e.preventDefault();
+          safeTap();
+          const target = this.getAttribute("data-section");
+          tabs.forEach(t => t.classList.remove("active"));
+          panels.forEach(p => p.classList.remove("active"));
+          this.classList.add("active");
+          const targetPanel = document.getElementById("panel-" + target);
+          if (targetPanel) targetPanel.classList.add("active");
         });
       });
 
-      /* --- CARRUSEL DE ARCADE --- */
+      /* --- 2. CARRUSEL DE ARCADE --- */
       const GAMES = [
         { id: "cosecha", numeral: "PRUEBA I DE IV", title: "Cosecha o Poda", emblem: "🌿", coverImg: "", minScore: 70 },
         { id: "infusion", numeral: "PRUEBA II DE IV", title: "Prepara la Infusión", emblem: "🫖", coverImg: "", minScore: 90 },
@@ -918,8 +931,9 @@
         `).join("");
 
         dotsEl.querySelectorAll(".dot-btn").forEach(dot => {
-          dot.addEventListener("click", () => {
-            if (window.AudioFX) AudioFX.tap();
+          dot.addEventListener("click", (e) => {
+            e.stopPropagation();
+            safeTap();
             currentIndex = Number(dot.dataset.idx);
             renderCarousel();
           });
@@ -929,27 +943,32 @@
       function launchCurrentGame() {
         const g = GAMES[currentIndex];
         if (!g) return;
-        if (window.AudioFX) AudioFX.tap();
+        safeTap();
         document.getElementById("game-modal-title").textContent = g.title;
         document.getElementById("web-modal-diff").textContent =
           currentDiff === "maestro" ? "MODO MAESTRO" : "MODO APRENDIZ";
         document.getElementById("game-modal").classList.remove("hidden");
 
-        MinigamesModule.mountGame(g.id, document.getElementById("game-canvas-area"), {
-          mode: "web",
-          difficulty: currentDiff,
-          minScore: g.minScore
-        });
+        const area = document.getElementById("game-canvas-area");
+        if (window.MinigamesModule && typeof MinigamesModule.mountGame === "function") {
+          MinigamesModule.mountGame(g.id, area, {
+            mode: "web",
+            difficulty: currentDiff,
+            minScore: g.minScore
+          });
+        } else {
+          area.innerHTML = `<p style="padding:20px; text-align:center;">No se pudo cargar el módulo de minijuegos (<code>js/minigames.js</code>).</p>`;
+        }
       }
 
       document.getElementById("btn-prev-game").addEventListener("click", () => {
-        if (window.AudioFX) AudioFX.tap();
+        safeTap();
         currentIndex = (currentIndex - 1 + GAMES.length) % GAMES.length;
         renderCarousel();
       });
 
       document.getElementById("btn-next-game").addEventListener("click", () => {
-        if (window.AudioFX) AudioFX.tap();
+        safeTap();
         currentIndex = (currentIndex + 1) % GAMES.length;
         renderCarousel();
       });
@@ -958,7 +977,7 @@
 
       document.querySelectorAll("#web-diff-bar .diff-pill").forEach(btn => {
         btn.addEventListener("click", () => {
-          if (window.AudioFX) AudioFX.tap();
+          safeTap();
           currentDiff = btn.dataset.diff;
           document.querySelectorAll("#web-diff-bar .diff-pill").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
@@ -966,15 +985,20 @@
       });
 
       document.getElementById("btn-close-game").addEventListener("click", () => {
+        try {
+          if (window.MinigamesModule && typeof MinigamesModule.cleanup === "function") {
+            MinigamesModule.cleanup();
+          }
+        } catch (e) {}
+        document.getElementById("game-canvas-area").innerHTML = "";
         document.getElementById("game-modal").classList.add("hidden");
       });
 
-     /* --- ORÁCULO CON BUSTO ANIMADO (3 ESTADOS + MÁQUINA DE ESCRIBIR + DIFY) --- */
+      /* --- 3. ORÁCULO CON BUSTO ANIMADO + DIFY --- */
       const DIFY_ENDPOINT = "https://api.dify.ai/v1/chat-messages";
       const DIFY_KEY = "app-vsdnQyy7jqs2rhOq5Z0Pj28p";
       let conversationId = "";
 
-      // Si tus imágenes en assets/ tienen otro nombre (ej. .webp o .jpg), ajústalo aquí:
       const SPRITES = {
         idle: "assets/oracle/bruja-idle.png",
         thinking: "assets/oracle/bruja-thinking.png",
@@ -996,24 +1020,21 @@
       let isTyping = false;
       let currentPageFull = "";
 
-      // Si algún sprite opcional no existe todavía, mantiene el idle sin icono roto
-      spriteEl.addEventListener("error", () => {
-        if (!spriteEl.src.endsWith(SPRITES.idle)) {
-          spriteEl.src = SPRITES.idle;
-        }
-      });
+      if (spriteEl) {
+        spriteEl.addEventListener("error", () => {
+          if (!spriteEl.src.endsWith(SPRITES.idle)) {
+            spriteEl.src = SPRITES.idle;
+          }
+        });
+      }
 
       function setWitchState(state) {
+        if (!spriteEl) return;
         spriteEl.classList.remove("state-idle", "state-thinking", "state-talking");
         spriteEl.classList.add(`state-${state}`);
         spriteEl.src = SPRITES[state] || SPRITES.idle;
-
-        const labels = {
-          idle: "En reposo",
-          thinking: "Destilando...",
-          talking: "Hablando"
-        };
-        badgeEl.textContent = labels[state] || "En reposo";
+        const labels = { idle: "En reposo", thinking: "Destilando...", talking: "Hablando" };
+        if (badgeEl) badgeEl.textContent = labels[state] || "En reposo";
       }
 
       function splitIntoPages(text, maxChars = 220) {
@@ -1128,12 +1149,13 @@
 
       document.querySelectorAll(".oracle-pill").forEach(pill => {
         pill.addEventListener("click", () => {
-          if (window.AudioFX) AudioFX.tap();
+          safeTap();
           askOracle(pill.dataset.q);
         });
       });
-      });
 
+      renderCarousel();
+    });
   </script>
 </body>
 </html>
