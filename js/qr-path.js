@@ -1,10 +1,11 @@
 window.QrPathModule = (function () {
   let html5QrScanner = null;
 
-  // Renderiza el sendero visual ascendente (Paso 8 en la Cima -> Paso 1 en la Base) (#22)
   function render() {
     const completed = AppState.get().qrStepsCompleted;
     const mapContainer = document.getElementById("qr-trail-map");
+    if (!mapContainer) return;
+
     const reversedSteps = [...IsloteData.QR_PATH].reverse();
 
     mapContainer.innerHTML = reversedSteps.map((item, idx) => {
@@ -37,13 +38,12 @@ window.QrPathModule = (function () {
 
     mapContainer.querySelectorAll(".trail-node-card.unlocked").forEach(btn => {
       btn.addEventListener("click", () => {
-        AudioFX.tap();
+        if (window.AudioFX) AudioFX.tap();
         openGrimoireDetail(Number(btn.dataset.step));
       });
     });
   }
 
-  // Modal de ficha ampliada del Grimorio (#19)
   function openGrimoireDetail(stepNum) {
     const item = IsloteData.QR_PATH.find(s => s.step === stepNum);
     if (!item) return;
@@ -77,12 +77,12 @@ window.QrPathModule = (function () {
     if (equipBtn && outfit) {
       equipBtn.addEventListener("click", () => {
         AppState.updatePet({ equippedOutfit: outfit.id });
-        AudioFX.equip();
+        if (window.AudioFX) AudioFX.equip();
         if (window.PetModule) PetModule.render();
         modal.classList.add("hidden");
-        // Cambiar a la pestaña de la mascota para verla puesta
-        document.querySelector('.nav-btn[data-target="view-pet"]').click();
-        showToast(`${outfit.name} equipado en tu gato`);
+        const petNav = document.querySelector('.nav-btn[data-target="view-pet"]');
+        if (petNav) petNav.click();
+        if (window.showToast) showToast(`${outfit.name} equipado en tu gato`);
       });
     }
 
@@ -90,17 +90,18 @@ window.QrPathModule = (function () {
     if (summitGameBtn) {
       summitGameBtn.addEventListener("click", () => {
         modal.classList.add("hidden");
-        document.querySelector('.nav-btn[data-target="view-games"]').click();
+        const gamesNav = document.querySelector('.nav-btn[data-target="view-games"]');
+        if (gamesNav) gamesNav.click();
       });
     }
 
     modal.classList.remove("hidden");
   }
 
-  // Celebración a pantalla completa con lluvia de pétalos y trompeta (#23)
   function triggerSummitCelebration() {
     const overlay = document.getElementById("summit-celebration-overlay");
     const petalsBox = document.getElementById("petals-container");
+    if (!overlay || !petalsBox) return;
     petalsBox.innerHTML = "";
 
     const symbols = ["🌸", "🍃", "✨", "🌿", "🌼"];
@@ -114,17 +115,21 @@ window.QrPathModule = (function () {
       petalsBox.appendChild(p);
     }
 
-    AudioFX.trumpet();
+    if (window.AudioFX) AudioFX.trumpet();
     overlay.classList.remove("hidden");
   }
 
   function handleScanSuccess(codeText) {
-    const res = AppState.advanceQrStep(codeText);
+    const cleanCode = String(codeText || "").trim();
+    if (!cleanCode) return;
+
+    const res = AppState.advanceQrStep(cleanCode);
     if (!res.ok) {
-      AudioFX.error();
-      showToast(res.reason);
+      if (window.AudioFX) AudioFX.error();
+      if (window.showToast) showToast(res.reason);
       return;
     }
+
     render();
     if (window.PetModule) PetModule.render();
     if (window.MinigamesModule) MinigamesModule.render();
@@ -132,64 +137,98 @@ window.QrPathModule = (function () {
     if (res.step === 8) {
       triggerSummitCelebration();
     } else {
-      AudioFX.unlock();
-      showToast(`🌿 ¡Paso ${res.step}/8 desbloqueado! Toca el nodo para ver su ficha`);
+      if (window.AudioFX) AudioFX.unlock();
+      if (window.showToast) showToast(`🌿 ¡Paso ${res.step}/8 desbloqueado! Toca el nodo para ver su ficha`);
+    }
+  }
+
+  // Detecta si la app se abrió escaneando una caja física con ?qr=...
+  function checkUrlQrParam() {
+    const params = new URLSearchParams(window.location.search);
+    const qrParam = params.get("qr");
+    if (qrParam) {
+      const qrNav = document.querySelector('.nav-btn[data-target="view-qr"]');
+      if (qrNav) qrNav.click();
+      setTimeout(() => handleScanSuccess(qrParam), 350);
+      // Limpia el parámetro de la barra de direcciones para evitar re-ejecuciones al recargar
+      window.history.replaceState({}, document.title, window.location.pathname);
     }
   }
 
   function init() {
-    document.getElementById("btn-simulate-qr").addEventListener("click", () => {
-      const nextNum = AppState.get().qrStepsCompleted + 1;
-      handleScanSuccess(`DEMO_QR_${nextNum}_${Date.now()}`);
-    });
+    const simBtn = document.getElementById("btn-simulate-qr");
+    if (simBtn) {
+      simBtn.addEventListener("click", () => {
+        const nextNum = AppState.get().qrStepsCompleted + 1;
+        handleScanSuccess(`DEMO_QR_${nextNum}_${Date.now()}`);
+      });
+    }
 
-    document.getElementById("btn-close-qr-detail").addEventListener("click", () => {
-      document.getElementById("qr-detail-modal").classList.add("hidden");
-    });
+    const closeDetailBtn = document.getElementById("btn-close-qr-detail");
+    if (closeDetailBtn) {
+      closeDetailBtn.addEventListener("click", () => {
+        document.getElementById("qr-detail-modal").classList.add("hidden");
+      });
+    }
 
-    document.getElementById("btn-close-celebration").addEventListener("click", () => {
-      document.getElementById("summit-celebration-overlay").classList.add("hidden");
-    });
+    const closeCelBtn = document.getElementById("btn-close-celebration");
+    if (closeCelBtn) {
+      closeCelBtn.addEventListener("click", () => {
+        document.getElementById("summit-celebration-overlay").classList.add("hidden");
+      });
+    }
 
-    document.getElementById("btn-play-summit-now").addEventListener("click", () => {
-      document.getElementById("summit-celebration-overlay").classList.add("hidden");
-      document.querySelector('.nav-btn[data-target="view-games"]').click();
-    });
+    const playSummitBtn = document.getElementById("btn-play-summit-now");
+    if (playSummitBtn) {
+      playSummitBtn.addEventListener("click", () => {
+        document.getElementById("summit-celebration-overlay").classList.add("hidden");
+        const gamesNav = document.querySelector('.nav-btn[data-target="view-games"]');
+        if (gamesNav) gamesNav.click();
+      });
+    }
 
     const panel = document.getElementById("qr-scanner-panel");
-    document.getElementById("btn-scan-camera").addEventListener("click", async () => {
-      panel.classList.remove("hidden");
-      if (!window.Html5Qrcode) {
-        showToast("Lector QR no disponible sin conexión");
-        return;
-      }
-      html5QrScanner = new Html5Qrcode("qr-reader-box");
-      try {
-        await html5QrScanner.start(
-          { facingMode: "environment" },
-          { fps: 10, qrbox: 200 },
-          (decodedText) => {
-            handleScanSuccess(decodedText.trim());
-            stopScanner();
-          }
-        );
-      } catch (err) {
-        showToast("No se pudo abrir la cámara (usa Simular QR)");
-        panel.classList.add("hidden");
-      }
-    });
+    const scanCamBtn = document.getElementById("btn-scan-camera");
+    if (scanCamBtn && panel) {
+      scanCamBtn.addEventListener("click", async () => {
+        panel.classList.remove("hidden");
+        if (!window.Html5Qrcode) {
+          if (window.showToast) showToast("Lector QR no disponible sin conexión");
+          return;
+        }
+        html5QrScanner = new Html5Qrcode("qr-reader-box");
+        try {
+          await html5QrScanner.start(
+            { facingMode: "environment" },
+            { fps: 10, qrbox: 200 },
+            (decodedText) => {
+              handleScanSuccess(decodedText.trim());
+              stopScanner();
+            }
+          );
+        } catch (err) {
+          if (window.showToast) showToast("No se pudo abrir la cámara (usa Simular QR)");
+          panel.classList.add("hidden");
+        }
+      });
+    }
 
     function stopScanner() {
       if (html5QrScanner) {
         html5QrScanner.stop().catch(() => {});
         html5QrScanner = null;
       }
-      panel.classList.add("hidden");
+      if (panel) panel.classList.add("hidden");
     }
 
-    document.getElementById("btn-close-scanner").addEventListener("click", stopScanner);
+    const closeScannerBtn = document.getElementById("btn-close-scanner");
+    if (closeScannerBtn) {
+      closeScannerBtn.addEventListener("click", stopScanner);
+    }
+
     render();
+    checkUrlQrParam();
   }
 
-  return { init, render, triggerSummitCelebration };
+  return { init, render, triggerSummitCelebration, handleScanSuccess };
 })();
