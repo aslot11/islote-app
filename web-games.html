@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zona de Minijuegos — IsloTÉ</title>
+  <title>Experiencias Interactivas — IsloTÉ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -33,22 +33,82 @@
       color: var(--wix-forest) !important;
       font-family: "Inter", system-ui, sans-serif;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 16px 12px;
+      justify-content: flex-start;
+      padding: 18px 12px 28px;
       overflow-x: hidden;
     }
 
-    .carousel-shell {
+    .hub-shell {
       width: 100%;
-      max-width: 680px;
+      max-width: 740px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
     }
 
-    /* Selector discreto Aprendiz / Maestro acorde a la paleta */
+    /* =========================================================
+       NAVEGACIÓN DE SECCIONES (ARCADE / TEST / ORÁCULO)
+       ========================================================= */
+    .hub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      background: var(--wix-card);
+      border: 1px solid var(--wix-stone);
+      padding: 6px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(28, 53, 45, 0.06);
+    }
+
+    .hub-tab {
+      border: none;
+      background: transparent;
+      color: var(--wix-forest-soft);
+      font-family: "Inter", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 9px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .hub-tab:hover {
+      color: var(--wix-forest);
+    }
+
+    .hub-tab.active {
+      background: var(--wix-bronze);
+      color: #F5EFE6;
+      box-shadow: 0 4px 12px rgba(124, 88, 38, 0.25);
+    }
+
+    .hub-panel {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      animation: fadePanel 0.28s ease;
+    }
+
+    .hub-panel.active {
+      display: flex;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       SECCIÓN 1: ARCADE (CARRUSEL DE CARÁTULAS)
+       ========================================================= */
     .difficulty-bar-wix {
       display: inline-flex;
       background: var(--wix-card);
@@ -63,9 +123,9 @@
       background: transparent;
       color: var(--wix-forest-soft);
       font-family: "Inter", sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 6px 16px;
+      padding: 6px 15px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -76,7 +136,6 @@
       color: #F5EFE6;
     }
 
-    /* Contenedor central con flechas laterales */
     .carousel-stage {
       width: 100%;
       display: flex;
@@ -105,11 +164,10 @@
       transform: scale(1.06);
     }
 
-    /* Carátula única del juego */
     .cover-card {
       position: relative;
       width: 100%;
-      max-width: 380px;
+      max-width: 360px;
       aspect-ratio: 3 / 4;
       border-radius: 20px;
       overflow: hidden;
@@ -128,7 +186,6 @@
       box-shadow: 0 24px 48px rgba(124, 88, 38, 0.22);
     }
 
-    /* Arte de fondo / ilustración de la carátula */
     .cover-artwork {
       position: absolute;
       inset: 0;
@@ -167,22 +224,21 @@
       opacity: 0.75;
     }
 
-    /* Pie de la carátula */
     .cover-footer {
       position: relative;
       z-index: 2;
       background: linear-gradient(to top, rgba(245, 239, 230, 0.98) 65%, rgba(245, 239, 230, 0.85) 100%);
       border-top: 1px solid var(--wix-stone);
-      padding: 20px 22px 22px;
+      padding: 18px 22px 20px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .cover-number {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -191,7 +247,7 @@
 
     .cover-title {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 700;
       line-height: 1.15;
       color: var(--wix-forest);
@@ -205,7 +261,7 @@
       border: none;
       border-radius: 10px;
       font-family: "Inter", sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -217,7 +273,6 @@
       background: var(--wix-bronze-hover);
     }
 
-    /* Indicadores inferiores (puntos) */
     .carousel-dots {
       display: flex;
       align-items: center;
@@ -239,6 +294,105 @@
       border-radius: 999px;
       background: var(--wix-bronze);
       border-color: var(--wix-bronze);
+    }
+
+    /* =========================================================
+       SECCIÓN 2 Y 3: TEST DE PERSONALIDAD Y CHATBOT (PLANTILLA WIX)
+       ========================================================= */
+    .section-card-wix {
+      width: 100%;
+      max-width: 560px;
+      background: var(--wix-card);
+      border: 1.5px solid var(--wix-ochre);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(28, 53, 45, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-card-wix .kicker {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--wix-ochre);
+    }
+
+    .section-card-wix h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.85rem;
+      color: var(--wix-forest);
+    }
+
+    .section-card-wix p {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--wix-forest-soft);
+      max-width: 440px;
+    }
+
+    /* Chat integrado con la Bruja Buena en paleta Wix */
+    .web-chat-box {
+      width: 100%;
+      background: var(--wix-bg);
+      border: 1px solid var(--wix-stone);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .web-chat-log {
+      height: 250px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .web-msg {
+      max-width: 84%;
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .web-msg.bot {
+      align-self: flex-start;
+      background: var(--wix-card);
+      border: 1px solid var(--wix-stone);
+      color: var(--wix-forest);
+    }
+
+    .web-msg.user {
+      align-self: flex-end;
+      background: var(--wix-bronze);
+      color: #F5EFE6;
+    }
+
+    .web-chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .web-chat-input {
+      flex: 1;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--wix-ochre);
+      background: #FAF7F2;
+      color: var(--wix-forest);
+      font-family: "Inter", sans-serif;
+      font-size: 0.88rem;
+      outline: none;
     }
 
     /* Modal del minijuego adaptado a la paleta crema/bronce */
@@ -266,16 +420,10 @@
     }
 
     @media (max-width: 480px) {
-      .nav-arrow {
-        width: 38px;
-        height: 38px;
-      }
-      .cover-card {
-        max-width: 280px;
-      }
-      .cover-title {
-        font-size: 1.45rem;
-      }
+      .nav-arrow { width: 38px; height: 38px; }
+      .cover-card { max-width: 280px; }
+      .cover-title { font-size: 1.45rem; }
+      .hub-tab { padding: 8px 14px; font-size: 0.8rem; }
     }
     /* === OPTIMIZACIÓN DE TAMAÑO Y RENDIMIENTO (0 LAG) PARA WEB === */
     #game-modal {
@@ -390,42 +538,87 @@
   </style>
 </head>
 <body>
-  <div class="carousel-shell">
-    <!-- Selector de dificultad -->
-    <div class="difficulty-bar-wix" id="web-diff-bar">
-      <button type="button" class="diff-pill active" data-diff="aprendiz">Modo Aprendiz</button>
-      <button type="button" class="diff-pill" data-diff="maestro">Modo Maestro</button>
-    </div>
+  <div class="hub-shell">
+    <!-- Navegación superior de sub-secciones -->
+    <nav class="hub-nav" aria-label="Secciones interactivas">
+      <button type="button" class="hub-tab active" data-section="arcade">Arcade</button>
+      <button type="button" class="hub-tab" data-section="test">Test de Personalidad</button>
+      <button type="button" class="hub-tab" data-section="chatbot">Oráculo de Infusiones</button>
+    </nav>
 
-    <!-- Carrusel de carátula única -->
-    <div class="carousel-stage">
-      <button type="button" class="nav-arrow" id="btn-prev-game" aria-label="Juego anterior">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 18l-6-6 6-6" />
-        </svg>
-      </button>
+    <!-- =====================================================
+         1. SECCIÓN ARCADE (CARRUSEL DE CARÁTULAS)
+         ===================================================== -->
+    <section class="hub-panel active" id="panel-arcade">
+      <div class="difficulty-bar-wix" id="web-diff-bar">
+        <button type="button" class="diff-pill active" data-diff="aprendiz">Modo Aprendiz</button>
+        <button type="button" class="diff-pill" data-diff="maestro">Modo Maestro</button>
+      </div>
 
-      <article class="cover-card" id="active-cover-card" role="button" tabindex="0" aria-label="Jugar minijuego seleccionado">
-        <div class="cover-artwork" id="cover-artwork">
-          <span class="cover-emblem" id="cover-emblem">🌿</span>
-          <div class="cover-ornament"></div>
+      <div class="carousel-stage">
+        <button type="button" class="nav-arrow" id="btn-prev-game" aria-label="Juego anterior">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        <article class="cover-card" id="active-cover-card" role="button" tabindex="0" aria-label="Jugar minijuego seleccionado">
+          <div class="cover-artwork" id="cover-artwork">
+            <span class="cover-emblem" id="cover-emblem">🌿</span>
+            <div class="cover-ornament"></div>
+          </div>
+          <div class="cover-footer">
+            <span class="cover-number" id="cover-number">PRUEBA I DE IV</span>
+            <h2 class="cover-title" id="cover-title">Cosecha o Poda</h2>
+            <button type="button" class="cover-play-btn" id="btn-launch-cover">Jugar</button>
+          </div>
+        </article>
+
+        <button type="button" class="nav-arrow" id="btn-next-game" aria-label="Siguiente juego">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="carousel-dots" id="carousel-dots"></div>
+    </section>
+
+    <!-- =====================================================
+         2. SECCIÓN TEST DE PERSONALIDAD (LISTA PARA ENCHUFAR)
+         ===================================================== -->
+    <section class="hub-panel" id="panel-test">
+      <div class="section-card-wix" id="test-container">
+        <span class="kicker">AFINIDAD ALQUÍMICA</span>
+        <h2>Test de Personalidad IsloTÉ</h2>
+        <p>Descubre qué esencia del reino rige tu carácter y qué infusión de nuestra colección va contigo.</p>
+        <!-- Cuando Javi tenga el test listo, aquí se incrustará su iframe o se montará el cuestionario -->
+        <div style="padding: 18px; border: 1px dashed var(--wix-ochre); border-radius: 12px; width: 100%; font-size: 0.85rem; color: var(--wix-forest-soft);">
+          Espacio reservado para el Test de Personalidad.
         </div>
-        <div class="cover-footer">
-          <span class="cover-number" id="cover-number">PRUEBA I DE IV</span>
-          <h2 class="cover-title" id="cover-title">Cosecha o Poda</h2>
-          <button type="button" class="cover-play-btn" id="btn-launch-cover">Jugar</button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         3. SECCIÓN CHATBOT (CONECTADO AL ORÁCULO DE LA APP)
+         ===================================================== -->
+    <section class="hub-panel" id="panel-chatbot">
+      <div class="section-card-wix">
+        <span class="kicker">BOTICA DE LA BRUJA BUENA</span>
+        <h2>Consulta al Oráculo</h2>
+        <p>Cuéntale qué sientes o qué buscas y te recomendará la infusión adecuada del catálogo de IsloTÉ.</p>
+
+        <div class="web-chat-box">
+          <div class="web-chat-log" id="web-chat-log">
+            <div class="web-msg bot">Bienvenido a mi botica, viajero. Dime qué malestar te aqueja o qué momento del día deseas acompañar y destilaré para ti la infusión exacta.</div>
+          </div>
+          <form class="web-chat-form" id="web-chat-form">
+            <input type="text" class="web-chat-input" id="web-chat-input" placeholder="Ej. Me cuesta dormir y tengo estrés..." autocomplete="off" required />
+            <button type="submit" class="cover-play-btn" style="width: auto; padding: 10px 18px;">Enviar</button>
+          </form>
         </div>
-      </article>
-
-      <button type="button" class="nav-arrow" id="btn-next-game" aria-label="Siguiente juego">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18l6-6-6-6" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Puntos de navegación -->
-    <div class="carousel-dots" id="carousel-dots"></div>
+      </div>
+    </section>
   </div>
 
   <!-- Modal compartido del minijuego -->
@@ -446,39 +639,24 @@
   <script src="js/minigames.js"></script>
   <script>
     (function () {
+      /* --- CAMBIO ENTRE PESTAÑAS (ARCADE / TEST / ORÁCULO) --- */
+      document.querySelectorAll(".hub-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          if (window.AudioFX) AudioFX.tap();
+          const target = tab.dataset.section;
+          document.querySelectorAll(".hub-tab").forEach(t => t.classList.remove("active"));
+          document.querySelectorAll(".hub-panel").forEach(p => p.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById(`panel-${target}`).classList.add("active");
+        });
+      });
+
+      /* --- CARRUSEL DE ARCADE --- */
       const GAMES = [
-        {
-          id: "cosecha",
-          numeral: "PRUEBA I DE IV",
-          title: "Cosecha o Poda",
-          emblem: "🌿",
-          coverImg: "", // Opcional: pon aquí "assets/covers/cosecha.jpg" cuando tengas ilustraciones
-          minScore: 70
-        },
-        {
-          id: "infusion",
-          numeral: "PRUEBA II DE IV",
-          title: "Prepara la Infusión",
-          emblem: "🫖",
-          coverImg: "",
-          minScore: 90
-        },
-        {
-          id: "malestar",
-          numeral: "PRUEBA III DE IV",
-          title: "Freno al Malestar",
-          emblem: "🕯️",
-          coverImg: "",
-          minScore: 80
-        },
-        {
-          id: "equilibrio",
-          numeral: "PRUEBA IV DE IV",
-          title: "Equilibrio en el Reino",
-          emblem: "⚗️",
-          coverImg: "",
-          minScore: 100
-        }
+        { id: "cosecha", numeral: "PRUEBA I DE IV", title: "Cosecha o Poda", emblem: "🌿", coverImg: "", minScore: 70 },
+        { id: "infusion", numeral: "PRUEBA II DE IV", title: "Prepara la Infusión", emblem: "🫖", coverImg: "", minScore: 90 },
+        { id: "malestar", numeral: "PRUEBA III DE IV", title: "Freno al Malestar", emblem: "🕯️", coverImg: "", minScore: 80 },
+        { id: "equilibrio", numeral: "PRUEBA IV DE IV", title: "Equilibrio en el Reino", emblem: "⚗️", coverImg: "", minScore: 100 }
       ];
 
       let currentIndex = 0;
@@ -495,22 +673,12 @@
         numberEl.textContent = g.numeral;
         titleEl.textContent = g.title;
 
-        if (g.coverImg) {
-          artworkEl.innerHTML = `<img src="${g.coverImg}" alt="Carátula de ${g.title}" />`;
-        } else {
-          artworkEl.innerHTML = `
-            <span class="cover-emblem">${g.emblem}</span>
-            <div class="cover-ornament"></div>
-          `;
-        }
+        artworkEl.innerHTML = g.coverImg
+          ? `<img src="${g.coverImg}" alt="Carátula de ${g.title}" />`
+          : `<span class="cover-emblem">${g.emblem}</span><div class="cover-ornament"></div>`;
 
         dotsEl.innerHTML = GAMES.map((_, idx) => `
-          <button
-            type="button"
-            class="dot-btn ${idx === currentIndex ? "active" : ""}"
-            data-idx="${idx}"
-            aria-label="Ir al juego ${idx + 1}"
-          ></button>
+          <button type="button" class="dot-btn ${idx === currentIndex ? "active" : ""}" data-idx="${idx}" aria-label="Juego ${idx + 1}"></button>
         `).join("");
 
         dotsEl.querySelectorAll(".dot-btn").forEach(dot => {
@@ -526,7 +694,6 @@
         const g = GAMES[currentIndex];
         if (!g) return;
         if (window.AudioFX) AudioFX.tap();
-
         document.getElementById("game-modal-title").textContent = g.title;
         document.getElementById("web-modal-diff").textContent =
           currentDiff === "maestro" ? "MODO MAESTRO" : "MODO APRENDIZ";
@@ -552,12 +719,6 @@
       });
 
       cardEl.addEventListener("click", launchCurrentGame);
-      cardEl.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          launchCurrentGame();
-        }
-      });
 
       document.querySelectorAll("#web-diff-bar .diff-pill").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -572,21 +733,55 @@
         document.getElementById("game-modal").classList.add("hidden");
       });
 
-      // Soporte para deslizar con el dedo en móvil
-      let touchStartX = 0;
-      cardEl.addEventListener("touchstart", (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-      }, { passive: true });
+      /* --- CHATBOT WEB CONECTADO A DIFY (MISMO CEREBRO QUE LA APP) --- */
+      const DIFY_ENDPOINT = "https://api.dify.ai/v1/chat-messages";
+      const DIFY_KEY = "app-vsdnQyy7jqs2rhOq5Z0Pj28p";
+      let conversationId = "";
 
-      cardEl.addEventListener("touchend", (e) => {
-        const diffX = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(diffX) > 45) {
-          currentIndex = diffX < 0
-            ? (currentIndex + 1) % GAMES.length
-            : (currentIndex - 1 + GAMES.length) % GAMES.length;
-          renderCarousel();
+      const chatForm = document.getElementById("web-chat-form");
+      const chatInput = document.getElementById("web-chat-input");
+      const chatLog = document.getElementById("web-chat-log");
+
+      function appendWebMsg(text, role) {
+        const div = document.createElement("div");
+        div.className = `web-msg ${role}`;
+        div.textContent = text;
+        chatLog.appendChild(div);
+        chatLog.scrollTop = chatLog.scrollHeight;
+        return div;
+      }
+
+      chatForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const query = chatInput.value.trim();
+        if (!query) return;
+
+        appendWebMsg(query, "user");
+        chatInput.value = "";
+        const typingBubble = appendWebMsg("Consultando las hierbas...", "bot");
+
+        try {
+          const res = await fetch(DIFY_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${DIFY_KEY}`,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              inputs: { plataforma: "web" },
+              query,
+              response_mode: "blocking",
+              conversation_id: conversationId,
+              user: "visitante-web-islote"
+            })
+          });
+          const data = await res.json();
+          if (data.conversation_id) conversationId = data.conversation_id;
+          typingBubble.textContent = data.answer || "Las hojas guardan silencio ahora mismo. Inténtalo de nuevo.";
+        } catch (err) {
+          typingBubble.textContent = "La conexión con la botica se ha interrumpido momentáneamente.";
         }
-      }, { passive: true });
+      });
 
       renderCarousel();
     })();
