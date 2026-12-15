@@ -42,7 +42,7 @@
 
     .hub-shell {
       width: 100%;
-      max-width: 740px;
+      max-width: 880px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -297,264 +297,35 @@
     }
 
     /* =========================================================
-       SECCIÓN 2 Y 3: TEST DE PERSONALIDAD Y CHATBOT (PLANTILLA WIX)
+       SECCIÓN 3: ORÁCULO CON BUSTO ANIMADO EN PALETA WIX
        ========================================================= */
-    .section-card-wix {
-      width: 100%;
-      max-width: 560px;
-      background: var(--wix-card);
-      border: 1.5px solid var(--wix-ochre);
-      border-radius: 20px;
-      padding: 28px 24px;
-      text-align: center;
-      box-shadow: 0 16px 36px rgba(28, 53, 45, 0.1);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .section-card-wix .kicker {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--wix-ochre);
-    }
-
-    .section-card-wix h2 {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.85rem;
-      color: var(--wix-forest);
-    }
-
-    .section-card-wix p {
-      font-size: 0.92rem;
-      line-height: 1.5;
-      color: var(--wix-forest-soft);
-      max-width: 440px;
-    }
-
-    /* Chat integrado con la Bruja Buena en paleta Wix */
-    .web-chat-box {
-      width: 100%;
-      background: var(--wix-bg);
-      border: 1px solid var(--wix-stone);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      text-align: left;
-    }
-
-    .web-chat-log {
-      height: 250px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-right: 4px;
-    }
-
-    .web-msg {
-      max-width: 84%;
-      padding: 9px 13px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      line-height: 1.45;
-    }
-
-    .web-msg.bot {
-      align-self: flex-start;
-      background: var(--wix-card);
-      border: 1px solid var(--wix-stone);
-      color: var(--wix-forest);
-    }
-
-    .web-msg.user {
-      align-self: flex-end;
-      background: var(--wix-bronze);
-      color: #F5EFE6;
-    }
-
-    .web-chat-form {
-      display: flex;
-      gap: 8px;
-    }
-
-    .web-chat-input {
-      flex: 1;
-      padding: 10px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--wix-ochre);
-      background: #FAF7F2;
-      color: var(--wix-forest);
-      font-family: "Inter", sans-serif;
-      font-size: 0.88rem;
-      outline: none;
-    }
-
-    /* Modal del minijuego adaptado a la paleta crema/bronce */
-    #game-modal .alembic-modal {
-      background: var(--wix-bg) !important;
-      border: 2px solid var(--wix-ochre) !important;
-      color: var(--wix-forest) !important;
-      box-shadow: 0 24px 60px rgba(28, 53, 45, 0.28) !important;
-    }
-
-    #game-modal #game-modal-title {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.5rem;
-      color: var(--wix-forest) !important;
-    }
-
-    #game-modal .stage-kicker {
-      color: var(--wix-ochre) !important;
-    }
-
-    #game-modal .icon-close {
-      background: var(--wix-card) !important;
-      border: 1px solid var(--wix-stone) !important;
-      color: var(--wix-forest) !important;
-    }
-
-    @media (max-width: 480px) {
-      .nav-arrow { width: 38px; height: 38px; }
-      .cover-card { max-width: 280px; }
-      .cover-title { font-size: 1.45rem; }
-      .hub-tab { padding: 8px 14px; font-size: 0.8rem; }
-    }
-    /* === OPTIMIZACIÓN DE TAMAÑO Y RENDIMIENTO (0 LAG) PARA WEB === */
-    #game-modal {
-      background: rgba(28, 53, 45, 0.55) !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-    }
-
-    #game-modal .modal-card.alembic-modal {
-      width: min(640px, 95vw) !important;
-      max-width: 640px !important;
-      padding: 24px 22px !important;
-      border-radius: 22px !important;
-    }
-
-    #game-modal .game-canvas-area {
-      min-height: 410px !important;
-      padding: 18px !important;
-      gap: 16px !important;
-      background: #14221B !important;
-      border: 1.5px solid var(--wix-ochre) !important;
-      color: #F5EFE6 !important;
-    }
-
-    #game-modal .mg-hud {
-      padding: 10px 16px !important;
-      font-size: 0.98rem !important;
-    }
-
-    #game-modal .mg-instruction {
-      font-size: 0.95rem !important;
-      color: #D9CEBC !important;
-    }
-
-    /* Juego 1: Parcelas 3x3 más grandes y sin lag de transición */
-    #game-modal .garden-grid-3x3 {
-      max-width: 420px;
-      width: 100%;
-      margin: auto !important;
-      gap: 14px !important;
-    }
-
-    #game-modal .garden-plot {
-      font-size: 2.75rem !important;
-      border-radius: 16px !important;
-      transition: none !important;
-      will-change: transform;
-    }
-
-    /* Juego 2: Botones de infusión amplios */
-    #game-modal .herb-simon-grid {
-      max-width: 460px;
-      width: 100%;
-      margin: auto !important;
-      gap: 16px !important;
-    }
-
-    #game-modal .herb-pad {
-      padding: 24px 14px !important;
-      font-size: 1rem !important;
-    }
-
-    #game-modal .herb-pad .herb-emoji {
-      font-size: 2.6rem !important;
-    }
-
-    /* Juego 3: Arena de defensa amplia y fluida */
-    #game-modal .defense-arena {
-      height: 330px !important;
-      border-radius: 16px !important;
-    }
-
-    #game-modal .sacred-sprout {
-      width: 68px !important;
-      height: 68px !important;
-      font-size: 2.2rem !important;
-    }
-
-    #game-modal .arena-entity {
-      width: 54px !important;
-      height: 54px !important;
-      font-size: 1.8rem !important;
-      box-shadow: none !important;
-      will-change: left, top, transform;
-    }
-
-    /* Juego 4: Barra del alambique más alta y precisa */
-    #game-modal .gauge-track-bar {
-      height: 38px !important;
-    }
-
-    #game-modal .gauge-needle-pin {
-      width: 5px !important;
-      box-shadow: 0 0 8px #ffffff !important;
-      will-change: left;
-    }
-
-    @media (max-width: 540px) {
-      #game-modal .game-canvas-area {
-        min-height: 350px !important;
-        padding: 12px !important;
-      }
-      #game-modal .defense-arena {
-        height: 260px !important;
-      }
-      #game-modal .arena-entity {
-        width: 48px !important;
-        height: 48px !important;
-        font-size: 1.55rem !important;
-      }
-      /* === ORÁCULO CON BUSTO ANIMADO EN PALETA WIX === */
     .oracle-wix-stage {
       width: 100%;
       max-width: 580px;
       background: var(--wix-card);
       border: 1.5px solid var(--wix-ochre);
       border-radius: 22px;
-      padding: 22px 20px 24px;
+      padding: 20px 20px 24px;
       box-shadow: 0 18px 42px rgba(28, 53, 45, 0.12);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
+    }
+
+    .oracle-wix-topbar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .oracle-wix-header {
-      text-align: center;
+      text-align: left;
     }
 
     .oracle-wix-header .kicker {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -563,17 +334,35 @@
 
     .oracle-wix-header h2 {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.85rem;
+      font-size: 1.75rem;
       color: var(--wix-forest);
-      margin-top: 2px;
+      line-height: 1.1;
     }
 
-    /* Marco del busto de la Bruja Buena */
+    .oracle-reset-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--wix-bg);
+      border: 1px solid var(--wix-ochre);
+      color: var(--wix-bronze);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .oracle-reset-btn:hover {
+      background: var(--wix-bronze);
+      color: #F5EFE6;
+    }
+
     .oracle-bust-frame {
       position: relative;
       width: 100%;
-      max-width: 320px;
-      height: 250px;
+      max-width: 340px;
+      height: 265px;
       border-radius: 18px;
       overflow: hidden;
       background: radial-gradient(circle at 50% 35%, #243D33 0%, #15261F 70%, #0D1914 100%);
@@ -590,14 +379,13 @@
       border-radius: 50%;
       background: radial-gradient(circle, rgba(212, 175, 55, 0.25) 0%, transparent 70%);
       pointer-events: none;
-      transition: opacity 0.4s ease, transform 0.4s ease;
     }
 
     .oracle-witch-sprite {
       position: relative;
       z-index: 2;
-      max-height: 96%;
-      max-width: 96%;
+      max-height: 98%;
+      max-width: 98%;
       object-fit: contain;
       transform-origin: bottom center;
       transition: filter 0.3s ease;
@@ -612,7 +400,7 @@
       filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.55));
     }
 
-    .oracle-witch-sprite.state-talking {
+    .oracle-witch-sprite.state-speaking {
       animation: witchTalk 0.45s ease-in-out infinite alternate;
     }
 
@@ -638,18 +426,33 @@
       z-index: 3;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(245, 239, 230, 0.92);
+      background: rgba(245, 239, 230, 0.94);
       border: 1px solid var(--wix-ochre);
       color: var(--wix-bronze);
       font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
 
-    /* Caja de diálogo estilo grimorio claro */
+    .oracle-whisper {
+      width: 100%;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(124, 88, 38, 0.1);
+      border-left: 3px solid var(--wix-bronze);
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--wix-forest-soft);
+      text-align: left;
+    }
+
+    .oracle-whisper.hidden {
+      display: none;
+    }
+
     .oracle-dialogue-card {
       width: 100%;
-      min-height: 122px;
+      min-height: 132px;
       background: var(--wix-bg);
       border: 1.5px solid var(--wix-ochre);
       border-radius: 14px;
@@ -679,6 +482,10 @@
       color: var(--wix-forest);
     }
 
+    .oracle-dialogue-text strong {
+      color: var(--wix-bronze);
+    }
+
     .oracle-dialogue-footer {
       display: flex;
       align-items: center;
@@ -706,7 +513,6 @@
       display: none;
     }
 
-    /* Píldoras rápidas */
     .oracle-quick-pills {
       width: 100%;
       display: flex;
@@ -732,8 +538,158 @@
       color: #F5EFE6;
       border-color: var(--wix-bronze);
     }
+
+    .web-chat-form {
+      display: flex;
+      gap: 8px;
+      width: 100%;
     }
 
+    .web-chat-input {
+      flex: 1;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--wix-ochre);
+      background: #FAF7F2;
+      color: var(--wix-forest);
+      font-family: "Inter", sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    /* =========================================================
+       MODAL DEL MINIJUEGO Y OPTIMIZACIÓN DE TAMAÑO / 0 LAG
+       ========================================================= */
+    #game-modal {
+      background: rgba(28, 53, 45, 0.55) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    #game-modal .modal-card.alembic-modal {
+      width: min(640px, 95vw) !important;
+      max-width: 640px !important;
+      padding: 24px 22px !important;
+      border-radius: 22px !important;
+      background: var(--wix-bg) !important;
+      border: 2px solid var(--wix-ochre) !important;
+      color: var(--wix-forest) !important;
+      box-shadow: 0 24px 60px rgba(28, 53, 45, 0.28) !important;
+    }
+
+    #game-modal #game-modal-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.5rem;
+      color: var(--wix-forest) !important;
+    }
+
+    #game-modal .stage-kicker {
+      color: var(--wix-ochre) !important;
+    }
+
+    #game-modal .icon-close {
+      background: var(--wix-card) !important;
+      border: 1px solid var(--wix-stone) !important;
+      color: var(--wix-forest) !important;
+    }
+
+    #game-modal .game-canvas-area {
+      min-height: 410px !important;
+      padding: 18px !important;
+      gap: 16px !important;
+      background: #14221B !important;
+      border: 1.5px solid var(--wix-ochre) !important;
+      color: #F5EFE6 !important;
+    }
+
+    #game-modal .mg-hud {
+      padding: 10px 16px !important;
+      font-size: 0.98rem !important;
+    }
+
+    #game-modal .mg-instruction {
+      font-size: 0.95rem !important;
+      color: #D9CEBC !important;
+    }
+
+    #game-modal .garden-grid-3x3 {
+      max-width: 420px;
+      width: 100%;
+      margin: auto !important;
+      gap: 14px !important;
+    }
+
+    #game-modal .garden-plot {
+      font-size: 2.75rem !important;
+      border-radius: 16px !important;
+      transition: none !important;
+      will-change: transform;
+    }
+
+    #game-modal .herb-simon-grid {
+      max-width: 460px;
+      width: 100%;
+      margin: auto !important;
+      gap: 16px !important;
+    }
+
+    #game-modal .herb-pad {
+      padding: 24px 14px !important;
+      font-size: 1rem !important;
+    }
+
+    #game-modal .herb-pad .herb-emoji {
+      font-size: 2.6rem !important;
+    }
+
+    #game-modal .defense-arena {
+      height: 330px !important;
+      border-radius: 16px !important;
+    }
+
+    #game-modal .sacred-sprout {
+      width: 68px !important;
+      height: 68px !important;
+      font-size: 2.2rem !important;
+    }
+
+    #game-modal .arena-entity {
+      width: 54px !important;
+      height: 54px !important;
+      font-size: 1.8rem !important;
+      box-shadow: none !important;
+      will-change: left, top, transform;
+    }
+
+    #game-modal .gauge-track-bar {
+      height: 38px !important;
+    }
+
+    #game-modal .gauge-needle-pin {
+      width: 5px !important;
+      box-shadow: 0 0 8px #ffffff !important;
+      will-change: left;
+    }
+
+    @media (max-width: 540px) {
+      .nav-arrow { width: 38px; height: 38px; }
+      .cover-card { max-width: 280px; }
+      .cover-title { font-size: 1.45rem; }
+      .hub-tab { padding: 8px 14px; font-size: 0.8rem; }
+
+      #game-modal .game-canvas-area {
+        min-height: 350px !important;
+        padding: 12px !important;
+      }
+      #game-modal .defense-arena {
+        height: 260px !important;
+      }
+      #game-modal .arena-entity {
+        width: 48px !important;
+        height: 48px !important;
+        font-size: 1.55rem !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -799,40 +755,40 @@
     </section>
 
     <!-- =====================================================
-         3. SECCIÓN ORÁCULO (BUSTO ANIMADO DE LA BRUJA BUENA + DIFY)
+         3. SECCIÓN ORÁCULO (LA GUARDIANA + DIFY)
          ===================================================== -->
     <section class="hub-panel" id="panel-chatbot">
       <div class="oracle-wix-stage" id="oracle-stage">
-        <div class="oracle-wix-header">
-          <span class="kicker">BOTICA DE LA BRUJA BUENA</span>
-          <h2>Oráculo de las Infusiones</h2>
+        <div class="oracle-wix-topbar">
+          <div class="oracle-wix-header">
+            <span class="kicker">INVERNADERO DE LA GUARDIANA</span>
+            <h2>Oráculo de las Infusiones</h2>
+          </div>
+          <button type="button" id="btn-reset-oracle" class="oracle-reset-btn" title="Reiniciar conversación">↺</button>
         </div>
 
-        <!-- Escenario visual con el busto de la Bruja Buena y partículas -->
         <div class="oracle-bust-frame">
           <div class="oracle-aura"></div>
           <img
             id="oracle-witch-sprite"
             class="oracle-witch-sprite state-idle"
-            src="assets/oracle/bruja-idle.png"
-            alt="La Bruja Buena de IsloTÉ"
+            src="assets/oracle/guardiana_idle.png"
+            alt="La Guardiana de IsloTÉ"
           />
           <span id="oracle-state-badge" class="oracle-state-badge">En reposo</span>
         </div>
 
-        <!-- Caja de diálogo estilo grimorio botánico claro (toca para completar texto) -->
-        <div class="oracle-dialogue-card" id="oracle-dialogue-card" title="Toca para completar el texto">
-          <div class="oracle-speaker-tag">✦ La Bruja Buena</div>
-          <p id="oracle-dialogue-text" class="oracle-dialogue-text">
-            Bienvenido a mi botica, viajero. Dime qué malestar te aqueja o qué momento del día deseas acompañar y destilaré para ti la infusión exacta.
-          </p>
+        <div id="oracle-user-whisper" class="oracle-whisper hidden"></div>
+
+        <div class="oracle-dialogue-card" id="oracle-dialogue-card" title="Toca para completar el texto o avanzar">
+          <div class="oracle-speaker-tag">✦ La Guardiana</div>
+          <div id="oracle-dialogue-text" class="oracle-dialogue-text"></div>
           <div class="oracle-dialogue-footer">
             <span id="oracle-page-indicator" class="oracle-page-indicator"></span>
             <button type="button" id="btn-oracle-next-page" class="oracle-next-btn hidden">Siguiente ▸</button>
           </div>
         </div>
 
-        <!-- Píldoras de consulta rápida -->
         <div class="oracle-quick-pills">
           <button type="button" class="oracle-pill" data-q="Me cuesta dormir y tengo la mente agitada">🌙 Para dormir</button>
           <button type="button" class="oracle-pill" data-q="Necesito energía y concentración sin nervios">☀️ Energía</button>
@@ -840,13 +796,12 @@
           <button type="button" class="oracle-pill" data-q="Busco algo reconfortante para el estrés">🕯️ Calma</button>
         </div>
 
-        <!-- Entrada de pregunta libre -->
-        <form class="web-chat-form" id="web-chat-form" style="width: 100%;">
+        <form class="web-chat-form" id="web-chat-form">
           <input
             type="text"
             class="web-chat-input"
             id="web-chat-input"
-            placeholder="Pregunta a la Bruja Buena..."
+            placeholder="Pregunta a la Guardiana..."
             autocomplete="off"
             required
           />
@@ -856,6 +811,7 @@
         </form>
       </div>
     </section>
+  </div>
 
   <!-- Modal compartido del minijuego -->
   <div id="game-modal" class="modal hidden">
@@ -871,8 +827,6 @@
     </div>
   </div>
 
-  <script src="js/audio.js"></script>
-  <script src="js/minigames.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/minigames.js"></script>
   <script>
@@ -956,8 +910,6 @@
             difficulty: currentDiff,
             minScore: g.minScore
           });
-        } else {
-          area.innerHTML = `<p style="padding:20px; text-align:center;">No se pudo cargar el módulo de minijuegos (<code>js/minigames.js</code>).</p>`;
         }
       }
 
@@ -994,19 +946,22 @@
         document.getElementById("game-modal").classList.add("hidden");
       });
 
-      /* --- 3. ORÁCULO CON BUSTO ANIMADO + DIFY --- */
+      /* --- 3. ORÁCULO CON SPRITES REALES DE LA GUARDIANA + DIFY --- */
       const DIFY_ENDPOINT = "https://api.dify.ai/v1/chat-messages";
       const DIFY_KEY = "app-vsdnQyy7jqs2rhOq5Z0Pj28p";
-      let conversationId = "";
+      const WELCOME_MSG =
+        "Bienvenido a mi invernadero. Dime qué malestar te aqueja o qué remedio buscas entre las infusiones de **IsloTÉ**.";
 
-      const SPRITES = {
-        idle: "assets/oracle/bruja-idle.png",
-        thinking: "assets/oracle/bruja-thinking.png",
-        talking: "assets/oracle/bruja-talking.png"
-      };
+      let conversationId = "";
+      let isBusy = false;
+      let pages = [];
+      let pageIndex = 0;
+      let typeTimer = null;
+      let isTyping = false;
 
       const spriteEl = document.getElementById("oracle-witch-sprite");
       const badgeEl = document.getElementById("oracle-state-badge");
+      const whisperEl = document.getElementById("oracle-user-whisper");
       const dialogueCard = document.getElementById("oracle-dialogue-card");
       const dialogueText = document.getElementById("oracle-dialogue-text");
       const pageIndicator = document.getElementById("oracle-page-indicator");
@@ -1014,107 +969,151 @@
       const chatForm = document.getElementById("web-chat-form");
       const chatInput = document.getElementById("web-chat-input");
 
-      let pages = [];
-      let pageIndex = 0;
-      let typeTimer = null;
-      let isTyping = false;
-      let currentPageFull = "";
-
-      if (spriteEl) {
-        spriteEl.addEventListener("error", () => {
-          if (!spriteEl.src.endsWith(SPRITES.idle)) {
-            spriteEl.src = SPRITES.idle;
-          }
-        });
+      function formatRichText(rawText) {
+        const escaped = String(rawText)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        return escaped
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/\*(.+?)\*/g, "<em>$1</em>")
+          .replace(/\n/g, "<br>");
       }
 
-      function setWitchState(state) {
-        if (!spriteEl) return;
-        spriteEl.classList.remove("state-idle", "state-thinking", "state-talking");
-        spriteEl.classList.add(`state-${state}`);
-        spriteEl.src = SPRITES[state] || SPRITES.idle;
-        const labels = { idle: "En reposo", thinking: "Destilando...", talking: "Hablando" };
-        if (badgeEl) badgeEl.textContent = labels[state] || "En reposo";
+      function setGuardianState(state, label) {
+        if (spriteEl) {
+          spriteEl.classList.remove("state-idle", "state-thinking", "state-speaking");
+          spriteEl.classList.add(`state-${state}`);
+          spriteEl.src = `assets/oracle/guardiana_${state}.png`;
+        }
+        if (badgeEl && label) {
+          badgeEl.textContent = label;
+        }
       }
 
-      function splitIntoPages(text, maxChars = 220) {
-        const clean = text.replace(/\s+/g, " ").trim();
+      function paginateText(text, maxChars = 240) {
+        const clean = String(text).trim();
         if (clean.length <= maxChars) return [clean];
-        const sentences = clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [clean];
+
+        const paragraphs = clean.split(/\n+/).map(p => p.trim()).filter(Boolean);
         const result = [];
         let buffer = "";
-        for (const s of sentences) {
-          if ((buffer + " " + s).trim().length > maxChars && buffer) {
-            result.push(buffer.trim());
-            buffer = s;
+
+        for (const para of paragraphs) {
+          if ((buffer + "\n" + para).trim().length <= maxChars) {
+            buffer = buffer ? `${buffer}\n${para}` : para;
           } else {
-            buffer = (buffer + " " + s).trim();
+            if (buffer) {
+              result.push(buffer);
+              buffer = "";
+            }
+            if (para.length <= maxChars) {
+              buffer = para;
+            } else {
+              const sentences = para.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [para];
+              for (const sentence of sentences) {
+                const s = sentence.trim();
+                if ((buffer + " " + s).trim().length <= maxChars) {
+                  buffer = buffer ? `${buffer} ${s}` : s;
+                } else {
+                  if (buffer) result.push(buffer);
+                  buffer = s;
+                }
+              }
+            }
           }
         }
-        if (buffer) result.push(buffer.trim());
-        return result;
+        if (buffer) result.push(buffer);
+        return result.length ? result : [clean];
+      }
+
+      function updatePaginationUI() {
+        if (pages.length > 1) {
+          pageIndicator.textContent = `Página ${pageIndex + 1} de ${pages.length}`;
+        } else {
+          pageIndicator.textContent = "";
+        }
+        nextPageBtn.classList.toggle("hidden", isTyping || pageIndex >= pages.length - 1);
+      }
+
+      function finishTypingImmediate() {
+        if (!isTyping) return;
+        clearInterval(typeTimer);
+        isTyping = false;
+        if (pages[pageIndex]) {
+          dialogueText.innerHTML = formatRichText(pages[pageIndex]);
+        }
+        updatePaginationUI();
+
+        // Solo vuelve a reposo cuando ya se ha completado la última página
+        if (!isBusy && pageIndex >= pages.length - 1) {
+          setGuardianState("idle", "En reposo");
+        }
       }
 
       function renderOraclePage(idx) {
         clearInterval(typeTimer);
         pageIndex = idx;
-        currentPageFull = pages[idx] || "";
-        dialogueText.textContent = "";
+        const rawPage = pages[pageIndex] || "";
+        dialogueText.innerHTML = "";
         isTyping = true;
-        setWitchState("talking");
+        setGuardianState("speaking", "La Guardiana responde");
+        updatePaginationUI();
 
-        if (pages.length > 1) {
-          pageIndicator.textContent = `Página ${idx + 1} de ${pages.length}`;
-          nextPageBtn.classList.toggle("hidden", idx >= pages.length - 1);
-        } else {
-          pageIndicator.textContent = "";
-          nextPageBtn.classList.add("hidden");
-        }
-
-        let charPos = 0;
+        let cursor = 0;
         typeTimer = setInterval(() => {
-          charPos++;
-          dialogueText.textContent = currentPageFull.slice(0, charPos);
-          if (charPos >= currentPageFull.length) {
-            clearInterval(typeTimer);
-            isTyping = false;
-            setWitchState("idle");
+          cursor += 2;
+          if (cursor >= rawPage.length) {
+            finishTypingImmediate();
+          } else {
+            dialogueText.innerHTML = formatRichText(rawPage.slice(0, cursor));
           }
-        }, 20);
+        }, 18);
       }
 
-      function speakAnswer(fullText) {
-        pages = splitIntoPages(fullText, 220);
+      function speakAnswer(fullText, keepSpeaking = true) {
+        pages = paginateText(fullText, 240);
         renderOraclePage(0);
+        if (!keepSpeaking) {
+          finishTypingImmediate();
+        }
       }
 
-      dialogueCard.addEventListener("click", () => {
+      dialogueCard.addEventListener("click", (e) => {
+        if (e.target.closest("#btn-oracle-next-page")) return;
         if (isTyping) {
-          clearInterval(typeTimer);
-          isTyping = false;
-          dialogueText.textContent = currentPageFull;
-          setWitchState("idle");
+          finishTypingImmediate();
         } else if (pageIndex < pages.length - 1) {
+          safeTap();
           renderOraclePage(pageIndex + 1);
         }
       });
 
       nextPageBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (pageIndex < pages.length - 1) {
+        safeTap();
+        if (isTyping) {
+          finishTypingImmediate();
+        } else if (pageIndex < pages.length - 1) {
           renderOraclePage(pageIndex + 1);
         }
       });
 
       async function askOracle(query) {
-        if (!query) return;
+        if (isBusy || !query) return;
+        isBusy = true;
+        chatInput.disabled = true;
+
+        safeTap();
+        whisperEl.textContent = `«${query}»`;
+        whisperEl.classList.remove("hidden");
+
         clearInterval(typeTimer);
         isTyping = false;
         pages = [];
-        pageIndicator.textContent = "";
-        nextPageBtn.classList.add("hidden");
-        dialogueText.textContent = "Consultando los vapores del alambique...";
-        setWitchState("thinking");
+        updatePaginationUI();
+        dialogueText.textContent = "Consultando las hojas antiguas...";
+        setGuardianState("thinking", "Consultando el herbario...");
 
         try {
           const res = await fetch(DIFY_ENDPOINT, {
@@ -1133,9 +1132,17 @@
           });
           const data = await res.json();
           if (data.conversation_id) conversationId = data.conversation_id;
-          speakAnswer(data.answer || "Las hojas guardan silencio ahora mismo. Inténtalo de nuevo.");
+          try { if (window.AudioFX && AudioFX.oracle) AudioFX.oracle(); } catch (e) {}
+          speakAnswer(
+            data.answer || "Las hojas guardan silencio por un instante. Prueba a formular de nuevo tu consulta.",
+            true
+          );
         } catch (err) {
-          speakAnswer("La conexión con la botica se ha interrumpido momentáneamente.");
+          setGuardianState("idle", "Sin conexión");
+          speakAnswer("La niebla impide conectar con el invernadero ahora mismo. Revisa tu conexión e inténtalo de nuevo.", false);
+        } finally {
+          isBusy = false;
+          chatInput.disabled = false;
         }
       }
 
@@ -1149,12 +1156,21 @@
 
       document.querySelectorAll(".oracle-pill").forEach(pill => {
         pill.addEventListener("click", () => {
-          safeTap();
           askOracle(pill.dataset.q);
         });
       });
 
+      document.getElementById("btn-reset-oracle").addEventListener("click", () => {
+        if (isBusy) return;
+        conversationId = "";
+        safeTap();
+        whisperEl.classList.add("hidden");
+        setGuardianState("idle", "En reposo");
+        speakAnswer("El aire del invernadero se renueva. Dime, ¿qué nueva dolencia o infusión deseas consultar?", false);
+      });
+
       renderCarousel();
+      speakAnswer(WELCOME_MSG, false);
     });
   </script>
 </body>

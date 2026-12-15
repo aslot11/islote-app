@@ -26,7 +26,7 @@ window.OracleModule = (function () {
     if (statusPill) {
       statusPill.className = `vn-status-pill is-${state}`;
     }
-    if (statusText) {
+    if (statusText && label) {
       statusText.textContent = label;
     }
 
@@ -47,7 +47,6 @@ window.OracleModule = (function () {
       .replace(/\n/g, "<br>");
   }
 
-  // Divide respuestas largas en páginas cómodas para la caja de novela visual
   function paginateText(text, maxChars = 250) {
     const clean = String(text).trim();
     if (clean.length <= maxChars) return [clean];
@@ -113,6 +112,11 @@ window.OracleModule = (function () {
       textEl.innerHTML = formatRichText(pages[currentPage]);
     }
     updatePaginationUI();
+
+    // Solo vuelve al estado "idle" cuando ya se ha completado la última página
+    if (!isBusy && currentPage >= pages.length - 1) {
+      setGuardianState("idle", "En reposo · Escucha tus dolencias");
+    }
   }
 
   function renderPage(index) {
@@ -123,6 +127,7 @@ window.OracleModule = (function () {
     if (!textEl) return;
 
     isTyping = true;
+    setGuardianState("speaking", "La Guardiana responde");
     updatePaginationUI();
 
     let cursor = 0;
@@ -137,9 +142,13 @@ window.OracleModule = (function () {
     }, 18);
   }
 
-  function speakText(fullText) {
+  function speakText(fullText, keepSpeaking = false) {
     pages = paginateText(fullText, 250);
     renderPage(0);
+    if (!keepSpeaking) {
+      // Para el mensaje de bienvenida inicial no fuerza animación de habla larga
+      finishTypingImmediate();
+    }
   }
 
   function showThinkingDots() {
@@ -199,20 +208,17 @@ window.OracleModule = (function () {
       if (data.conversation_id) conversationId = data.conversation_id;
 
       if (window.AudioFX && AudioFX.oracle) AudioFX.oracle();
-      setGuardianState("speaking", "La Guardiana responde");
       speakText(
-        data.answer || "Las hojas guardan silencio por un instante. Prueba a formular de nuevo tu consulta."
+        data.answer || "Las hojas guardan silencio por un instante. Prueba a formular de nuevo tu consulta.",
+        true
       );
     } catch (error) {
       setGuardianState("idle", "En reposo · Sin conexión con el Oráculo");
-      speakText("La niebla impide conectar con el invernadero ahora mismo. Revisa tu conexión e inténtalo de nuevo.");
+      speakText("La niebla impide conectar con el invernadero ahora mismo. Revisa tu conexión e inténtalo de nuevo.", false);
     } finally {
       isBusy = false;
       input.disabled = false;
       submitBtn.disabled = false;
-      setTimeout(() => {
-        if (!isBusy) setGuardianState("idle", "En reposo · Escucha tus dolencias");
-      }, 3600);
     }
   }
 
@@ -225,7 +231,7 @@ window.OracleModule = (function () {
     if (whisper) whisper.classList.add("hidden");
 
     setGuardianState("idle", "En reposo · Escucha tus dolencias");
-    speakText("El aire del invernadero se renueva. Dime, ¿qué nueva dolencia o infusión deseas consultar?");
+    speakText("El aire del invernadero se renueva. Dime, ¿qué nueva dolencia o infusión deseas consultar?", false);
     if (window.showToast) showToast("Consulta con la Guardiana reiniciada");
   }
 
@@ -235,7 +241,7 @@ window.OracleModule = (function () {
     const dialogueBox = document.getElementById("vn-dialogue-box");
     const nextBtn = document.getElementById("btn-vn-next");
 
-    speakText(WELCOME_MESSAGE);
+    speakText(WELCOME_MESSAGE, false);
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -245,7 +251,6 @@ window.OracleModule = (function () {
       askGuardian(text);
     });
 
-    // Tocar la caja de diálogo completa el texto al instante o avanza de página
     if (dialogueBox) {
       dialogueBox.addEventListener("click", (e) => {
         if (e.target.closest("#btn-vn-next")) return;
