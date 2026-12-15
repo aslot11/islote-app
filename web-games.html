@@ -277,6 +277,116 @@
         font-size: 1.45rem;
       }
     }
+    /* === OPTIMIZACIÓN DE TAMAÑO Y RENDIMIENTO (0 LAG) PARA WEB === */
+    #game-modal {
+      background: rgba(28, 53, 45, 0.55) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    #game-modal .modal-card.alembic-modal {
+      width: min(640px, 95vw) !important;
+      max-width: 640px !important;
+      padding: 24px 22px !important;
+      border-radius: 22px !important;
+    }
+
+    #game-modal .game-canvas-area {
+      min-height: 410px !important;
+      padding: 18px !important;
+      gap: 16px !important;
+      background: #14221B !important;
+      border: 1.5px solid var(--wix-ochre) !important;
+      color: #F5EFE6 !important;
+    }
+
+    #game-modal .mg-hud {
+      padding: 10px 16px !important;
+      font-size: 0.98rem !important;
+    }
+
+    #game-modal .mg-instruction {
+      font-size: 0.95rem !important;
+      color: #D9CEBC !important;
+    }
+
+    /* Juego 1: Parcelas 3x3 más grandes y sin lag de transición */
+    #game-modal .garden-grid-3x3 {
+      max-width: 420px;
+      width: 100%;
+      margin: auto !important;
+      gap: 14px !important;
+    }
+
+    #game-modal .garden-plot {
+      font-size: 2.75rem !important;
+      border-radius: 16px !important;
+      transition: none !important;
+      will-change: transform;
+    }
+
+    /* Juego 2: Botones de infusión amplios */
+    #game-modal .herb-simon-grid {
+      max-width: 460px;
+      width: 100%;
+      margin: auto !important;
+      gap: 16px !important;
+    }
+
+    #game-modal .herb-pad {
+      padding: 24px 14px !important;
+      font-size: 1rem !important;
+    }
+
+    #game-modal .herb-pad .herb-emoji {
+      font-size: 2.6rem !important;
+    }
+
+    /* Juego 3: Arena de defensa amplia y fluida */
+    #game-modal .defense-arena {
+      height: 330px !important;
+      border-radius: 16px !important;
+    }
+
+    #game-modal .sacred-sprout {
+      width: 68px !important;
+      height: 68px !important;
+      font-size: 2.2rem !important;
+    }
+
+    #game-modal .arena-entity {
+      width: 54px !important;
+      height: 54px !important;
+      font-size: 1.8rem !important;
+      box-shadow: none !important;
+      will-change: left, top, transform;
+    }
+
+    /* Juego 4: Barra del alambique más alta y precisa */
+    #game-modal .gauge-track-bar {
+      height: 38px !important;
+    }
+
+    #game-modal .gauge-needle-pin {
+      width: 5px !important;
+      box-shadow: 0 0 8px #ffffff !important;
+      will-change: left;
+    }
+
+    @media (max-width: 540px) {
+      #game-modal .game-canvas-area {
+        min-height: 350px !important;
+        padding: 12px !important;
+      }
+      #game-modal .defense-arena {
+        height: 260px !important;
+      }
+      #game-modal .arena-entity {
+        width: 48px !important;
+        height: 48px !important;
+        font-size: 1.55rem !important;
+      }
+    }
   </style>
 </head>
 <body>
