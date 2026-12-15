@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Arcana de IsloTÉ: El Códice de la Balanza</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #0d0b10;
+      --velvet: #17131e;
+      --parchment: #f4ebd9;
+      --parchment-dark: #dcc8a4;
+      --gold: #d4af37;
+      --gold-bright: #f7d96c;
+      --crimson: #b91c1c;
+      --teal: #0f766e;
+      --amethyst: #7e22ce;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--obsidian);
+      color: var(--parchment);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-display { font-family: 'Cinzel', serif; }
+    .font-serif-body { font-family: 'Cormorant Garamond', serif; }
+    .font-mono-stat { font-family: 'JetBrains Mono', monospace; }
+
+    /* Paneles estilo Grimorio Barroco / Tarocco Alquímico */
+    .grimoire-frame {
+      background: radial-gradient(circle at top, #1f1929 0%, #100d15 100%);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow:
+        inset 0 0 0 1px rgba(212, 175, 55, 0.18),
+        inset 0 0 24px rgba(0, 0, 0, 0.85),
+        0 18px 40px rgba(0, 0, 0, 0.9);
+    }
+
+    .parchment-card {
+      background: linear-gradient(165deg, #f8f1e3 0%, #e6d5b8 65%, #d3bc96 100%);
+      color: #1f1712;
+      border: 2px solid #8c6b32;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.65),
+        0 10px 22px rgba(0, 0, 0, 0.78);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .parchment-card:hover:not(.card-locked) {
+      transform: translateY(-16px) rotate(-0.8deg) scale(1.04);
+      border-color: var(--gold-bright);
+      box-shadow:
+        0 22px 35px rgba(0, 0, 0, 0.92),
+        0 0 18px rgba(212, 175, 55, 0.45);
+      z-index: 30;
+    }
+
+    .parchment-card.card-locked {
+      opacity: 0.46;
+      filter: saturate(0.45) brightness(0.8);
+      cursor: not-allowed;
+    }
+
+    .parchment-card.card-curse {
+      background: linear-gradient(165deg, #2a1436 0%, #170a21 100%);
+      color: #f3e8ff;
+      border: 2px solid #a855f7;
+      box-shadow: inset 0 0 16px rgba(168, 85, 247, 0.35), 0 10px 22px rgba(0, 0, 0, 0.85);
+    }
+
+    .parchment-card.card-resonance {
+      border-color: #f59e0b;
+      box-shadow:
+        inset 0 0 0 2px #f59e0b,
+        0 0 20px rgba(245, 158, 11, 0.55),
+        0 12px 24px rgba(0, 0, 0, 0.85);
+    }
+
+    .gilded-btn {
+      background: linear-gradient(180deg, #e7c45b 0%, #b58927 100%);
+      color: #181006;
+      border: 1px solid #fff3b0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: all 0.14s ease;
+    }
+
+    .gilded-btn:hover:not(:disabled) {
+      filter: brightness(1.09);
+      transform: translateY(-1px);
+    }
+
+    .gilded-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .obsidian-btn {
+      background: linear-gradient(180deg, #241e2e 0%, #14101a 100%);
+      color: #f4ebd9;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      transition: all 0.14s ease;
+    }
+
+    .obsidian-btn:hover:not(:disabled) {
+      border-color: var(--gold-bright);
+      background: linear-gradient(180deg, #31283f 0%, #1b1624 100%);
+    }
+
+    .obsidian-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .obsidian-btn-active {
+      border-color: var(--gold-bright) !important;
+      background: linear-gradient(180deg, #3b2d16 0%, #1e160a 100%) !important;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+    }
+
+    @keyframes pulseHit {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(0.97) translateX(-5px); }
+      65% { transform: scale(1.01) translateX(5px); }
+    }
+    .hit-recoil {
+      animation: pulseHit 0.32s ease;
+    }
+
+    /* Scrollbar sutil en modales */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #100d15; }
+    ::-webkit-scrollbar-thumb { background: #6b5324; border-radius: 3px; }
+  </style>
+  <style id="iframe-responsive-patch">
+  html, body {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  #app, #screen-title, #duel-arena {
+    width: 100% !important;
+    min-height: 100% !important;
+    height: auto !important;
+  }
+
+  /* Compacta márgenes y cartas automáticamente cuando el iframe tiene poca altura */
+  @media (max-height: 680px) {
+    #screen-title { padding: 0.75rem !important; }
+    #screen-title h1 { font-size: 1.65rem !important; margin-top: 0.25rem !important; }
+    #screen-title p { font-size: 1.05rem !important; }
+    #duel-hud { padding: 0.35rem 0.65rem !important; }
+    #duel-arena { padding: 0.45rem 0.65rem !important; gap: 0.35rem !important; }
+    #hand-container { min-height: 132px !important; }
+    .parchment-card { padding: 0.45rem 0.55rem !important; }
+    .parchment-card p { font-size: 0.85rem !important; line-height: 1.15 !important; margin: 0.2rem 0 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="app" class="relative w-full h-full flex flex-col bg-[#0d0b10]">
+
+  <!-- ==================== 1. PORTADA ILUSTRADA (ESTILO GRIMORIO DE TAROT) ==================== -->
+  <section id="screen-title" class="fixed inset-0 z-50 flex flex-col items-center justify-between p-4 sm:p-8 overflow-hidden">
+    <canvas id="titleArtCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+    <!-- Ornamento superior -->
+    <div class="relative z-10 text-center max-w-2xl mt-2 sm:mt-4">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#14101c]/90 border border-[#d4af37]/60 text-xs font-display tracking-[0.22em] text-[#f7d96c] uppercase shadow-lg">
+        <span>✦</span><span>Códice de Pachamami · IsloTÉ</span><span>✦</span>
+      </div>
+      <h1 class="font-display font-black text-2xl sm:text-5xl text-[#f7d96c] mt-3 tracking-wider drop-shadow-[0_6px_18px_rgba(0,0,0,0.95)]">
+        ARCANA DE DUALITÉ
+      </h1>
+      <p class="font-serif-body italic text-xl sm:text-3xl text-[#e9dcc4] mt-1 drop-shadow-[0_2px_6px_#000]">
+        El Juicio de la Balanza: La Guardiana contra la Bruja Mala
+      </p>
+    </div>
+
+    <!-- Tarjeta central de presentación -->
+    <div class="relative z-10 grimoire-frame max-w-xl w-full rounded-2xl p-5 sm:p-7 text-center flex flex-col gap-4 mb-2 sm:mb-6">
+      <p class="font-serif-body text-lg sm:text-2xl text-[#f4ebd9] leading-snug">
+        En la cámara subterránea del volcán TÉide se libra el verdadero duelo: equilibra tus <span class="text-[#f7d96c] font-semibold">3 Esencias (Solar, Lunar y Telúrica)</span>, destila <span class="text-emerald-300 font-semibold">Infusiones en el Crisol</span> y sobrevive a las <span class="text-purple-300 font-semibold">3 Fases de la Bruja Mala</span>.
+      </p>
+
+      <div class="grid grid-cols-3 gap-2 bg-[#0b090e]/85 border border-[#d4af37]/30 rounded-xl py-2 px-3 text-sm sm:text-base font-mono-stat text-[#dcc8a4]">
+        <div>⚖️ 3 Esencias</div>
+        <div>🧪 Crisol Activo</div>
+        <div>🏆 Triunfos: <span id="title-wins" class="text-[#f7d96c]">0</span></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1">
+        <button onclick="openTutorialBeforeMatch()" class="gilded-btn py-3.5 px-5 rounded-xl font-display font-bold text-xs sm:text-sm tracking-widest uppercase">
+          Iniciar Rito (Tutorial)
+        </button>
+        <button onclick="startMatchDirect()" class="obsidian-btn py-3.5 px-5 rounded-xl font-display font-semibold text-xs sm:text-sm tracking-wider uppercase">
+          Saltar al Duelo →
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between pt-1 border-t border-[#d4af37]/20">
+        <button onclick="openSetupModal()" class="obsidian-btn px-3.5 py-1.5 rounded-lg font-display text-xs text-[#f7d96c]">
+          ✦ Grimorio y Juramento
+        </button>
+        <button onclick="toggleAudio()" class="obsidian-btn px-3.5 py-1.5 rounded-lg font-display text-xs flex items-center gap-2">
+          <span id="title-audio-dot" class="w-2 h-2 rounded-full bg-stone-500"></span>
+          <span id="title-audio-label">Música: Silencio</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. TUTORIAL INTERACTIVO (SKIPEABLE) ==================== -->
+  <section id="screen-tutorial" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="grimoire-frame max-w-2xl w-full rounded-2xl p-5 sm:p-7 flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-[#d4af37]/35 pb-3">
+        <div>
+          <span class="font-display text-xs tracking-widest text-[#d4af37] uppercase">Códice de Iniciación</span>
+          <h2 id="tut-title" class="font-display font-bold text-base sm:text-xl text-[#f7d96c] mt-0.5">I. La Balanza de Vida y Corrupción</h2>
+        </div>
+        <button onclick="startMatchDirect()" class="obsidian-btn px-3.5 py-1.5 rounded-lg font-display text-xs text-[#f7d96c]">
+          Saltar Tutorial ⏭
+        </button>
+      </div>
+
+      <div id="tut-body" class="bg-[#0b090e]/90 border border-[#d4af37]/25 rounded-xl p-4 sm:p-5 min-h-[230px] flex flex-col justify-between font-serif-body text-lg sm:text-2xl text-[#f4ebd9]">
+      </div>
+
+      <div class="flex items-center justify-between gap-3">
+        <button id="tut-prev-btn" onclick="prevTutStep()" class="obsidian-btn px-4 py-2 rounded-lg font-display text-xs">
+          ← Anterior
+        </button>
+        <div id="tut-dots" class="flex gap-2"></div>
+        <button id="tut-next-btn" onclick="nextTutStep()" class="gilded-btn px-5 py-2 rounded-lg font-display font-bold text-xs uppercase">
+          Siguiente →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. CONFIGURACIÓN DE JURAMENTO Y RELIQUIA ==================== -->
+  <section id="screen-setup" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="grimoire-frame max-w-2xl w-full rounded-2xl p-5 sm:p-7 flex flex-col gap-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-[#d4af37]/35 pb-3">
+        <div>
+          <span class="font-display text-xs tracking-widest text-[#d4af37]">PREPARACIÓN ALQUÍMICA</span>
+          <h2 class="font-display font-bold text-base sm:text-xl text-[#f7d96c]">Reliquia y Severidad del Rito</h2>
+        </div>
+        <button onclick="closeSetupModal()" class="obsidian-btn px-3 py-1.5 rounded-lg font-display text-xs">
+          ← Volver
+        </button>
+      </div>
+
+      <div>
+        <span class="block font-display text-xs text-[#f7d96c] mb-2">1. RELIQUIA ANCESTRAL DE ISLOTÉ:</span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button id="rel-amuleto" onclick="selectRelic('amuleto')" class="obsidian-btn obsidian-btn-active p-3.5 rounded-xl text-left flex flex-col gap-1">
+            <span class="font-display font-bold text-xs text-[#f7d96c]">🧿 El Amuleto</span>
+            <span class="font-serif-body text-base sm:text-lg text-[#e9dcc4] leading-tight">Inicio de turno: +5 de Velo Protector y reduce en 1 tu Corrupción.</span>
+          </button>
+          <button id="rel-grimorio" onclick="selectRelic('grimorio')" class="obsidian-btn p-3.5 rounded-xl text-left flex flex-col gap-1">
+            <span class="font-display font-bold text-xs text-sky-300">📖 El Grimorio</span>
+            <span class="font-serif-body text-base sm:text-lg text-[#e9dcc4] leading-tight">Robas 6 arcanos por turno y el Crisol otorga +1 de Esencia extra al destilar.</span>
+          </button>
+          <button id="rel-yogui" onclick="selectRelic('yogui')" class="obsidian-btn p-3.5 rounded-xl text-left flex flex-col gap-1">
+            <span class="font-display font-bold text-xs text-emerald-300">🐈‍⬛ Yogui, el Familiar</span>
+            <span class="font-serif-body text-base sm:text-lg text-[#e9dcc4] leading-tight">2 veces por turno puedes transmutar cualquier carta de tu mano por otra nueva.</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <span class="block font-display text-xs text-[#f7d96c] mb-2">2. SEVERIDAD DEL ENFRENTAMIENTO:</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="diff-iniciada" onclick="selectDifficulty('iniciada')" class="obsidian-btn obsidian-btn-active p-3.5 rounded-xl text-left">
+            <div class="font-display font-bold text-xs text-emerald-300">RITO DE INICIADA (75 PV · 2 Fases)</div>
+            <div class="font-serif-body text-base sm:text-lg text-[#e9dcc4]">Desafío táctico equilibrado. Requiere combinar esencias y limpiar maldiciones.</div>
+          </button>
+          <button id="diff-archibruja" onclick="selectDifficulty('archibruja')" class="obsidian-btn p-3.5 rounded-xl text-left">
+            <div class="font-display font-bold text-xs text-rose-400">ECLIPSE DE ARCHIBRUJA (105 PV · 3 Fases)</div>
+            <div class="font-serif-body text-base sm:text-lg text-[#e9dcc4]">La Bruja muta de forma dos veces, sella cartas y desata tormentas de Esporas.</div>
+          </button>
+        </div>
+      </div>
+
+      <button onclick="openTutorialBeforeMatch()" class="gilded-btn w-full py-3 rounded-xl font-display font-bold text-xs sm:text-sm uppercase tracking-wider">
+        Continuar al Tablero
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CABECERA DE MESA (HUD BARROCO) ==================== -->
+  <header id="duel-hud" class="hidden z-20 bg-[#120f18] border-b border-[#d4af37]/50 px-3 py-2 flex flex-wrap items-center justify-between gap-2 shadow-xl">
+    <div class="flex items-center gap-3">
+      <!-- Botón de Casa para regresar al menú -->
+      <button onclick="confirmReturnHome()" class="obsidian-btn p-2 rounded-lg flex items-center justify-center shrink-0" title="Volver al menú principal">
+        <svg class="w-4 h-4 text-[#f7d96c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 10.5L12 3l9 7.5"/>
+          <path d="M5 9.5V20h14V9.5"/>
+          <path d="M9 20v-6h6v6"/>
+        </svg>
+      </button>
+
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-display font-bold text-xs sm:text-sm text-[#f7d96c]">TURNO <span id="hud-turn">1</span></span>
+          <span id="hud-phase-badge" class="px-2 py-0.5 rounded bg-purple-950/90 border border-purple-400/60 font-display text-[10px] text-purple-200">
+            FASE I · SOMBRA DEL CRÁTER
+          </span>
+          <span id="hud-relic-badge" class="hidden sm:inline-block px-2 py-0.5 rounded bg-[#231d12] border border-[#d4af37]/50 font-display text-[10px] text-[#f7d96c]">
+            🧿 El Amuleto
+          </span>
+        </div>
+        <!-- Astrolabio / Clima Volcánico -->
+        <div id="hud-astrology" class="font-serif-body italic text-base sm:text-lg text-[#dcc8a4] leading-tight mt-0.5">
+          ♈ Conjunción Solar: Las cartas Solares infligen +4 de daño y purifican 1 Corrupción.
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="openLoreModal()" class="obsidian-btn px-2.5 py-1.5 rounded-lg font-display text-[11px] text-[#f7d96c]">
+        📜 Trasfondo
+      </button>
+      <button onclick="openTutorialInGame()" class="obsidian-btn px-2.5 py-1.5 rounded-lg font-display text-[11px]">
+        ? Reglas
+      </button>
+      <button onclick="toggleAudio()" class="obsidian-btn p-2 rounded-lg" title="Alternar Música">
+        <span id="hud-audio-dot" class="block w-2.5 h-2.5 rounded-full bg-stone-500"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 5. MESA DEL CÓDICE (TABLERO DE COMBATE) ==================== -->
+  <main id="duel-arena" class="hidden relative flex-1 w-full flex flex-col justify-between p-2.5 sm:p-4 overflow-hidden">
+    <canvas id="tableBgCanvas" class="absolute inset-0 w-full h-full block pointer-events-none"></canvas>
+
+    <!-- FILA SUPERIOR: RETRATOS ILUSTRADOS + BARRAS DE VIDA, VELO Y CORRUPCIÓN -->
+    <div class="relative z-10 max-w-6xl w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-4 items-stretch">
+
+      <!-- GUARDIANA DE ISLOTÉ (5 cols) -->
+      <div id="guardian-panel" class="md:col-span-5 grimoire-frame rounded-2xl p-3 flex items-center gap-3">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border-2 border-[#d4af37] bg-[#0b1514] overflow-hidden shrink-0 shadow-inner">
+          <canvas id="guardianArt" width="96" height="96" class="w-full h-full block"></canvas>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-display font-bold text-xs sm:text-sm text-[#f7d96c] truncate">LA GUARDIANA</span>
+            <div class="flex items-center gap-1.5 font-mono-stat text-xs">
+              <span id="g-shield" class="px-1.5 py-0.5 rounded bg-teal-950 border border-teal-400 text-teal-200" title="Velo Protector">🛡️ 0</span>
+              <span id="g-corruption" class="px-1.5 py-0.5 rounded bg-fuchsia-950 border border-fuchsia-400 text-fuchsia-200" title="Si llega a 10 sufres 15 de daño por Asfixia">☣️ 0/10</span>
+            </div>
+          </div>
+
+          <div class="w-full h-4 bg-[#09080c] border border-[#d4af37]/50 rounded-full overflow-hidden mt-1.5 relative">
+            <div id="g-hp-bar" class="h-full bg-gradient-to-r from-emerald-700 to-teal-400 transition-all duration-300" style="width: 100%;"></div>
+            <span id="g-hp-text" class="absolute inset-0 flex items-center justify-center font-mono-stat text-[10px] font-bold text-white drop-shadow">
+              55 / 55 PV
+            </span>
+          </div>
+
+          <div id="g-buffs" class="font-serif-body text-sm sm:text-base text-[#dcc8a4] mt-1 truncate">
+            Sin alteraciones activas · Corrupción segura
+          </div>
+        </div>
+      </div>
+
+      <!-- CRISOL DE DESTILACIÓN CENTRAL (2 cols) -->
+      <div class="md:col-span-2 grimoire-frame rounded-2xl p-2.5 flex flex-col items-center justify-center text-center">
+        <span class="font-display text-[10px] tracking-widest text-[#d4af37]">CRISOL</span>
+        <div id="crisol-slots" class="flex items-center justify-center gap-1.5 my-1 text-lg">
+          <span class="w-7 h-7 rounded-full border border-[#d4af37]/40 bg-[#0b090e] flex items-center justify-center text-xs">·</span>
+          <span class="w-7 h-7 rounded-full border border-[#d4af37]/40 bg-[#0b090e] flex items-center justify-center text-xs">·</span>
+        </div>
+        <span id="crisol-hint" class="font-serif-body text-xs sm:text-sm text-[#e9dcc4] leading-none">
+          Mezcla 2 Esencias distintas
+        </span>
+      </div>
+
+      <!-- BRUJA MALA DEL CRÁTER (5 cols) -->
+      <div id="witch-panel" class="md:col-span-5 grimoire-frame rounded-2xl p-3 flex items-center gap-3 border-purple-400/60">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border-2 border-purple-400 bg-[#1a0c24] overflow-hidden shrink-0 shadow-inner">
+          <canvas id="witchArt" width="96" height="96" class="w-full h-full block"></canvas>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <span id="w-name" class="font-display font-bold text-xs sm:text-sm text-purple-300 truncate">BRUJA MALA</span>
+            <div class="flex items-center gap-1.5 font-mono-stat text-xs">
+              <span id="w-shield" class="px-1.5 py-0.5 rounded bg-purple-950 border border-purple-400 text-purple-200">🛡️ 0</span>
+              <span id="w-burn" class="px-1.5 py-0.5 rounded bg-amber-950 border border-amber-400 text-amber-200">🔥 0</span>
+            </div>
+          </div>
+
+          <div class="w-full h-4 bg-[#09080c] border border-purple-500/50 rounded-full overflow-hidden mt-1.5 relative">
+            <div id="w-hp-bar" class="h-full bg-gradient-to-r from-purple-800 to-fuchsia-500 transition-all duration-300" style="width: 100%;"></div>
+            <span id="w-hp-text" class="absolute inset-0 flex items-center justify-center font-mono-stat text-[10px] font-bold text-white drop-shadow">
+              75 / 75 PV
+            </span>
+          </div>
+
+          <div id="w-intent" class="mt-1 px-2 py-0.5 rounded bg-[#1d0e29] border border-fuchsia-500/60 font-serif-body font-semibold text-sm sm:text-base text-fuchsia-200 truncate">
+            🔮 Intención: Azote de Ceniza (12 daño)
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ZONA CENTRAL: CRÓNICA DEL DUELO + MENSAJE NARRATIVO DE LA BRUJA -->
+    <div class="relative z-10 max-w-4xl w-full mx-auto my-auto flex flex-col items-center gap-1.5 px-2">
+      <div id="witch-dialogue" class="font-serif-body italic text-base sm:text-xl text-purple-200/95 text-center drop-shadow">
+        «¿Crees que unas hojas secas detendrán la ceniza que duerme bajo el TÉide?»
+      </div>
+      <div id="combat-feed" class="grimoire-frame px-4 py-1.5 rounded-full font-serif-body text-base sm:text-xl text-[#f7d96c] text-center max-w-full truncate">
+        Invoca arcanos gastando Esencia (✦) y combina dos elementos distintos en el Crisol.
+      </div>
+    </div>
+
+    <!-- ZONA INFERIOR: RESERVA DE ESENCIAS, ACCIONES Y ABANICO DE CARTAS -->
+    <div class="relative z-10 max-w-6xl w-full mx-auto flex flex-col gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-[#14101c]/95 border border-[#d4af37]/45 rounded-xl px-3.5 py-2">
+        <div class="flex items-center gap-3 sm:gap-4">
+          <div class="flex items-center gap-1.5">
+            <span class="font-display text-xs text-[#f7d96c]">ESENCIA:</span>
+            <span id="energy-display" class="font-mono-stat font-bold text-sm sm:text-base text-amber-300">✦ 3 / 3</span>
+          </div>
+          <span class="text-[#d4af37]/40">|</span>
+          <span class="font-serif-body text-base sm:text-lg text-[#dcc8a4]">
+            Grimorio: <b id="deck-count" class="text-white">16</b> · Cenizas: <b id="discard-count" class="text-white">0</b>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btn-yogui" onclick="toggleYoguiMode()" class="hidden obsidian-btn px-3 py-1.5 rounded-lg font-display text-[11px] text-emerald-300">
+            🐈‍⬛ Transmutar (2/2)
+          </button>
+          <button id="btn-end-turn" onclick="endPlayerTurn()" class="gilded-btn px-4 py-2 rounded-xl font-display font-bold text-xs tracking-wider uppercase">
+            Sellar Turno ⏭
+          </button>
+        </div>
+      </div>
+
+      <!-- Mano de Cartas estilo Pergamino Iluminado -->
+      <div id="hand-container" class="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-3 min-h-[168px] sm:min-h-[192px]">
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 6. MODAL TRASFONDO DE ISLOTÉ ==================== -->
+  <div id="modal-lore" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="grimoire-frame max-w-2xl w-full rounded-2xl p-6 relative max-h-[85vh] flex flex-col">
+      <button onclick="closeLoreModal()" class="obsidian-btn absolute top-4 right-4 px-3 py-1 rounded-lg font-display text-xs">✕</button>
+      <span class="font-display text-xs tracking-widest text-[#d4af37]">ARCHIVO SECRETO DE PACHAMAMI</span>
+      <h3 class="font-display font-bold text-lg sm:text-xl text-[#f7d96c] mt-1 mb-3">La Guerra Silenciosa de las Tres Esencias</h3>
+      <div class="space-y-3 overflow-y-auto pr-1 font-serif-body text-lg sm:text-xl text-[#f4ebd9] leading-relaxed">
+        <p>
+          Antes de que las esporas invadieran las murallas exteriores, la <b class="text-[#f7d96c]">Guardiana de IsloTÉ</b> descendió a la cámara de basalto donde la <b class="text-purple-300">Bruja Mala</b> alimenta el corazón corrupto del volcán.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-base">
+          <div class="bg-[#0b090e] border border-amber-500/40 rounded-xl p-3">
+            <div class="font-display font-bold text-xs text-amber-300 mb-1">☀️ ESENCIA SOLAR</div>
+            <p class="text-[#dcc8a4]">Infusiones de fuego y raíz que queman la coraza sombría de la Bruja.</p>
+          </div>
+          <div class="bg-[#0b090e] border border-sky-400/40 rounded-xl p-3">
+            <div class="font-display font-bold text-xs text-sky-300 mb-1">🌙 ESENCIA LUNAR</div>
+            <p class="text-[#dcc8a4]">Destilados de rocío y menta que purifican la Corrupción y generan Velo.</p>
+          </div>
+          <div class="bg-[#0b090e] border border-emerald-400/40 rounded-xl p-3">
+            <div class="font-display font-bold text-xs text-emerald-300 mb-1">🌿 ESENCIA TELÚRICA</div>
+            <p class="text-[#dcc8a4]">Botánica ancestral que manipula tu mazo, roba cartas y sella maldiciones.</p>
+          </div>
+        </div>
+        <p class="text-base italic text-[#dcc8a4]">
+          Si tu medidor de <b>Corrupción (☣️)</b> llega a 10, la niebla te asfixiará infligiéndote 15 de daño directo. ¡Usa cartas Lunares o el Crisol para mantenerla a raya!
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. MODAL CONFIRMAR VOLVER AL MENÚ ==================== -->
+  <div id="modal-home-confirm" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+    <div class="grimoire-frame max-w-sm w-full rounded-2xl p-6 text-center">
+      <span class="font-display text-xs tracking-widest text-[#d4af37]">INTERRUMPIR RITO</span>
+      <h3 class="font-display font-bold text-base text-[#f7d96c] mt-1 mb-2">¿Abandonar la Cámara?</h3>
+      <p class="font-serif-body text-xl text-[#f4ebd9] leading-snug mb-5">
+        Se perderá el estado del duelo actual y volverás al altar principal.
+      </p>
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="closeHomeConfirm()" class="obsidian-btn py-2.5 px-3 rounded-xl font-display text-xs">
+          Continuar Duelo
+        </button>
+        <button onclick="returnToTitleScreen()" class="gilded-btn py-2.5 px-3 rounded-xl font-display font-bold text-xs">
+          Volver al Menú
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. MODAL DESENLACE DEL DUELO ==================== -->
+  <div id="modal-endgame" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="grimoire-frame max-w-lg w-full rounded-2xl p-6 text-center">
+      <div id="end-badge" class="inline-block px-3.5 py-1 rounded-full bg-emerald-950 border border-emerald-400 font-display text-xs text-emerald-200 mb-2">
+        RITO CONSUMADO
+      </div>
+      <h2 id="end-title" class="font-display font-bold text-xl sm:text-2xl text-[#f7d96c] leading-snug">
+        La Balanza se inclina hacia la Luz
+      </h2>
+
+      <div class="bg-[#0b090e] border border-[#d4af37]/35 rounded-xl p-4 text-left font-serif-body text-xl text-[#f4ebd9] space-y-1.5 my-4">
+        <div>• Turnos resistidos: <span id="end-turns" class="font-mono-stat text-amber-300">1</span></div>
+        <div>• Destilaciones del Crisol: <span id="end-crisol" class="font-mono-stat text-emerald-300">0</span></div>
+        <div>• Fase alcanzada: <span id="end-phase" class="font-mono-stat text-purple-300">Fase II</span></div>
+        <div>• Triunfos acumulados: <span id="end-wins" class="font-mono-stat text-[#f7d96c]">1</span></div>
+      </div>
+
+      <p id="end-lore" class="font-serif-body italic text-xl text-[#e9dcc4] leading-snug mb-5">
+        El humo violeta se disipa entre las columnas de basalto. El equilibrio de IsloTÉ ha sido restaurado.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button onclick="startMatchDirect()" class="gilded-btn py-3 px-4 rounded-xl font-display font-bold text-xs uppercase">
+          Nuevo Duelo Aleatorio
+        </button>
+        <button onclick="returnToTitleScreen()" class="obsidian-btn py-3 px-4 rounded-xl font-display text-xs uppercase">
+          Volver al Menú
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/**
+ * ============================================================================
+ * ARCANA DE DUALITÉ: EL CÓDICE DE LA BALANZA
+ * ============================================================================
+ * Dirección artística independiente (Tarot Alquímico / Grimorio Barroco)
+ * con alta profundidad táctica:
+ * - 3 Esencias (Solar, Lunar, Telúrica)
+ * - Crisol de Destilación (mezclar 2 esencias distintas activa recetas)
+ * - Medidor de Corrupción (☣️) y Maldiciones activas en mano
+ * - Bruja Mala con 2 o 3 Fases de transformación y contraataques inteligentes
+ */
+
+const CODEX = {
+  screen: 'title',
+  inMatchTutorial: false,
+  tutStep: 0,
+  audioOn: false,
+  time: 0,
+
+  relic: 'amuleto',
+  difficulty: 'iniciada',
+  totalWins: Number(localStorage.getItem('arcana_dualite_wins_v2') || 0),
+
+  turn: 1,
+  energy: 3,
+  maxEnergy: 3,
+
+  guardianHp: 55,
+  guardianMaxHp: 55,
+  guardianShield: 0,
+  guardianCorruption: 0,
+  guardianRegen: 0,
+
+  witchHp: 75,
+  witchMaxHp: 75,
+  witchShield: 0,
+  witchBurn: 0,
+  witchPhase: 1, // 1, 2 o 3
+  witchIntent: null,
+
+  astrology: null,
+  crisolElements: [], // guarda hasta 2 elementos distintos ['solar', 'lunar']
+  crisolCount: 0,
+  yoguiCharges: 0,
+  yoguiMode: false,
+
+  deck: [],
+  hand: [],
+  discard: [],
+  busy: false
+};
+
+// -------------------- 1. MÚSICA AMBIENTAL ARMÓNICA (WEB AUDIO) --------------------
+let audioCtx = null;
+let droneTimer = null;
+
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playChime(freq, dur = 0.25, vol = 0.025, type = 'sine') {
+  if (!CODEX.audioOn || !audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+  gain.gain.linearRampToValueAtTime(vol, audioCtx.currentTime + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + dur + 0.02);
+}
+
+function toggleAudio() {
+  CODEX.audioOn = !CODEX.audioOn;
+  const tDot = document.getElementById('title-audio-dot');
+  const hDot = document.getElementById('hud-audio-dot');
+  if (CODEX.audioOn) {
+    ensureAudio();
+    playChime(440, 0.35, 0.03, 'sine');
+    setTimeout(() => playChime(554.37, 0.4, 0.025, 'sine'), 120);
+    tDot.className = 'w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_8px_#fde047]';
+    hDot.className = 'block w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fde047]';
+    document.getElementById('title-audio-label').textContent = 'Música: Activa';
+  } else {
+    tDot.className = 'w-2 h-2 rounded-full bg-stone-500';
+    hDot.className = 'block w-2.5 h-2.5 rounded-full bg-stone-500';
+    document.getElementById('title-audio-label').textContent = 'Música: Silencio';
+  }
+}
+
+// -------------------- 2. TUTORIAL DE 4 PASOS (SKIPEABLE) --------------------
+const TUTORIAL_PAGES = [
+  {
+    title: 'I. La Balanza de Vida y Corrupción',
+    html: `
+      <div class="space-y-3">
+        <p>En esta cámara subterránea no basta con atacar a ciegas. Debes vigilar <b>dos medidores</b> al mismo tiempo:</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-base sm:text-lg">
+          <div class="bg-[#17131e] border border-emerald-500/50 rounded-xl p-3">
+            💚 <b class="text-emerald-300">Vitalidad (55 PV):</b> Si llega a 0 pierdes. Usa <b>Velo Protector (🛡️)</b> antes de los golpes fuertes de la Bruja.
+          </div>
+          <div class="bg-[#17131e] border border-fuchsia-500/50 rounded-xl p-3">
+            ☣️ <b class="text-fuchsia-300">Corrupción (0/10):</b> La niebla de la Bruja sube este contador. ¡Si llega a 10 sufres 15 de daño por asfixia!
+          </div>
+        </div>
+        <p class="text-base italic text-[#dcc8a4]">Consejo: La Bruja no cae a la primera; cuando su vida baja, muta a una Fase más agresiva.</p>
+      </div>
+    `
+  },
+  {
+    title: 'II. Las Tres Esencias Botánicas',
+    html: `
+      <div class="space-y-3">
+        <p>Cada turno dispones de <b class="text-[#f7d96c]">3 puntos de Esencia (✦)</b> para invocar cartas de tres familias:</p>
+        <ul class="space-y-1.5 text-base sm:text-lg">
+          <li>☀️ <b class="text-amber-300">SOLAR:</b> Ataque directo y Quemadura de Vapor (🔥) que daña a la Bruja al final de cada turno.</li>
+          <li>🌙 <b class="text-sky-300">LUNAR:</b> Genera Velo Protector (🛡️), sana tus heridas y <b>purifica tu Corrupción (☣️)</b>.</li>
+          <li>🌿 <b class="text-emerald-300">TELÚRICA:</b> Manipula el mazo, roba cartas extra y te da energía adicional.</li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    title: 'III. El Crisol de Destilación (Clave para ganar)',
+    html: `
+      <div class="space-y-3">
+        <p>En la parte superior central verás el <b class="text-[#f7d96c]">Crisol de Destilación</b> con dos ranuras:</p>
+        <div class="bg-[#17131e] border border-[#d4af37] rounded-xl p-3.5 text-base sm:text-lg">
+          🧪 Si juegas <b>dos cartas de Esencia distinta</b> en un mismo turno (por ejemplo, <i>Solar + Lunar</i> o <i>Lunar + Telúrica</i>), el Crisol destila automáticamente una <b>Reacción Alquímica</b>:
+        </div>
+        <ul class="space-y-1 text-base sm:text-lg text-[#e9dcc4]">
+          <li>• <b>Solar + Lunar:</b> Explosión de Vapor (10 daño + limpia 2 Corrupción).</li>
+          <li>• <b>Solar + Telúrica:</b> Fuego Raíz (8 daño + 4 Quemadura 🔥).</li>
+          <li>• <b>Lunar + Telúrica:</b> Rocío Ancestral (+10 Velo 🛡️ y robas 1 carta).</li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    title: 'IV. Maldiciones Vivas y Astrolabio',
+    html: `
+      <div class="space-y-3">
+        <p>Cada duelo es irrepetible como una partida de póker gracias a estas variables:</p>
+        <ul class="space-y-1.5 text-base sm:text-lg">
+          <li>• <b>Maldiciones en tu mano:</b> La Bruja conjura cartas oscuras (<i>Espora Parásita</i> o <i>Sello de Ceniza</i>). Si no las purificas, te dañan o suben tu Corrupción al terminar el turno.</li>
+          <li>• <b>Astrolabio del Volcán:</b> Cada 2 turnos cambia la conjunción astral y altera las reglas de daño o escudo.</li>
+          <li>• <b>Reliquias:</b> Usa el <i>Amuleto</i>, el <i>Grimorio</i> o a <i>Yogui</i> para adaptar tu estrategia.</li>
+        </ul>
+      </div>
+    `
+  }
+];
+
+function openTutorialBeforeMatch() {
+  CODEX.inMatchTutorial = false;
+  CODEX.tutStep = 0;
+  document.getElementById('screen-title').classList.add('hidden');
+  document.getElementById('screen-setup').classList.add('hidden');
+  document.getElementById('screen-tutorial').classList.remove('hidden');
+  renderTutPage();
+}
+
+function openTutorialInGame() {
+  CODEX.inMatchTutorial = true;
+  CODEX.tutStep = 0;
+  document.getElementById('screen-tutorial').classList.remove('hidden');
+  renderTutPage();
+}
+
+function renderTutPage() {
+  const page = TUTORIAL_PAGES[CODEX.tutStep];
+  document.getElementById('tut-title').textContent = page.title;
+  document.getElementById('tut-body').innerHTML = page.html;
+  document.getElementById('tut-prev-btn').disabled = CODEX.tutStep === 0;
+
+  const nextBtn = document.getElementById('tut-next-btn');
+  if (CODEX.tutStep === TUTORIAL_PAGES.length - 1) {
+    nextBtn.textContent = CODEX.inMatchTutorial ? 'Regresar al Tablero ✓' : 'Comenzar Duelo ⚔️';
+  } else {
+    nextBtn.textContent = 'Siguiente →';
+  }
+
+  document.getElementById('tut-dots').innerHTML = TUTORIAL_PAGES.map((_, i) =>
+    `<span class="w-2.5 h-2.5 rounded-full ${i === CODEX.tutStep ? 'bg-[#f7d96c]' : 'bg-stone-700'}"></span>`
+  ).join('');
+}
+
+function prevTutStep() {
+  if (CODEX.tutStep > 0) {
+    CODEX.tutStep -= 1;
+    playChime(392, 0.15, 0.02);
+    renderTutPage();
+  }
+}
+
+function nextTutStep() {
+  if (CODEX.tutStep < TUTORIAL_PAGES.length - 1) {
+    CODEX.tutStep += 1;
+    playChime(523.25, 0.15, 0.02);
+    renderTutPage();
+  } else {
+    document.getElementById('screen-tutorial').classList.add('hidden');
+    if (!CODEX.inMatchTutorial) startMatchDirect();
+  }
+}
+
+// -------------------- 3. MODALES Y NAVEGACIÓN DE CASA --------------------
+function openSetupModal() {
+  document.getElementById('screen-title').classList.add('hidden');
+  document.getElementById('screen-setup').classList.remove('hidden');
+}
+
+function closeSetupModal() {
+  document.getElementById('screen-setup').classList.add('hidden');
+  document.getElementById('screen-title').classList.remove('hidden');
+}
+
+function openLoreModal() { document.getElementById('modal-lore').classList.remove('hidden'); }
+function closeLoreModal() { document.getElementById('modal-lore').classList.add('hidden'); }
+
+function selectRelic(rel) {
+  CODEX.relic = rel;
+  ['amuleto', 'grimorio', 'yogui'].forEach((r) => {
+    document.getElementById(`rel-${r}`).className = r === rel
+      ? 'obsidian-btn obsidian-btn-active p-3.5 rounded-xl text-left flex flex-col gap-1'
+      : 'obsidian-btn p-3.5 rounded-xl text-left flex flex-col gap-1';
+  });
+  playChime(587.33, 0.18, 0.02);
+}
+
+function selectDifficulty(diff) {
+  CODEX.difficulty = diff;
+  ['iniciada', 'archibruja'].forEach((d) => {
+    document.getElementById(`diff-${d}`).className = d === diff
+      ? 'obsidian-btn obsidian-btn-active p-3.5 rounded-xl text-left'
+      : 'obsidian-btn p-3.5 rounded-xl text-left';
+  });
+  playChime(493.88, 0.18, 0.02);
+}
+
+function confirmReturnHome() {
+  document.getElementById('modal-home-confirm').classList.remove('hidden');
+}
+
+function closeHomeConfirm() {
+  document.getElementById('modal-home-confirm').classList.add('hidden');
+}
+
+function returnToTitleScreen() {
+  playChime(349.23, 0.25, 0.025);
+  document.getElementById('modal-home-confirm').classList.add('hidden');
+  document.getElementById('modal-endgame').classList.add('hidden');
+  document.getElementById('screen-tutorial').classList.add('hidden');
+  document.getElementById('screen-setup').classList.add('hidden');
+  document.getElementById('modal-lore').classList.add('hidden');
+  document.getElementById('duel-hud').classList.add('hidden');
+  document.getElementById('duel-arena').classList.add('hidden');
+  document.getElementById('screen-title').classList.remove('hidden');
+  document.getElementById('title-wins').textContent = CODEX.totalWins;
+  CODEX.screen = 'title';
+}
+
+// -------------------- 4. CATÁLOGO DE ARCANOS, MALDICIONES Y ASTROLABIO --------------------
+const ASTROLOGY_SIGNS = [
+  {
+    id: 'solar_flare',
+    label: '♈ Conjunción Solar: Las cartas Solares infligen +4 de daño y reducen 1 Corrupción.',
+    solarAtk: 4,
+    lunarShield: 0,
+    teluricDraw: 0
+  },
+  {
+    id: 'lunar_tide',
+    label: '♋ Marea Lunar: Las cartas Lunares otorgan +4 de Velo Protector adicional.',
+    solarAtk: 0,
+    lunarShield: 4,
+    teluricDraw: 0
+  },
+  {
+    id: 'teluric_pulse',
+    label: '♉ Pulso Telúrico: La primera carta Telúrica de cada turno devuelve +1 Esencia (✦).',
+    solarAtk: 0,
+    lunarShield: 0,
+    teluricRefund: true
+  },
+  {
+    id: 'ash_eclipse',
+    label: '♏ Eclipse de Ceniza: Ambos bandos sufren +2 de daño por quemadura/corrupción este ciclo.',
+    solarAtk: 2,
+    lunarShield: 2,
+    eclipseHazard: true
+  }
+];
+
+const ARCANA_POOL = [
+  {
+    id: 'sol_jengibre',
+    name: 'Llama de Jengibre',
+    element: 'solar',
+    badge: '☀️ SOLAR',
+    cost: 1,
+    atk: 7,
+    burn: 3,
+    shield: 0,
+    heal: 0,
+    cleanse: 0,
+    draw: 0,
+    desc: '7 de daño y aplica 3 de Quemadura (🔥) continua.'
+  },
+  {
+    id: 'sol_canela',
+    name: 'Ascua de Canela',
+    element: 'solar',
+    badge: '☀️ SOLAR',
+    cost: 2,
+    atk: 15,
+    burn: 2,
+    shield: 0,
+    heal: 0,
+    cleanse: 0,
+    draw: 0,
+    desc: '15 de daño penetrante y +2 de Quemadura (🔥).'
+  },
+  {
+    id: 'sol_azafran',
+    name: 'Chispa de Azafrán',
+    element: 'solar',
+    badge: '☀️ SOLAR',
+    cost: 1,
+    atk: 9,
+    burn: 0,
+    shield: 0,
+    heal: 0,
+    cleanse: 0,
+    draw: 0,
+    pierce: true,
+    desc: '9 de daño directo que ignora el Escudo de la Bruja.'
+  },
+  {
+    id: 'lun_manzanilla',
+    name: 'Velo de Manzanilla',
+    element: 'lunar',
+    badge: '🌙 LUNAR',
+    cost: 1,
+    atk: 0,
+    burn: 0,
+    shield: 8,
+    heal: 3,
+    cleanse: 2,
+    draw: 0,
+    desc: '+8 Velo (🛡️), sana 3 PV y limpia 2 de Corrupción (☣️).'
+  },
+  {
+    id: 'lun_lavanda',
+    name: 'Bruma de Lavanda',
+    element: 'lunar',
+    badge: '🌙 LUNAR',
+    cost: 2,
+    atk: 6,
+    burn: 0,
+    shield: 12,
+    heal: 0,
+    cleanse: 3,
+    draw: 0,
+    desc: '+12 Velo (🛡️), 6 de daño y purifica 3 Corrupción.'
+  },
+  {
+    id: 'lun_azahar',
+    name: 'Néctar de Azahar',
+    element: 'lunar',
+    badge: '🌙 LUNAR',
+    cost: 1,
+    atk: 0,
+    burn: 0,
+    shield: 4,
+    heal: 7,
+    cleanse: 1,
+    draw: 0,
+    desc: 'Sana 7 PV, otorga +4 Velo y limpia 1 Corrupción.'
+  },
+  {
+    id: 'tel_menta',
+    name: 'Savia de Menta',
+    element: 'telurica',
+    badge: '🌿 TELÚRICA',
+    cost: 1,
+    atk: 4,
+    burn: 0,
+    shield: 0,
+    heal: 0,
+    cleanse: 0,
+    draw: 2,
+    desc: '4 de daño y robas 2 cartas del Grimorio.'
+  },
+  {
+    id: 'tel_ginkgo',
+    name: 'Raíz de Ginkgo',
+    element: 'telurica',
+    badge: '🌿 TELÚRICA',
+    cost: 2,
+    atk: 8,
+    burn: 0,
+    shield: 9,
+    heal: 0,
+    cleanse: 1,
+    draw: 1,
+    desc: '8 de daño, +9 Velo, limpia 1 Corrupción y robas 1 carta.'
+  },
+  {
+    id: 'tel_salvia',
+    name: 'Incienso de Salvia',
+    element: 'telurica',
+    badge: '🌿 TELÚRICA',
+    cost: 1,
+    atk: 5,
+    burn: 0,
+    shield: 4,
+    heal: 0,
+    cleanse: 2,
+    draw: 0,
+    desc: '5 de daño, +4 Velo y purifica 2 de Corrupción.'
+  }
+];
+
+const CURSE_TEMPLATES = [
+  {
+    id: 'espora_parasita',
+    name: 'Espora Parásita',
+    element: 'maldicion',
+    badge: '☣️ MALDICIÓN',
+    cost: 1,
+    isCurse: true,
+    endTurnHpLoss: 4,
+    endTurnCorr: 1,
+    desc: 'Si queda en tu mano al sellar turno: -4 PV y +1 Corrupción. Gasta 1 ✦ para quemarla.'
+  },
+  {
+    id: 'sello_ceniza',
+    name: 'Sello de Ceniza',
+    element: 'maldicion',
+    badge: '💀 MALDICIÓN',
+    cost: 1,
+    isCurse: true,
+    endTurnHpLoss: 2,
+    endTurnCorr: 2,
+    desc: 'Si queda en tu mano al sellar turno: +2 Corrupción y -2 PV. Gasta 1 ✦ para romperlo.'
+  }
+];
+
+function createDeck() {
+  const list = [];
+  // Garantiza equilibrio entre las 3 esencias en un mazo de 16 cartas aleatorias
+  const solars = ARCANA_POOL.filter((c) => c.element === 'solar');
+  const lunars = ARCANA_POOL.filter((c) => c.element === 'lunar');
+  const telurics = ARCANA_POOL.filter((c) => c.element === 'telurica');
+
+  for (let i = 0; i < 5; i++) {
+    const c = solars[Math.floor(Math.random() * solars.length)];
+    list.push({ ...c, uid: `s_${i}_${Math.random().toString(36).slice(2, 6)}` });
+  }
+  for (let i = 0; i < 6; i++) {
+    const c = lunars[Math.floor(Math.random() * lunars.length)];
+    list.push({ ...c, uid: `l_${i}_${Math.random().toString(36).slice(2, 6)}` });
+  }
+  for (let i = 0; i < 5; i++) {
+    const c = telurics[Math.floor(Math.random() * telurics.length)];
+    list.push({ ...c, uid: `t_${i}_${Math.random().toString(36).slice(2, 6)}` });
+  }
+  return shuffle(list);
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// -------------------- 5. INICIO DE PARTIDA Y FASES DE LA BRUJA --------------------
+function startMatchDirect() {
+  document.getElementById('screen-title').classList.add('hidden');
+  document.getElementById('screen-tutorial').classList.add('hidden');
+  document.getElementById('screen-setup').classList.add('hidden');
+  document.getElementById('modal-endgame').classList.add('hidden');
+  document.getElementById('duel-hud').classList.remove('hidden');
+  document.getElementById('duel-arena').classList.remove('hidden');
+
+  CODEX.screen = 'duel';
+  CODEX.turn = 1;
+  CODEX.guardianMaxHp = 55;
+  CODEX.guardianHp = 55;
+  CODEX.guardianShield = CODEX.relic === 'amuleto' ? 5 : 0;
+  CODEX.guardianCorruption = 0;
+
+  CODEX.witchMaxHp = CODEX.difficulty === 'archibruja' ? 105 : 75;
+  CODEX.witchHp = CODEX.witchMaxHp;
+  CODEX.witchShield = 4;
+  CODEX.witchBurn = 0;
+  CODEX.witchPhase = 1;
+
+  CODEX.crisolElements = [];
+  CODEX.crisolCount = 0;
+  CODEX.deck = createDeck();
+  CODEX.hand = [];
+  CODEX.discard = [];
+  CODEX.busy = false;
+
+  const relicNames = {
+    amuleto: '🧿 El Amuleto',
+    grimorio: '📖 El Grimorio',
+    yogui: '🐈‍⬛ Yogui'
+  };
+  document.getElementById('hud-relic-badge').textContent = relicNames[CODEX.relic];
+  document.getElementById('hud-phase-badge').textContent = 'FASE I · SOMBRA DEL CRÁTER';
+  document.getElementById('w-name').textContent = 'BRUJA MALA';
+  document.getElementById('witch-dialogue').textContent =
+    '«¿Crees que unas hojas secas detendrán la ceniza que duerme bajo el TÉide?»';
+
+  rollAstrology();
+  planWitchAction();
+  beginPlayerTurn(true);
+}
+
+function rollAstrology() {
+  const pool = ASTROLOGY_SIGNS.filter((s) => !CODEX.astrology || s.id !== CODEX.astrology.id);
+  CODEX.astrology = pool[Math.floor(Math.random() * pool.length)];
+  document.getElementById('hud-astrology').textContent = CODEX.astrology.label;
+}
+
+function checkWitchPhaseTransition() {
+  const ratio = CODEX.witchHp / CODEX.witchMaxHp;
+  if (CODEX.witchPhase === 1 && ratio <= 0.55) {
+    CODEX.witchPhase = 2;
+    CODEX.witchShield += 10;
+    document.getElementById('hud-phase-badge').textContent = 'FASE II · TEJEDORA DE CENIZA';
+    document.getElementById('w-name').textContent = 'BRUJA DE CENIZA';
+    document.getElementById('witch-dialogue').textContent =
+      '«¡Basta de juegos! ¡Que las raíces oscuras envuelvan tus cartas!»';
+    // Inyecta una maldición inmediata en la mano
+    const curse = CURSE_TEMPLATES[0];
+    CODEX.hand.push({ ...curse, uid: `curse_p2_${Date.now()}` });
+    playChime(220, 0.4, 0.04, 'sawtooth');
+    setFeed('⚠️ ¡La Bruja entra en FASE II! Gana +10 Velo e invoca una Espora Parásita en tu mano.');
+  } else if (CODEX.difficulty === 'archibruja' && CODEX.witchPhase === 2 && ratio <= 0.28) {
+    CODEX.witchPhase = 3;
+    CODEX.witchShield += 14;
+    CODEX.guardianCorruption = Math.min(10, CODEX.guardianCorruption + 2);
+    document.getElementById('hud-phase-badge').textContent = 'FASE III · AVATAR DEL ECLIPSE';
+    document.getElementById('w-name').textContent = 'ARCHIBRUJA DEL TÉIDE';
+    document.getElementById('witch-dialogue').textContent =
+      '«¡Respira la ceniza eterna de IsloTÉ y sucumbe ante la Corrupción!»';
+    playChime(185, 0.5, 0.045, 'sawtooth');
+    setFeed('💀 ¡FASE III DESATADA! La Archibruja gana +14 Velo y +2 Corrupción.');
+  }
+}
+
+function planWitchAction() {
+  const diffMult = CODEX.difficulty === 'archibruja' ? 1.2 : 1.0;
+  const phaseBonus = (CODEX.witchPhase - 1) * 3;
+  const turnScale = Math.floor(CODEX.turn * 0.65);
+
+  const actions = [
+    {
+      kind: 'strike_corrupt',
+      dmg: Math.round((9 + phaseBonus + turnScale) * diffMult),
+      corr: 2,
+      label: ''
+    },
+    {
+      kind: 'heavy_hex',
+      dmg: Math.round((14 + phaseBonus + turnScale) * diffMult),
+      corr: 1,
+      label: ''
+    },
+    {
+      kind: 'curse_weave',
+      dmg: Math.round((7 + phaseBonus) * diffMult),
+      corr: 1,
+      addCurse: true,
+      label: ''
+    },
+    {
+      kind: 'bastion_siphon',
+      dmg: Math.round((8 + phaseBonus) * diffMult),
+      shield: Math.round((9 + phaseBonus) * diffMult),
+      corr: 1,
+      label: ''
+    }
+  ];
+
+  const chosen = actions[Math.floor(Math.random() * actions.length)];
+  if (chosen.kind === 'strike_corrupt') {
+    chosen.label = `⚔️ ${chosen.dmg} daño + ${chosen.corr} Corrupción (☣️)`;
+  } else if (chosen.kind === 'heavy_hex') {
+    chosen.label = `💀 Cataclismo: ${chosen.dmg} daño + ${chosen.corr} Corrupción`;
+  } else if (chosen.kind === 'curse_weave') {
+    chosen.label = `🕸️ ${chosen.dmg} daño + mete Maldición en tu mano`;
+  } else {
+    chosen.label = `🛡️ +${chosen.shield} Velo, ${chosen.dmg} daño y +${chosen.corr} ☣️`;
+  }
+  CODEX.witchIntent = chosen;
+}
+
+function drawCards(count) {
+  for (let i = 0; i < count; i++) {
+    if (CODEX.deck.length === 0) {
+      if (CODEX.discard.length === 0) break;
+      CODEX.deck = shuffle(CODEX.discard);
+      CODEX.discard = [];
+    }
+    if (CODEX.hand.length < 7) {
+      CODEX.hand.push(CODEX.deck.pop());
+    }
+  }
+}
+
+function beginPlayerTurn(firstTurn = false) {
+  CODEX.busy = false;
+  CODEX.energy = CODEX.maxEnergy;
+  CODEX.crisolElements = [];
+  CODEX.teluricRefundedThisTurn = false;
+  CODEX.yoguiCharges = CODEX.relic === 'yogui' ? 2 : 0;
+  CODEX.yoguiMode = false;
+
+  if (!firstTurn) {
+    CODEX.guardianShield = CODEX.relic === 'amuleto' ? 5 : 0;
+    if (CODEX.relic === 'amuleto') {
+      CODEX.guardianCorruption = Math.max(0, CODEX.guardianCorruption - 1);
+    }
+    if (CODEX.turn % 2 === 1) {
+      rollAstrology();
+    }
+  }
+
+  const drawN = CODEX.relic === 'grimorio' ? 6 : 5;
+  drawCards(drawN);
+
+  const yoguiBtn = document.getElementById('btn-yogui');
+  if (CODEX.relic === 'yogui') {
+    yoguiBtn.classList.remove('hidden');
+    yoguiBtn.disabled = false;
+    yoguiBtn.textContent = `🐈‍⬛ Transmutar (${CODEX.yoguiCharges}/2)`;
+  } else {
+    yoguiBtn.classList.add('hidden');
+  }
+
+  document.getElementById('btn-end-turn').disabled = false;
+  renderAll();
+}
+
+function toggleYoguiMode() {
+  if (CODEX.relic !== 'yogui' || CODEX.yoguiCharges <= 0 || CODEX.busy) return;
+  CODEX.yoguiMode = !CODEX.yoguiMode;
+  const btn = document.getElementById('btn-yogui');
+  btn.textContent = CODEX.yoguiMode
+    ? '🐈‍⬛ Elige carta...'
+    : `🐈‍⬛ Transmutar (${CODEX.yoguiCharges}/2)`;
+  setFeed(CODEX.yoguiMode
+    ? '🐈‍⬛ Haz clic sobre cualquier carta (incluso una Maldición) para cambiarla por otra.'
+    : 'Transmutación de Yogui cancelada.');
+  renderHand();
+}
+
+// -------------------- 6. JUGAR ARCANOS Y REACCIONES DEL CRISOL --------------------
+function playArcana(idx) {
+  if (CODEX.busy || CODEX.screen !== 'duel') return;
+  const card = CODEX.hand[idx];
+  if (!card) return;
+
+  // Transmutación de Yogui
+  if (CODEX.yoguiMode) {
+    CODEX.yoguiMode = false;
+    CODEX.yoguiCharges -= 1;
+    const old = CODEX.hand.splice(idx, 1)[0];
+    if (!old.isCurse) CODEX.discard.push(old);
+    drawCards(1);
+    const btn = document.getElementById('btn-yogui');
+    btn.disabled = CODEX.yoguiCharges <= 0;
+    btn.textContent = `🐈‍⬛ Transmutar (${CODEX.yoguiCharges}/2)`;
+    playChime(659.25, 0.2, 0.025);
+    setFeed(`🐈‍⬛ Yogui transmutó «${old.name}» en un nuevo arcano.`);
+    renderAll();
+    return;
+  }
+
+  if (CODEX.energy < card.cost) {
+    playChime(190, 0.2, 0.03, 'sawtooth');
+    setFeed('⚠️ Esencia insuficiente (✦) para invocar este arcano.');
+    return;
+  }
+
+  CODEX.energy -= card.cost;
+  CODEX.hand.splice(idx, 1);
+
+  // Si es una maldición purificada manualmente
+  if (card.isCurse) {
+    playChime(587.33, 0.22, 0.025);
+    setFeed(`✨ Purificaste «${card.name}» y la desterraste del tablero.`);
+    renderAll();
+    return;
+  }
+
+  CODEX.discard.push(card);
+
+  let atk = card.atk;
+  let shield = card.shield;
+  let heal = card.heal;
+  let cleanse = card.cleanse;
+  let burn = card.burn;
+  let notes = [card.name];
+
+  // Efectos astrológicos
+  if (card.element === 'solar' && CODEX.astrology.solarAtk) {
+    atk += CODEX.astrology.solarAtk;
+    if (CODEX.astrology.id === 'solar_flare') cleanse += 1;
+  }
+  if (card.element === 'lunar' && CODEX.astrology.lunarShield) {
+    shield += CODEX.astrology.lunarShield;
+  }
+  if (card.element === 'telurica' && CODEX.astrology.teluricRefund && !CODEX.teluricRefundedThisTurn) {
+    CODEX.teluricRefundedThisTurn = true;
+    CODEX.energy += 1;
+    notes.push('+1 ✦ Pulso Telúrico');
+  }
+
+  // Aplicar estadísticas base de la carta
+  if (shield > 0) {
+    CODEX.guardianShield += shield;
+    notes.push(`+${shield} Velo`);
+  }
+  if (heal > 0) {
+    CODEX.guardianHp = Math.min(CODEX.guardianMaxHp, CODEX.guardianHp + heal);
+    notes.push(`+${heal} PV`);
+  }
+  if (cleanse > 0) {
+    CODEX.guardianCorruption = Math.max(0, CODEX.guardianCorruption - cleanse);
+    notes.push(`-${cleanse} ☣️`);
+  }
+  if (burn > 0) {
+    CODEX.witchBurn += burn;
+    notes.push(`+${burn} 🔥`);
+  }
+  if (card.draw > 0) {
+    drawCards(card.draw);
+    notes.push(`robas ${card.draw}`);
+  }
+  if (atk > 0) {
+    dealDamageToWitch(atk, card.pierce);
+    notes.push(`${atk} daño${card.pierce ? ' directo' : ''}`);
+  }
+
+  // Registrar elemento en el Crisol de Destilación
+  if (!CODEX.crisolElements.includes(card.element)) {
+    CODEX.crisolElements.push(card.element);
+  }
+
+  if (CODEX.crisolElements.length === 2) {
+    const pair = [...CODEX.crisolElements].sort().join('+');
+    CODEX.crisolElements = [];
+    CODEX.crisolCount += 1;
+
+    if (CODEX.relic === 'grimorio') {
+      CODEX.energy += 1;
+      notes.push('📖 +1 ✦ Grimorio');
+    }
+
+    if (pair === 'lunar+solar') {
+      dealDamageToWitch(10, false);
+      CODEX.guardianCorruption = Math.max(0, CODEX.guardianCorruption - 2);
+      notes.push('🧪 CRISOL (Solar+Lunar): 10 daño y -2 ☣️');
+    } else if (pair === 'solar+telurica') {
+      dealDamageToWitch(8, false);
+      CODEX.witchBurn += 4;
+      notes.push('🧪 CRISOL (Solar+Telúrica): 8 daño y +4 🔥');
+    } else if (pair === 'lunar+telurica') {
+      CODEX.guardianShield += 10;
+      drawCards(1);
+      notes.push('🧪 CRISOL (Lunar+Telúrica): +10 Velo y robas 1');
+    }
+    playChime(659.25, 0.25, 0.03);
+    setTimeout(() => playChime(880, 0.35, 0.03), 90);
+  } else {
+    playChime(493.88, 0.18, 0.02);
+  }
+
+  setFeed(notes.join(' · '));
+  checkWitchPhaseTransition();
+  renderAll();
+
+  if (CODEX.witchHp <= 0) {
+    concludeDuel(true);
+  }
+}
+
+function dealDamageToWitch(amount, pierce = false) {
+  let rem = amount;
+  if (!pierce && CODEX.witchShield > 0) {
+    const blocked = Math.min(CODEX.witchShield, rem);
+    CODEX.witchShield -= blocked;
+    rem -= blocked;
+  }
+  if (rem > 0) {
+    CODEX.witchHp = Math.max(0, CODEX.witchHp - rem);
+    recoilPanel('witch-panel');
+  }
+}
+
+function dealDamageToGuardian(amount) {
+  let rem = amount;
+  if (CODEX.guardianShield > 0) {
+    const blocked = Math.min(CODEX.guardianShield, rem);
+    CODEX.guardianShield -= blocked;
+    rem -= blocked;
+  }
+  if (rem > 0) {
+    CODEX.guardianHp = Math.max(0, CODEX.guardianHp - rem);
+    recoilPanel('guardian-panel');
+  }
+}
+
+function recoilPanel(id) {
+  const el = document.getElementById(id);
+  el.classList.remove('hit-recoil');
+  void el.offsetWidth;
+  el.classList.add('hit-recoil');
+}
+
+// -------------------- 7. FIN DE TURNO Y CONTRAATAQUE DE LA BRUJA --------------------
+function endPlayerTurn() {
+  if (CODEX.busy || CODEX.screen !== 'duel') return;
+  CODEX.busy = true;
+  document.getElementById('btn-end-turn').disabled = true;
+
+  // Evaluar maldiciones que el jugador dejó sin purificar en su mano
+  let curseHpPenalty = 0;
+  let curseCorrPenalty = 0;
+  while (CODEX.hand.length > 0) {
+    const c = CODEX.hand.pop();
+    if (c.isCurse) {
+      curseHpPenalty += c.endTurnHpLoss;
+      curseCorrPenalty += c.endTurnCorr;
+    }
+    CODEX.discard.push(c);
+  }
+  renderHand();
+
+  if (curseHpPenalty > 0 || curseCorrPenalty > 0) {
+    CODEX.guardianHp = Math.max(0, CODEX.guardianHp - curseHpPenalty);
+    CODEX.guardianCorruption += curseCorrPenalty;
+    recoilPanel('guardian-panel');
+    setFeed(`☣️ Las maldiciones en tu mano te infligen ${curseHpPenalty} PV y +${curseCorrPenalty} Corrupción.`);
+    renderAll();
+    if (CODEX.guardianHp <= 0) {
+      setTimeout(() => concludeDuel(false), 600);
+      return;
+    }
+  }
+
+  // Quemadura acumulada sobre la Bruja
+  if (CODEX.witchBurn > 0) {
+    const extraEclipse = CODEX.astrology.eclipseHazard ? 2 : 0;
+    const burnDmg = CODEX.witchBurn + extraEclipse;
+    dealDamageToWitch(burnDmg, true);
+    CODEX.witchBurn = Math.max(0, CODEX.witchBurn - 1);
+    checkWitchPhaseTransition();
+    renderAll();
+    if (CODEX.witchHp <= 0) {
+      setTimeout(() => concludeDuel(true), 550);
+      return;
+    }
+  }
+
+  setTimeout(() => {
+    const intent = CODEX.witchIntent;
+    CODEX.witchShield = 0;
+
+    if (intent.shield) CODEX.witchShield += intent.shield;
+    if (intent.addCurse) {
+      const tpl = CURSE_TEMPLATES[Math.floor(Math.random() * CURSE_TEMPLATES.length)];
+      CODEX.discard.push({ ...tpl, uid: `curse_${CODEX.turn}_${Date.now()}` });
+    }
+
+    dealDamageToGuardian(intent.dmg);
+    CODEX.guardianCorruption += intent.corr + (CODEX.astrology.eclipseHazard ? 1 : 0);
+
+    // Comprobar umbral de Asfixia por Corrupción (10+)
+    let suffocationNote = '';
+    if (CODEX.guardianCorruption >= 10) {
+      CODEX.guardianCorruption -= 6;
+      CODEX.guardianHp = Math.max(0, CODEX.guardianHp - 15);
+      suffocationNote = ' · 💀 ¡ASFIXIA POR CORRUPCIÓN (-15 PV)!';
+    }
+
+    playChime(165, 0.35, 0.04, 'sawtooth');
+    setFeed(`🔮 La Bruja ejecutó: ${intent.label}${suffocationNote}`);
+    renderAll();
+
+    if (CODEX.guardianHp <= 0) {
+      setTimeout(() => concludeDuel(false), 650);
+      return;
+    }
+
+    setTimeout(() => {
+      CODEX.turn += 1;
+      planWitchAction();
+      beginPlayerTurn(false);
+    }, 700);
+  }, 600);
+}
+
+function concludeDuel(victory) {
+  CODEX.screen = 'end';
+  if (victory) {
+    CODEX.totalWins += 1;
+    localStorage.setItem('arcana_dualite_wins_v2', String(CODEX.totalWins));
+    playChime(523.25, 0.25, 0.03);
+    setTimeout(() => playChime(659.25, 0.25, 0.03), 120);
+    setTimeout(() => playChime(783.99, 0.45, 0.035), 240);
+  } else {
+    playChime(146.83, 0.45, 0.04, 'sawtooth');
+  }
+
+  const badge = document.getElementById('end-badge');
+  badge.textContent = victory ? 'TRIUNFO DEL CÓDICE' : 'LA CENIZA PREVALECE';
+  badge.className = victory
+    ? 'inline-block px-3.5 py-1 rounded-full bg-emerald-950 border border-emerald-400 font-display text-xs text-emerald-200 mb-2'
+    : 'inline-block px-3.5 py-1 rounded-full bg-rose-950 border border-rose-400 font-display text-xs text-rose-200 mb-2';
+
+  document.getElementById('end-title').textContent = victory
+    ? 'La Bruja Mala ha sido sellada en el Crisol'
+    : 'La Corrupción del Cráter ha vencido a la Guardiana';
+
+  document.getElementById('end-turns').textContent = CODEX.turn;
+  document.getElementById('end-crisol').textContent = CODEX.crisolCount;
+  document.getElementById('end-phase').textContent = `Fase ${CODEX.witchPhase}`;
+  document.getElementById('end-wins').textContent = CODEX.totalWins;
+  document.getElementById('end-lore').textContent = victory
+    ? 'Las tres esencias vuelven a fluir en armonía bajo la corteza del TÉide. Cada nuevo rito barajará una prueba distinta.'
+    : 'Recuerda combinar dos Esencias distintas en el Crisol cada turno y purificar tu Corrupción (☣️) antes de que alcance 10.';
+
+  document.getElementById('modal-endgame').classList.remove('hidden');
+}
+
+// -------------------- 8. ACTUALIZACIÓN VISUAL DE MESA --------------------
+function setFeed(txt) {
+  document.getElementById('combat-feed').textContent = txt;
+}
+
+function renderAll() {
+  document.getElementById('hud-turn').textContent = CODEX.turn;
+  document.getElementById('g-shield').textContent = `🛡️ ${CODEX.guardianShield}`;
+  document.getElementById('g-corruption').textContent = `☣️ ${CODEX.guardianCorruption}/10`;
+  document.getElementById('g-hp-bar').style.width = `${Math.max(0, (CODEX.guardianHp / CODEX.guardianMaxHp) * 100)}%`;
+  document.getElementById('g-hp-text').textContent = `${CODEX.guardianHp} / ${CODEX.guardianMaxHp} PV`;
+
+  document.getElementById('g-buffs').textContent = CODEX.guardianCorruption >= 7
+    ? '⚠️ ¡Peligro de Asfixia! Usa cartas Lunares para purificar.'
+    : 'Equilibrio estable · Vigila la intención de la Bruja';
+
+  document.getElementById('w-shield').textContent = `🛡️ ${CODEX.witchShield}`;
+  document.getElementById('w-burn').textContent = `🔥 ${CODEX.witchBurn}`;
+  document.getElementById('w-hp-bar').style.width = `${Math.max(0, (CODEX.witchHp / CODEX.witchMaxHp) * 100)}%`;
+  document.getElementById('w-hp-text').textContent = `${CODEX.witchHp} / ${CODEX.witchMaxHp} PV`;
+  document.getElementById('w-intent').textContent = `🔮 Intención: ${CODEX.witchIntent ? CODEX.witchIntent.label : ''}`;
+
+  document.getElementById('energy-display').textContent = `✦ ${CODEX.energy} / ${CODEX.maxEnergy}`;
+  document.getElementById('deck-count').textContent = CODEX.deck.length;
+  document.getElementById('discard-count').textContent = CODEX.discard.length;
+
+  renderCrisol();
+  renderHand();
+}
+
+function renderCrisol() {
+  const icons = { solar: '☀️', lunar: '🌙', telurica: '🌿' };
+  const s0 = CODEX.crisolElements[0] ? icons[CODEX.crisolElements[0]] : '·';
+  const s1 = CODEX.crisolElements[1] ? icons[CODEX.crisolElements[1]] : '·';
+  document.getElementById('crisol-slots').innerHTML = `
+    <span class="w-8 h-8 rounded-full border border-[#d4af37] bg-[#16121e] flex items-center justify-center text-sm shadow">${s0}</span>
+    <span class="text-xs text-[#d4af37]">+</span>
+    <span class="w-8 h-8 rounded-full border border-[#d4af37] bg-[#16121e] flex items-center justify-center text-sm shadow">${s1}</span>
+  `;
+  document.getElementById('crisol-hint').textContent = CODEX.crisolElements.length === 1
+    ? 'Añade otra Esencia distinta'
+    : 'Mezcla 2 Esencias distintas';
+}
+
+function renderHand() {
+  const box = document.getElementById('hand-container');
+  box.innerHTML = '';
+
+  CODEX.hand.forEach((card, idx) => {
+    const playable = CODEX.energy >= card.cost || CODEX.yoguiMode;
+    const willResonate =
+      !card.isCurse &&
+      CODEX.crisolElements.length === 1 &&
+      CODEX.crisolElements[0] !== card.element;
+
+    const btn = document.createElement('button');
+    btn.onclick = () => playArcana(idx);
+    btn.className = [
+      'parchment-card rounded-2xl p-2.5 sm:p-3 flex flex-col justify-between text-left relative cursor-pointer',
+      card.isCurse ? 'card-curse' : '',
+      willResonate ? 'card-resonance' : '',
+      !playable ? 'card-locked' : ''
+    ].join(' ');
+
+    const badgeStyle = card.isCurse
+      ? 'text-fuchsia-300'
+      : card.element === 'solar'
+        ? 'text-amber-800'
+        : card.element === 'lunar'
+          ? 'text-sky-900'
+          : 'text-emerald-900';
+
+    btn.innerHTML = `
+      <div>
+        <div class="flex items-center justify-between gap-1 border-b border-current/20 pb-1 mb-1">
+          <span class="font-display font-bold text-[10px] ${badgeStyle}">${card.badge}</span>
+          <span class="px-1.5 py-0.5 rounded-full bg-[#1f1712] text-[#f7d96c] font-mono-stat text-[10px] font-bold">✦ ${card.cost}</span>
+        </div>
+        <div class="font-display font-bold text-xs sm:text-sm leading-tight">
+          ${card.name}
+        </div>
+      </div>
+
+      <p class="font-serif-body font-semibold text-sm sm:text-base leading-snug my-1.5">
+        ${card.desc}
+      </p>
+
+      <div class="font-display text-[9px] tracking-wider uppercase ${willResonate ? 'text-amber-700 font-bold' : 'opacity-75'}">
+        ${CODEX.yoguiMode ? '🐈‍⬛ Transmutar' : (willResonate ? '🧪 Destila en Crisol' : 'Invocar Arcano')}
+      </div>
+    `;
+    box.appendChild(btn);
+  });
+}
+
+// -------------------- 9. ILUSTRACIONES PROCEDURALES EN CANVAS HD (SIN PIXEL-ART) --------------------
+function renderTitleIllustration(canvas, t) {
+  if (!canvas) return;
+  const W = canvas.width = window.innerWidth;
+  const H = canvas.height = window.innerHeight;
+  const g = canvas.getContext('2d');
+
+  // Fondo nocturno aterciopelado con halo dorado central
+  const bg = g.createRadialGradient(W * 0.5, H * 0.42, 30, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
+  bg.addColorStop(0, '#271e38');
+  bg.addColorStop(0.55, '#130f1c');
+  bg.addColorStop(1, '#08060b');
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+
+  // Astrolabio geométrico giratorio de fondo (estilo carta de Tarot)
+  g.save();
+  g.translate(W * 0.5, H * 0.44);
+  g.strokeStyle = 'rgba(212, 175, 55, 0.16)';
+  g.lineWidth = 1.5;
+
+  const rOuter = Math.min(W, H) * 0.38;
+  g.beginPath();
+  g.arc(0, 0, rOuter, 0, Math.PI * 2);
+  g.stroke();
+
+  g.beginPath();
+  g.arc(0, 0, rOuter * 0.78, 0, Math.PI * 2);
+  g.stroke();
+
+  g.rotate(t * 0.08);
+  for (let i = 0; i < 12; i++) {
+    const ang = (Math.PI * 2 * i) / 12;
+    g.beginPath();
+    g.moveTo(Math.cos(ang) * rOuter * 0.78, Math.sin(ang) * rOuter * 0.78);
+    g.lineTo(Math.cos(ang) * rOuter, Math.sin(ang) * rOuter);
+    g.stroke();
+  }
+  g.restore();
+
+  // Motas de oro y polen flotante
+  for (let i = 0; i < 36; i++) {
+    const x = ((i * 97 + Math.sin(t * 0.6 + i) * 40) % W + W) % W;
+    const y = ((i * 61 - t * 18) % H + H) % H;
+    const alpha = 0.25 + 0.35 * Math.sin(t * 2 + i);
+    g.fillStyle = i % 3 === 0 ? `rgba(212, 175, 55, ${alpha})` : `rgba(192, 132, 252, ${alpha * 0.7})`;
+    g.beginPath();
+    g.arc(x, y, (i % 2) + 1.2, 0, Math.PI * 2);
+    g.fill();
+  }
+}
+
+function renderTableIllustration(canvas, t) {
+  if (!canvas) return;
+  const W = canvas.width = canvas.clientWidth;
+  const H = canvas.height = canvas.clientHeight;
+  const g = canvas.getContext('2d');
+
+  const grad = g.createRadialGradient(W * 0.5, H * 0.45, 40, W * 0.5, H * 0.5, Math.max(W, H) * 0.7);
+  grad.addColorStop(0, '#1e1929');
+  grad.addColorStop(1, '#0b090f');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, W, H);
+
+  // Círculo alquímico tenue en el centro del tapete
+  g.save();
+  g.translate(W * 0.5, H * 0.48);
+  g.strokeStyle = 'rgba(212, 175, 55, 0.11)';
+  g.lineWidth = 2;
+  g.beginPath();
+  g.arc(0, 0, Math.min(W, H) * 0.32, 0, Math.PI * 2);
+  g.stroke();
+
+  g.rotate(-t * 0.05);
+  g.strokeRect(-Math.min(W, H) * 0.22, -Math.min(W, H) * 0.22, Math.min(W, H) * 0.44, Math.min(W, H) * 0.44);
+  g.restore();
+}
+
+function drawGuardianPortraitHD(canvas, t) {
+  if (!canvas) return;
+  const g = canvas.getContext('2d');
+  g.clearRect(0, 0, 96, 96);
+
+  // Halo solar detrás de la Guardiana
+  const halo = g.createRadialGradient(48, 42, 6, 48, 42, 42);
+  halo.addColorStop(0, 'rgba(247, 217, 108, 0.45)');
+  halo.addColorStop(1, 'rgba(15, 118, 110, 0)');
+  g.fillStyle = halo;
+  g.fillRect(0, 0, 96, 96);
+
+  const floatY = Math.sin(t * 2.4) * 2;
+
+  // Manto esmeralda y dorado
+  g.fillStyle = '#0f5132';
+  g.beginPath();
+  g.moveTo(18, 96);
+  g.quadraticCurveTo(48, 52 + floatY, 78, 96);
+  g.fill();
+
+  g.strokeStyle = '#d4af37';
+  g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(48, 62 + floatY);
+  g.lineTo(48, 96);
+  g.stroke();
+
+  // Cabello castaño ondulado
+  g.fillStyle = '#4a2c18';
+  g.beginPath();
+  g.arc(48, 38 + floatY, 20, Math.PI, 0);
+  g.lineTo(68, 66 + floatY);
+  g.lineTo(28, 66 + floatY);
+  g.closePath();
+  g.fill();
+
+  // Rostro estilizado
+  g.fillStyle = '#f3cbb2';
+  g.beginPath();
+  g.ellipse(48, 40 + floatY, 13, 16, 0, 0, Math.PI * 2);
+  g.fill();
+
+  // Diadema botánica dorada
+  g.strokeStyle = '#f7d96c';
+  g.lineWidth = 2.5;
+  g.beginPath();
+  g.arc(48, 34 + floatY, 14, Math.PI * 1.1, Math.PI * 1.9);
+  g.stroke();
+
+  // Ojos luminosos
+  g.fillStyle = '#0f766e';
+  g.beginPath();
+  g.arc(43, 40 + floatY, 2.2, 0, Math.PI * 2);
+  g.arc(53, 40 + floatY, 2.2, 0, Math.PI * 2);
+  g.fill();
+}
+
+function drawWitchPortraitHD(canvas, t) {
+  if (!canvas) return;
+  const g = canvas.getContext('2d');
+  g.clearRect(0, 0, 96, 96);
+
+  const aura = g.createRadialGradient(48, 44, 6, 48, 44, 44);
+  aura.addColorStop(0, CODEX.witchPhase >= 2 ? 'rgba(244, 63, 94, 0.5)' : 'rgba(168, 85, 247, 0.45)');
+  aura.addColorStop(1, 'rgba(24, 9, 34, 0)');
+  g.fillStyle = aura;
+  g.fillRect(0, 0, 96, 96);
+
+  const floatY = Math.cos(t * 2.6) * 2.5;
+
+  // Túnica sombría
+  g.fillStyle = '#2e1065';
+  g.beginPath();
+  g.moveTo(16, 96);
+  g.quadraticCurveTo(48, 54 + floatY, 80, 96);
+  g.fill();
+
+  // Rostro pálido
+  g.fillStyle = '#d8b4fe';
+  g.beginPath();
+  g.ellipse(48, 44 + floatY, 12, 15, 0, 0, Math.PI * 2);
+  g.fill();
+
+  // Sombrero alto de ala ancha
+  g.fillStyle = '#1e1b4b';
+  g.beginPath();
+  g.ellipse(48, 33 + floatY, 26, 5, 0, 0, Math.PI * 2);
+  g.fill();
+
+  g.beginPath();
+  g.moveTo(33, 33 + floatY);
+  g.lineTo(52, 8 + floatY);
+  g.lineTo(63, 33 + floatY);
+  g.closePath();
+  g.fill();
+
+  // Ojos incandescentes
+  g.fillStyle = CODEX.witchPhase >= 2 ? '#fb7185' : '#f0abfc';
+  g.beginPath();
+  g.arc(43, 44 + floatY, 2.4, 0, Math.PI * 2);
+  g.arc(53, 44 + floatY, 2.4, 0, Math.PI * 2);
+  g.fill();
+}
+
+// -------------------- 10. BUCLE DE RENDERIZADO --------------------
+let lastTime = 0;
+function tick(ts) {
+  const dt = Math.min((ts - lastTime) / 1000, 0.05);
+  lastTime = ts;
+  CODEX.time += dt;
+
+  if (CODEX.screen === 'title') {
+    renderTitleIllustration(document.getElementById('titleArtCanvas'), CODEX.time);
+  } else if (CODEX.screen === 'duel') {
+    renderTableIllustration(document.getElementById('tableBgCanvas'), CODEX.time);
+    drawGuardianPortraitHD(document.getElementById('guardianArt'), CODEX.time);
+    drawWitchPortraitHD(document.getElementById('witchArt'), CODEX.time);
+  }
+
+  requestAnimationFrame(tick);
+}
+
+window.addEventListener('load', () => {
+  document.getElementById('title-wins').textContent = CODEX.totalWins;
+  requestAnimationFrame(tick);
+});
+</script>
+</body>
+</html>

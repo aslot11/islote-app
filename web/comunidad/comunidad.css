@@ -1,0 +1,914 @@
+:root {
+  --wix-bg: #F5EFE6;
+  --wix-card: #EDE4D6;
+  --wix-card-alt: #FAF7F2;
+  --wix-stone: #D9CEBC;
+  --wix-ochre: #B38E59;
+  --wix-bronze: #7C5826;
+  --wix-bronze-hover: #63451C;
+  --wix-forest: #1C352D;
+  --wix-forest-soft: #485C54;
+  --wix-leaf: #2C8C32;
+  --wix-danger: #9E3B2B;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background: var(--wix-bg);
+  color: var(--wix-forest);
+  font-family: "Inter", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 14px 36px;
+  overflow-x: hidden;
+}
+
+.comm-shell {
+  width: 100%;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+/* =========================================================
+   NAVEGACIÓN SUPERIOR
+   ========================================================= */
+.comm-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  background: var(--wix-card);
+  border: 1px solid var(--wix-stone);
+  padding: 6px;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(28, 53, 45, 0.06);
+}
+
+.comm-tab {
+  border: none;
+  background: transparent;
+  color: var(--wix-forest-soft);
+  font-family: "Inter", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 9px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.comm-tab:hover {
+  color: var(--wix-forest);
+}
+
+.comm-tab.active {
+  background: var(--wix-bronze);
+  color: #F5EFE6;
+  box-shadow: 0 4px 12px rgba(124, 88, 38, 0.25);
+}
+
+.comm-panel {
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+  animation: fadeInPanel 0.25s ease;
+}
+
+.comm-panel.active {
+  display: flex;
+}
+
+@keyframes fadeInPanel {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   BOTONES Y FORMULARIOS COMUNES
+   ========================================================= */
+.btn-bronze {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 20px;
+  background: var(--wix-bronze);
+  color: #F5EFE6;
+  border: 1px solid var(--wix-bronze);
+  border-radius: 10px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.btn-bronze:hover {
+  background: var(--wix-bronze-hover);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 18px;
+  background: var(--wix-card-alt);
+  color: var(--wix-forest);
+  border: 1px solid var(--wix-ochre);
+  border-radius: 10px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: var(--wix-stone);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 0.8rem;
+}
+
+.wix-input, .wix-select, .wix-textarea {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--wix-ochre);
+  background: var(--wix-card-alt);
+  color: var(--wix-forest);
+  font-family: "Inter", sans-serif;
+  font-size: 0.86rem;
+  outline: none;
+}
+
+.wix-input:focus, .wix-select:focus, .wix-textarea:focus {
+  border-color: var(--wix-bronze);
+  box-shadow: 0 0 0 3px rgba(124, 88, 38, 0.14);
+}
+
+.wix-select {
+  width: auto;
+  cursor: pointer;
+}
+
+/* =========================================================
+   SECCIÓN 1: CONCURSOS ADPROSUMER
+   ========================================================= */
+.contests-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contest-card {
+  background: var(--wix-card);
+  border: 1.5px solid var(--wix-ochre);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 14px 32px rgba(28, 53, 45, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.featured-contest {
+  background: linear-gradient(180deg, #F3ECE0 0%, #EDE4D6 100%);
+  border-width: 2px;
+}
+
+.contest-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.contest-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--wix-ochre);
+}
+
+.contest-prize-tag {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--wix-card-alt);
+  border: 1px solid var(--wix-ochre);
+  color: var(--wix-bronze);
+}
+
+.contest-prize-tag.gold-prize {
+  background: var(--wix-forest);
+  color: #F5EFE6;
+  border-color: var(--wix-forest);
+}
+
+.contest-card h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.9rem;
+  line-height: 1.15;
+  color: var(--wix-forest);
+}
+
+.contest-desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--wix-forest-soft);
+}
+
+/* Contador regresivo */
+.countdown-box {
+  background: var(--wix-bg);
+  border: 1px solid var(--wix-stone);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.countdown-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--wix-forest);
+}
+
+.countdown-digits {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cd-unit {
+  background: var(--wix-forest);
+  color: #F5EFE6;
+  min-width: 52px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.cd-unit strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.cd-unit span {
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #D9CEBC;
+  margin-top: 2px;
+}
+
+.cd-sep {
+  font-weight: 700;
+  color: var(--wix-bronze);
+}
+
+.contest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.contest-footnote {
+  font-size: 0.78rem;
+  color: var(--wix-forest-soft);
+}
+
+/* Escaparate de recetas enviadas */
+.recipes-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.recipe-item-card {
+  background: var(--wix-card-alt);
+  border: 1px solid var(--wix-stone);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.recipe-item-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.recipe-item-body h4 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.25rem;
+  color: var(--wix-forest);
+}
+
+.recipe-meta {
+  font-size: 0.76rem;
+  color: var(--wix-ochre);
+  font-weight: 600;
+}
+
+.recipe-detail-line {
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--wix-forest-soft);
+}
+
+/* Pasos de Packaging */
+.packaging-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.pkg-step {
+  background: var(--wix-bg);
+  border: 1px solid var(--wix-stone);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.83rem;
+  line-height: 1.4;
+}
+
+.pkg-num {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--wix-bronze);
+  color: #F5EFE6;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* Línea cronológica ARG Flor Dorada */
+.arg-progress-bar {
+  background: var(--wix-bg);
+  border: 1px solid var(--wix-stone);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 0.82rem;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.arg-meter {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--wix-stone);
+  overflow: hidden;
+}
+
+.arg-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--wix-bronze), var(--wix-ochre));
+  border-radius: 999px;
+}
+
+.arg-timeline {
+  list-style: none;
+  position: relative;
+  padding-left: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.arg-timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--wix-stone);
+}
+
+.arg-node {
+  position: relative;
+  background: var(--wix-card-alt);
+  border: 1px solid var(--wix-stone);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 0.84rem;
+}
+
+.arg-node::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 15px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--wix-stone);
+  border: 2px solid var(--wix-bg);
+}
+
+.arg-node.revealed {
+  border-color: var(--wix-ochre);
+  background: #FAF5EC;
+}
+
+.arg-node.revealed::before {
+  background: var(--wix-bronze);
+  box-shadow: 0 0 0 3px rgba(124, 88, 38, 0.2);
+}
+
+.arg-node.locked {
+  opacity: 0.72;
+}
+
+.arg-node-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.arg-node-head strong {
+  font-size: 0.82rem;
+  color: var(--wix-forest);
+}
+
+.arg-status-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.arg-node.revealed .arg-status-pill {
+  background: rgba(44, 140, 50, 0.14);
+  color: var(--wix-leaf);
+}
+
+.arg-node.locked .arg-status-pill {
+  background: var(--wix-stone);
+  color: var(--wix-forest-soft);
+}
+
+.arg-clue-text {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.04rem;
+  color: var(--wix-forest);
+}
+
+/* =========================================================
+   SECCIONES 2 Y 3: CABECERAS DE TABLERO, SUBFILTROS Y REDDIT FEED
+   ========================================================= */
+.board-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--wix-card);
+  border: 1.5px solid var(--wix-ochre);
+  border-radius: 18px;
+  padding: 16px 20px;
+}
+
+.board-title-group h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.7rem;
+  color: var(--wix-forest);
+  line-height: 1.1;
+}
+
+.board-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subfilter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.sub-pill {
+  background: var(--wix-card);
+  border: 1px solid var(--wix-stone);
+  color: var(--wix-forest-soft);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.sub-pill:hover {
+  border-color: var(--wix-ochre);
+  color: var(--wix-forest);
+}
+
+.sub-pill.active {
+  background: var(--wix-forest);
+  color: #F5EFE6;
+  border-color: var(--wix-forest);
+}
+
+.composer-card {
+  background: var(--wix-card);
+  border: 1.5px solid var(--wix-ochre);
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.composer-card.hidden {
+  display: none;
+}
+
+.composer-card h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+  color: var(--wix-forest);
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.composer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Feed estilo Reddit */
+.reddit-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.empty-feed-box {
+  background: var(--wix-card);
+  border: 1.5px dashed var(--wix-ochre);
+  border-radius: 18px;
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--wix-forest-soft);
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.post-card {
+  background: var(--wix-card-alt);
+  border: 1px solid var(--wix-stone);
+  border-radius: 16px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(28, 53, 45, 0.05);
+  transition: border-color 0.2s ease;
+}
+
+.post-card:hover {
+  border-color: var(--wix-ochre);
+}
+
+/* Columna lateral de Upvote / Downvote */
+.vote-rail {
+  width: 52px;
+  flex-shrink: 0;
+  background: var(--wix-card);
+  border-right: 1px solid var(--wix-stone);
+  padding: 12px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.vote-btn {
+  width: 30px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--wix-forest-soft);
+  font-size: 0.95rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.vote-btn:hover {
+  background: rgba(124, 88, 38, 0.12);
+}
+
+.vote-btn.upvoted {
+  color: var(--wix-leaf);
+  background: rgba(44, 140, 50, 0.14);
+}
+
+.vote-btn.downvoted {
+  color: var(--wix-danger);
+  background: rgba(158, 59, 43, 0.14);
+}
+
+.vote-score {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--wix-forest);
+}
+
+.post-main {
+  flex: 1;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.post-meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--wix-forest-soft);
+}
+
+.post-cat-tag {
+  background: var(--wix-forest);
+  color: #F5EFE6;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.post-author {
+  font-weight: 600;
+  color: var(--wix-bronze);
+}
+
+.post-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.42rem;
+  line-height: 1.2;
+  color: var(--wix-forest);
+}
+
+.post-body {
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: var(--wix-forest-soft);
+  white-space: pre-line;
+}
+
+.post-media-preview {
+  margin-top: 4px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--wix-stone);
+  max-height: 300px;
+}
+
+.post-media-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.post-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--wix-bronze);
+  text-decoration: underline;
+}
+
+.post-footer-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--wix-stone);
+}
+
+.toggle-comments-btn {
+  border: none;
+  background: transparent;
+  color: var(--wix-forest-soft);
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.toggle-comments-btn:hover {
+  color: var(--wix-bronze);
+}
+
+/* Cajón de respuestas en vivo */
+.comments-drawer {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--wix-stone);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comments-drawer.hidden {
+  display: none;
+}
+
+.comment-item {
+  background: var(--wix-bg);
+  border-left: 3px solid var(--wix-ochre);
+  border-radius: 0 10px 10px 0;
+  padding: 8px 12px;
+  font-size: 0.83rem;
+}
+
+.comment-item-head {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--wix-bronze);
+  margin-bottom: 2px;
+}
+
+.reply-inline-form {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.reply-inline-form input {
+  padding: 7px 10px;
+  font-size: 0.82rem;
+}
+
+/* =========================================================
+   MODAL DE RECETA Y TOAST
+   ========================================================= */
+.comm-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(28, 53, 45, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.comm-modal.hidden {
+  display: none;
+}
+
+.comm-modal-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--wix-bg);
+  border: 2px solid var(--wix-ochre);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 24px 60px rgba(28, 53, 45, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.comm-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.comm-modal-head h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.65rem;
+  color: var(--wix-forest);
+}
+
+.icon-close-wix {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--wix-card);
+  border: 1px solid var(--wix-stone);
+  color: var(--wix-forest);
+  cursor: pointer;
+}
+
+.recipe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--wix-forest);
+}
+
+.comm-toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  background: var(--wix-forest);
+  color: #F5EFE6;
+  border: 1px solid var(--wix-ochre);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  box-shadow: 0 10px 26px rgba(28, 53, 45, 0.28);
+}
+
+.comm-toast.hidden {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+  .vote-rail {
+    width: 44px;
+  }
+}
+.recipes-showcase.hidden {
+  display: none;
+}

@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vigilia del TÉide: Muralla del Castillo — DualiTÉ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #0b1315;
+      color: #f8fafc;
+      font-family: 'VT323', monospace;
+    }
+
+    .font-pixel {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    .font-retro {
+      font-family: 'VT323', monospace;
+    }
+
+    .fortress-panel {
+      background: linear-gradient(180deg, rgba(16, 33, 30, 0.94) 0%, rgba(10, 21, 20, 0.96) 100%);
+      border: 3px solid #34d399;
+      box-shadow:
+        inset 0 0 0 2px #065f46,
+        0 14px 34px rgba(0, 0, 0, 0.85);
+    }
+
+    .stone-btn {
+      background-color: #16302b;
+      color: #ecfdf5;
+      border: 2px solid #34d399;
+      box-shadow: inset 0 -3px 0 #091a17;
+      transition: transform 0.08s ease, background-color 0.12s ease;
+    }
+
+    .stone-btn:hover:not(:disabled) {
+      background-color: #1f453e;
+      border-color: #a7f3d0;
+    }
+
+    .stone-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: inset 0 -1px 0 #091a17;
+    }
+
+    .stone-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .stone-btn-active {
+      background-color: #047857;
+      border-color: #fde047;
+      color: #ffffff;
+      box-shadow: inset 0 -3px 0 #064e3b;
+    }
+
+    .emerald-cta {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      border: 3px solid #fef08a;
+      color: #042f2e;
+      box-shadow: inset 0 -3px 0 #064e3b, 0 6px 18px rgba(0, 0, 0, 0.6);
+    }
+
+    .emerald-cta:hover:not(:disabled) {
+      background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+    }
+
+    .emerald-cta:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .tower-card-selected {
+      background-color: #064e3b !important;
+      border-color: #fde047 !important;
+      box-shadow: 0 0 0 2px #fde047, inset 0 -3px 0 #022c22 !important;
+    }
+  </style>
+  <style id="iframe-responsive-patch">
+  html, body, #app {
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+  @media (max-height: 640px) {
+    #screen-title { padding: 0.75rem !important; }
+    #screen-title h1 { font-size: 1.25rem !important; margin-top: 0.25rem !important; }
+    #screen-setup > div { padding: 0.75rem !important; gap: 0.5rem !important; max-height: 96vh; overflow-y: auto; }
+    #game-hud { padding: 0.25rem 0.5rem !important; }
+    #build-bar { padding: 0.25rem 0.5rem !important; }
+    #build-bar button { padding: 0.25rem !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="app" class="relative w-full h-full flex flex-col bg-[#0b1315]">
+
+  <!-- ==================== 1. PORTADA DE INICIO CON ESCENA PIXEL-ART ANIMADA ==================== -->
+  <section id="screen-title" class="fixed inset-0 z-50 flex flex-col items-center justify-between p-4 sm:p-8 overflow-hidden">
+    <canvas id="titleBgCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+    <!-- Cabecera superior con emblema -->
+    <div class="relative z-10 text-center mt-2 sm:mt-4">
+      <span class="inline-block px-3 py-1 bg-[#0b1f1c]/90 border-2 border-emerald-400 rounded font-pixel text-[9px] sm:text-[10px] text-emerald-300 tracking-widest shadow-lg">
+        CRÓNICAS DE ISLOTÉ · DEFENSA DE LA MURALLA
+      </span>
+      <h1 class="font-pixel text-lg sm:text-3xl text-amber-200 mt-3 leading-relaxed drop-shadow-[0_4px_0_#051614]">
+        VIGILIA DEL <span class="text-emerald-400">TÉ</span>IDE
+      </h1>
+      <p class="font-retro text-2xl sm:text-3xl text-emerald-100 drop-shadow-[0_2px_0_#000]">
+        Asedio en los Dos Senderos del Castillo
+      </p>
+    </div>
+
+    <!-- Caja central flotante sobre el paisaje pixel-art -->
+    <div class="relative z-10 fortress-panel max-w-md w-full rounded-xl p-5 text-center flex flex-col gap-3.5 mb-2 sm:mb-6">
+      <p class="font-retro text-xl sm:text-2xl text-emerald-50 leading-snug">
+        La niebla de la Enfermedad Primigenia desciende por <span class="text-amber-300 font-bold">dos senderos</span> hacia el Castillo Principal. Coloca tus plantas antes de dar la señal de inicio.
+      </p>
+
+      <div class="flex items-center justify-center gap-4 text-base font-retro text-amber-200 bg-[#081513] border border-emerald-700/70 rounded-lg py-1.5 px-3">
+        <span>🌿 4 Plantas Alquímicas</span>
+        <span>•</span>
+        <span>🛤️ Doble Sendero</span>
+        <span>•</span>
+        <span>🏆 Récord: Oleada <b id="title-best-wave">1</b></span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 mt-1">
+        <button onclick="goToSetupScreen()" class="emerald-cta flex-1 py-3.5 px-4 rounded-lg font-pixel text-xs sm:text-sm tracking-wide">
+          PREPARAR DEFENSA
+        </button>
+        <button onclick="toggleAudio()" class="stone-btn px-3.5 py-3 rounded-lg font-pixel text-[9px] flex items-center justify-center gap-2">
+          <svg id="title-audio-icon" class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+          </svg>
+          <span id="title-audio-label">SONIDO: OFF</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. PANTALLA DE PERSONALIZACIÓN DEL GUARDIÁN ==================== -->
+  <section id="screen-setup" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#071110]/95">
+    <div class="fortress-panel w-full max-w-2xl rounded-xl p-4 sm:p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b-2 border-emerald-800 pb-3">
+        <div>
+          <span class="font-pixel text-[9px] text-emerald-400">CUARTEL DE BOTÁNICA</span>
+          <h2 class="font-pixel text-sm sm:text-base text-amber-200 mt-1">IDENTIDAD DEL GUARDIÁN</h2>
+        </div>
+        <button onclick="backToTitleScreen()" class="stone-btn px-3 py-1.5 rounded font-pixel text-[9px]">
+          ← PORTADA
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-[#081513] border-2 border-emerald-800 rounded-lg p-3.5">
+        <!-- Vista previa del personaje con paleta botánica -->
+        <div class="sm:col-span-5 flex flex-col items-center justify-center bg-[#0f2420] border-2 border-emerald-400 rounded-lg p-3">
+          <span class="font-pixel text-[8px] text-emerald-300 mb-2">TU GUARDIÁN</span>
+          <div class="w-24 h-24 border-2 border-amber-300 bg-[#18332c] rounded-lg flex items-center justify-center overflow-hidden shadow-inner">
+            <canvas id="previewSpriteCanvas" width="24" height="32" class="w-20 h-24 block"></canvas>
+          </div>
+          <span id="preview-summary" class="font-retro text-lg text-amber-200 mt-2 text-center">
+            Gael · Musgo · Capucha
+          </span>
+        </div>
+
+        <!-- Opciones exclusivas de este juego (Túnica, Silueta, Emblema) -->
+        <div class="sm:col-span-7 flex flex-col gap-3">
+          <div>
+            <label for="hero-name-input" class="block font-pixel text-[9px] text-emerald-300 mb-1">
+              NOMBRE EN LA BITÁCORA:
+            </label>
+            <input
+              id="hero-name-input"
+              type="text"
+              maxlength="12"
+              value="Gael"
+              oninput="updateSetupPreview()"
+              class="w-full bg-[#0f2420] border-2 border-emerald-400 rounded px-3 py-1.5 font-retro text-xl text-white focus:outline-none focus:border-amber-300"
+            />
+          </div>
+
+          <div>
+            <span class="block font-pixel text-[9px] text-emerald-300 mb-1">SILUETA / CABELLO:</span>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-style-short" onclick="setHairStyle('short')" class="stone-btn stone-btn-active py-1.5 rounded font-pixel text-[9px]">
+                CORTE VIGÍA
+              </button>
+              <button id="btn-style-long" onclick="setHairStyle('long')" class="stone-btn py-1.5 rounded font-pixel text-[9px]">
+                TRENZA BOTÁNICA
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <span class="block font-pixel text-[9px] text-emerald-300 mb-1">COLOR DE CAPA ALQUÍMICA:</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="btn-cloak-emerald" onclick="setCloak('emerald')" class="stone-btn stone-btn-active py-1.5 px-2 rounded font-pixel text-[8px]">
+                MUSGO
+              </button>
+              <button id="btn-cloak-amber" onclick="setCloak('amber')" class="stone-btn py-1.5 px-2 rounded font-pixel text-[8px]">
+                AZAFRÁN
+              </button>
+              <button id="btn-cloak-violet" onclick="setCloak('violet')" class="stone-btn py-1.5 px-2 rounded font-pixel text-[8px]">
+                LAVANDA
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <span class="block font-pixel text-[9px] text-emerald-300 mb-1">RELIQUIA DE CINTURÓN:</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="btn-gear-hood" onclick="setGear('hood')" class="stone-btn stone-btn-active py-1.5 px-1.5 rounded font-pixel text-[8px]">
+                CAPUCHA
+              </button>
+              <button id="btn-gear-monocle" onclick="setGear('monocle')" class="stone-btn py-1.5 px-1.5 rounded font-pixel text-[8px]">
+                VISOR LENTE
+              </button>
+              <button id="btn-gear-crown" onclick="setGear('crown')" class="stone-btn py-1.5 px-1.5 rounded font-pixel text-[8px]">
+                DIADEMA HOJA
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="startGame()" class="emerald-cta w-full py-3.5 px-4 rounded-lg font-pixel text-xs sm:text-sm tracking-wide">
+        TOMAR PUESTO EN LA MURALLA
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 3. HUD SUPERIOR ==================== -->
+  <header id="game-hud" class="hidden z-20 bg-[#0d1f1c] border-b-4 border-emerald-500 px-3 py-2 flex flex-wrap items-center justify-between gap-2 shadow-lg">
+    <div class="flex items-center gap-2.5">
+      <!-- Botón de Casa para volver al menú principal -->
+      <button onclick="confirmReturnHome()" class="stone-btn p-2 rounded flex items-center justify-center shrink-0" title="Volver a la portada">
+        <svg class="w-4 h-4 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M3 10.5L12 3l9 7.5"/>
+          <path d="M5 9.5V20h14V9.5"/>
+          <path d="M9 20v-6h6v6"/>
+        </svg>
+      </button>
+
+      <div class="w-10 h-10 border-2 border-amber-300 bg-[#18332c] rounded flex items-center justify-center overflow-hidden shrink-0">
+        <canvas id="hudSpriteCanvas" width="24" height="32" class="w-8 h-10 block"></canvas>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span id="hud-name" class="font-pixel text-[10px] sm:text-xs text-amber-200">Gael</span>
+          <span class="bg-[#064e3b] border border-emerald-400 px-2 py-0.5 rounded font-pixel text-[9px] text-emerald-100">
+            <span id="hud-wave-label">PREPARACIÓN</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-3 font-retro text-lg sm:text-xl mt-0.5">
+          <span class="text-amber-300 font-bold" title="Monedas de Savia">🪙 <span id="hud-coins">220</span></span>
+          <span class="text-rose-400 font-bold" title="Resistencia del Portón">🛡️ <span id="hud-lives">15</span>/15</span>
+          <span class="text-emerald-300 font-bold" title="Ciudadanos Sanados">💚 <span id="hud-healed">0</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button id="btn-next-wave" onclick="triggerNextWave()" class="emerald-cta px-3 py-1.5 rounded font-pixel text-[9px]">
+        EMPEZAR OLEADA 1
+      </button>
+      <button id="btn-speed" onclick="toggleSpeed()" class="stone-btn px-2.5 py-1.5 rounded font-pixel text-[9px]">
+        VEL: 1x
+      </button>
+      <button onclick="openBestiaryModal()" class="stone-btn px-2.5 py-1.5 rounded font-pixel text-[9px]">
+        CEPAS
+      </button>
+      <button onclick="toggleAudio()" class="stone-btn p-1.5 rounded" title="Alternar Sonido">
+        <svg id="hud-audio-icon" class="w-4 h-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 4. LIENZO DEL CAMPO DE DEFENSA (DOBLE SENDERO) ==================== -->
+  <main class="relative flex-1 w-full overflow-hidden bg-[#16291e]">
+    <canvas id="tdCanvas" class="w-full h-full block cursor-pointer"></canvas>
+
+    <!-- Banner de fase de preparación inicial antes de pulsar Empezar -->
+    <div id="prep-banner" class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 z-20 fortress-panel px-4 py-2 rounded-xl text-center max-w-md w-[92%]">
+      <div class="font-pixel text-[9px] text-amber-300">FASE DE PREPARACIÓN</div>
+      <p class="font-retro text-lg sm:text-xl text-emerald-50 leading-tight mt-0.5">
+        Coloca tus plantas en los bancales de ambos senderos. Pulsa <span class="text-emerald-300 font-bold">EMPEZAR OLEADA 1</span> cuando estés listo.
+      </p>
+    </div>
+
+    <!-- Toast de aviso -->
+    <div id="toast-container" class="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5"></div>
+
+    <!-- Panel flotante de mejora / venta de planta seleccionada -->
+    <div id="tower-inspector" class="hidden absolute top-3 right-3 z-20 fortress-panel rounded-xl p-3 w-64">
+      <div class="flex items-start justify-between gap-2 mb-1">
+        <div>
+          <span id="insp-level" class="font-pixel text-[8px] text-emerald-300">NIVEL 1</span>
+          <h4 id="insp-name" class="font-pixel text-[10px] text-amber-200 leading-snug">Manzanilla</h4>
+        </div>
+        <button onclick="deselectPlacedTower()" class="stone-btn px-2 py-0.5 rounded font-pixel text-[8px]">X</button>
+      </div>
+      <p id="insp-stats" class="font-retro text-lg text-emerald-50 leading-tight mb-2.5"></p>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button id="btn-upgrade-tower" onclick="upgradeSelectedTower()" class="emerald-cta py-1.5 px-2 rounded font-pixel text-[8px]">
+          MEJORAR (65)
+        </button>
+        <button id="btn-sell-tower" onclick="sellSelectedTower()" class="stone-btn py-1.5 px-2 rounded font-pixel text-[8px]">
+          RETIRAR (+25)
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 5. BARRA INFERIOR DE CONSTRUCCIÓN DE PLANTAS ==================== -->
+  <footer id="build-bar" class="hidden z-20 bg-[#0d1f1c] border-t-4 border-emerald-500 px-2.5 py-2">
+    <div class="max-w-4xl mx-auto grid grid-cols-4 gap-2">
+      <button id="shop-manzanilla" onclick="selectShopTower('manzanilla')" class="stone-btn tower-card-selected rounded-lg p-2 flex flex-col items-center text-center">
+        <div class="flex items-center gap-1.5">
+          <canvas id="shopIconManzanilla" width="24" height="24" class="w-6 h-6"></canvas>
+          <span class="font-pixel text-[8px] sm:text-[9px] text-amber-200">MANZANILLA</span>
+        </div>
+        <span class="font-retro text-base sm:text-lg text-emerald-300 leading-none mt-1">🪙 55 · Vapor Rápido</span>
+      </button>
+
+      <button id="shop-menta" onclick="selectShopTower('menta')" class="stone-btn rounded-lg p-2 flex flex-col items-center text-center">
+        <div class="flex items-center gap-1.5">
+          <canvas id="shopIconMenta" width="24" height="24" class="w-6 h-6"></canvas>
+          <span class="font-pixel text-[8px] sm:text-[9px] text-sky-300">MENTA BOREAL</span>
+        </div>
+        <span class="font-retro text-base sm:text-lg text-emerald-300 leading-none mt-1">🪙 85 · Ralentiza Área</span>
+      </button>
+
+      <button id="shop-salvia" onclick="selectShopTower('salvia')" class="stone-btn rounded-lg p-2 flex flex-col items-center text-center">
+        <div class="flex items-center gap-1.5">
+          <canvas id="shopIconSalvia" width="24" height="24" class="w-6 h-6"></canvas>
+          <span class="font-pixel text-[8px] sm:text-[9px] text-purple-300">SALVIA PURA</span>
+        </div>
+        <span class="font-retro text-base sm:text-lg text-emerald-300 leading-none mt-1">🪙 115 · Rayo Cadena</span>
+      </button>
+
+      <button id="shop-ginkgo" onclick="selectShopTower('ginkgo')" class="stone-btn rounded-lg p-2 flex flex-col items-center text-center">
+        <div class="flex items-center gap-1.5">
+          <canvas id="shopIconGinkgo" width="24" height="24" class="w-6 h-6"></canvas>
+          <span class="font-pixel text-[8px] sm:text-[9px] text-yellow-300">GINKGO SAVIA</span>
+        </div>
+        <span class="font-retro text-base sm:text-lg text-emerald-300 leading-none mt-1">🪙 100 · Genera +20 🪙</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== 6. MODAL CONFIRMAR VOLVER A PORTADA ==================== -->
+  <div id="modal-home-confirm" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="fortress-panel max-w-sm w-full rounded-xl p-5 text-center">
+      <span class="font-pixel text-[9px] text-amber-300">RETIRADA DE LA MURALLA</span>
+      <h3 class="font-pixel text-xs sm:text-sm text-emerald-200 mt-1.5 mb-2">¿VOLVER AL MENÚ PRINCIPAL?</h3>
+      <p class="font-retro text-xl text-emerald-50 leading-snug mb-4">
+        Se perderá el progreso de la defensa actual y regresarás a la portada.
+      </p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="closeHomeConfirm()" class="stone-btn py-2 px-3 rounded-lg font-pixel text-[9px]">
+          SEGUIR AQUÍ
+        </button>
+        <button onclick="backToTitleScreen()" class="emerald-cta py-2 px-3 rounded-lg font-pixel text-[9px]">
+          SÍ, SALIR
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. MODAL CRÓNICA DE CEPAS ==================== -->
+  <div id="modal-bestiary" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="fortress-panel max-w-2xl w-full rounded-xl p-5 relative max-h-[85vh] flex flex-col">
+      <button onclick="closeBestiaryModal()" class="stone-btn absolute top-3 right-3 px-2.5 py-1 rounded font-pixel text-[9px]">X</button>
+      <span class="font-pixel text-[9px] text-emerald-400">ARCHIVO DE PACHAMAMI LABS</span>
+      <h3 class="font-pixel text-sm text-amber-200 mt-1 mb-3">CEPAS DEL DOBLE SENDERO</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto pr-1 font-retro text-lg">
+        <div class="bg-[#081513] border border-emerald-800 rounded-lg p-3">
+          <div class="font-pixel text-[9px] text-amber-300 mb-1">1. ALDEANO FEBRIL</div>
+          <p class="text-emerald-50 leading-snug">Avanza en grupos numerosos por ambos caminos. Si no los frenas, saturan el portón.</p>
+        </div>
+        <div class="bg-[#081513] border border-emerald-800 rounded-lg p-3">
+          <div class="font-pixel text-[9px] text-sky-300 mb-1">2. COLONO LETÁRGICO</div>
+          <p class="text-emerald-50 leading-snug">Gran resistencia febril. Quita 2 puntos de muralla si logra cruzar el portón.</p>
+        </div>
+        <div class="bg-[#081513] border border-emerald-800 rounded-lg p-3">
+          <div class="font-pixel text-[9px] text-purple-300 mb-1">3. PORTADOR DE ESPORAS</div>
+          <p class="text-emerald-50 leading-snug">Acelera un 30% a todos los infectados cercanos en su sendero.</p>
+        </div>
+        <div class="bg-[#081513] border border-rose-500/60 rounded-lg p-3">
+          <div class="font-pixel text-[9px] text-rose-400 mb-1">4. EMISARIO CORRUPTO (JEFE)</div>
+          <p class="text-emerald-50 leading-snug">Aparece desde la oleada 2. Si alcanza el portón, inflige 5 puntos de daño.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. PANTALLA FINAL DE DERROTA / RÉCORD INFINITO ==================== -->
+  <div id="modal-gameover" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+    <div class="fortress-panel max-w-lg w-full rounded-xl p-5 sm:p-6 text-center">
+      <div class="inline-block bg-rose-950 border border-rose-400 px-3 py-1 rounded font-pixel text-[9px] text-rose-200 mb-2">
+        EL PORTÓN DEL CASTILLO HA CEDIDO
+      </div>
+      <h2 class="font-pixel text-base sm:text-lg text-amber-200 leading-relaxed">
+        Fin de la Vigilia
+      </h2>
+
+      <div class="bg-[#081513] border-2 border-emerald-800 rounded-lg p-4 text-left font-retro text-xl text-emerald-50 space-y-1.5 my-4">
+        <div>• Guardián: <span id="go-hero" class="text-emerald-300 font-bold">Gael</span></div>
+        <div>• Oleada alcanzada: <span id="go-wave" class="text-amber-300 font-bold">1</span></div>
+        <div>• Ciudadanos sanados: <span id="go-healed" class="text-emerald-300 font-bold">0</span></div>
+        <div>• Mejor récord histórico: <span id="go-best" class="text-amber-300 font-bold">1</span></div>
+      </div>
+
+      <p class="font-retro text-xl text-emerald-100 leading-snug mb-5">
+        Los dos senderos del TÉide exigen una defensa equilibrada entre economía de Ginkgo y control de Menta y Salvia.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button onclick="restartTD()" class="emerald-cta py-2.5 px-3 rounded-lg font-pixel text-[10px]">
+          REINTENTAR DEFENSA
+        </button>
+        <button onclick="backToTitleScreen()" class="stone-btn py-2.5 px-3 rounded-lg font-pixel text-[10px]">
+          IR A LA PORTADA
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/**
+ * ============================================================================
+ * VIGILIA DEL TÉIDE: ASEDIO EN LOS DOS SENDEROS — DualiTÉ (Tower Defense)
+ * ============================================================================
+ */
+
+const TD = {
+  screen: 'title', // 'title' | 'setup' | 'playing' | 'gameover'
+  heroName: 'Gael',
+  hairStyle: 'short', // 'short' | 'long'
+  cloakColor: 'emerald', // 'emerald' | 'amber' | 'violet'
+  gear: 'hood', // 'hood' | 'monocle' | 'crown'
+  audioOn: false,
+  time: 0,
+  speed: 1,
+
+  coins: 220,
+  lives: 15,
+  maxLives: 15,
+  wave: 0,
+  healedCount: 0,
+  bestWave: Number(localStorage.getItem('dualite_td_best_wave_v2') || 1),
+
+  started: false, // La partida NO arranca hasta que el jugador pulsa Empezar Oleada 1
+  waveActive: false,
+  spawnQueue: [],
+  spawnTimer: 0,
+  betweenWaveTimer: 5.5,
+
+  selectedShopType: 'manzanilla',
+  selectedTower: null,
+  hoverPad: null,
+
+  towers: [],
+  enemies: [],
+  projectiles: [],
+  particles: [],
+  floatingTexts: []
+};
+
+// -------------------- 1. AUDIO RETRO --------------------
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, dur = 0.08, vol = 0.025, type = 'triangle') {
+  if (!TD.audioOn || !audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + dur + 0.01);
+}
+
+function toggleAudio() {
+  TD.audioOn = !TD.audioOn;
+  if (TD.audioOn) {
+    ensureAudio();
+    playTone(523.25, 0.1, 0.03, 'triangle');
+  }
+  const onPath = '<path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>';
+  const offPath = '<path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>';
+  document.getElementById('title-audio-icon').innerHTML = TD.audioOn ? onPath : offPath;
+  document.getElementById('hud-audio-icon').innerHTML = TD.audioOn ? onPath : offPath;
+  document.getElementById('title-audio-label').textContent = TD.audioOn ? 'SONIDO: ON' : 'SONIDO: OFF';
+}
+
+// -------------------- 2. NAVEGACIÓN PORTADA -> PERSONALIZACIÓN -> JUEGO --------------------
+function goToSetupScreen() {
+  playTone(587.33, 0.08, 0.03);
+  document.getElementById('screen-title').classList.add('hidden');
+  document.getElementById('screen-setup').classList.remove('hidden');
+  TD.screen = 'setup';
+  updateSetupPreview();
+}
+
+function confirmReturnHome() {
+  if (TD.wave === 0 && TD.towers.length === 0) {
+    backToTitleScreen();
+    return;
+  }
+  document.getElementById('modal-home-confirm').classList.remove('hidden');
+}
+
+function closeHomeConfirm() {
+  document.getElementById('modal-home-confirm').classList.add('hidden');
+}
+
+function backToTitleScreen() {
+  playTone(440, 0.08, 0.03);
+  document.getElementById('modal-home-confirm').classList.add('hidden');
+  document.getElementById('modal-gameover').classList.add('hidden');
+  document.getElementById('game-hud').classList.add('hidden');
+  document.getElementById('build-bar').classList.add('hidden');
+  document.getElementById('screen-setup').classList.add('hidden');
+  document.getElementById('screen-title').classList.remove('hidden');
+  document.getElementById('title-best-wave').textContent = TD.bestWave;
+  TD.screen = 'title';
+}
+
+// -------------------- 3. SPRITE PIXEL-ART DEL GUARDIÁN --------------------
+function setPx(ctx, x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(Math.floor(x), Math.floor(y), Math.floor(w), Math.floor(h));
+}
+
+const CLOAK_PALETTES = {
+  emerald: { main: '#059669', dark: '#064e3b', trim: '#fde047', label: 'Musgo' },
+  amber:   { main: '#d97706', dark: '#78350f', trim: '#fef08a', label: 'Azafrán' },
+  violet:  { main: '#7c3aed', dark: '#4c1d95', trim: '#f5d0fe', label: 'Lavanda' }
+};
+
+function drawGuardianSprite(ctx, x, y, stepFrame = 0, scale = 3) {
+  ctx.save();
+  ctx.translate(Math.floor(x - 12 * scale), Math.floor(y - 26 * scale));
+  ctx.scale(scale, scale);
+
+  const pal = CLOAK_PALETTES[TD.cloakColor];
+  const bob = stepFrame === 1 ? -1 : 0;
+
+  ctx.fillStyle = 'rgba(0,0,0,0.4)';
+  ctx.fillRect(5, 24, 14, 2);
+
+  setPx(ctx, 5, 11 + bob, 14, 11, pal.dark);
+  setPx(ctx, 6, 12 + bob, 12, 9, pal.main);
+
+  setPx(ctx, 7, 21, 4, 4, '#292524');
+  setPx(ctx, 13, 21, 4, 4, '#292524');
+
+  setPx(ctx, 7, 11 + bob, 10, 10, pal.main);
+  setPx(ctx, 11, 11 + bob, 2, 10, pal.trim);
+
+  setPx(ctx, 7, 3 + bob, 10, 8, '#f5cba7');
+  const hairCol = TD.hairStyle === 'long' ? '#92400e' : '#1e293b';
+  setPx(ctx, 7, 2 + bob, 10, 3, hairCol);
+  if (TD.hairStyle === 'long') {
+    setPx(ctx, 5, 4 + bob, 2, 9, hairCol);
+    setPx(ctx, 17, 4 + bob, 2, 9, hairCol);
+  }
+
+  setPx(ctx, 9, 7 + bob, 2, 2, '#0f172a');
+  setPx(ctx, 13, 7 + bob, 2, 2, '#0f172a');
+
+  if (TD.gear === 'hood') {
+    setPx(ctx, 6, 1 + bob, 12, 3, pal.dark);
+    setPx(ctx, 6, 3 + bob, 2, 6, pal.dark);
+    setPx(ctx, 16, 3 + bob, 2, 6, pal.dark);
+    setPx(ctx, 11, 1 + bob, 2, 1, pal.trim);
+  } else if (TD.gear === 'monocle') {
+    setPx(ctx, 12, 6 + bob, 4, 4, '#38bdf8');
+    setPx(ctx, 13, 7 + bob, 2, 2, '#0f172a');
+    setPx(ctx, 16, 8 + bob, 1, 4, '#fde047');
+  } else if (TD.gear === 'crown') {
+    setPx(ctx, 7, 2 + bob, 10, 1, '#fde047');
+    setPx(ctx, 11, 0 + bob, 2, 2, '#34d399');
+  }
+
+  setPx(ctx, 19, 6 + bob, 2, 18, '#78350f');
+  setPx(ctx, 18, 4 + bob, 4, 3, '#34d399');
+  setPx(ctx, 19, 5 + bob, 2, 1, '#fef08a');
+
+  ctx.restore();
+}
+
+function updateSetupPreview() {
+  const raw = document.getElementById('hero-name-input').value.trim();
+  TD.heroName = raw || 'Gael';
+  const gearNames = { hood: 'Capucha', monocle: 'Visor Lente', crown: 'Diadema Hoja' };
+  document.getElementById('preview-summary').textContent =
+    `${TD.heroName} · ${CLOAK_PALETTES[TD.cloakColor].label} · ${gearNames[TD.gear]}`;
+}
+
+function setHairStyle(st) {
+  TD.hairStyle = st;
+  document.getElementById('btn-style-short').className = st === 'short' ? 'stone-btn stone-btn-active py-1.5 rounded font-pixel text-[9px]' : 'stone-btn py-1.5 rounded font-pixel text-[9px]';
+  document.getElementById('btn-style-long').className = st === 'long' ? 'stone-btn stone-btn-active py-1.5 rounded font-pixel text-[9px]' : 'stone-btn py-1.5 rounded font-pixel text-[9px]';
+  playTone(587.33, 0.05, 0.02);
+  updateSetupPreview();
+}
+
+function setCloak(col) {
+  TD.cloakColor = col;
+  ['emerald', 'amber', 'violet'].forEach((c) => {
+    document.getElementById(`btn-cloak-${c}`).className = c === col
+      ? 'stone-btn stone-btn-active py-1.5 px-2 rounded font-pixel text-[8px]'
+      : 'stone-btn py-1.5 px-2 rounded font-pixel text-[8px]';
+  });
+  playTone(659.25, 0.05, 0.02);
+  updateSetupPreview();
+}
+
+function setGear(g) {
+  TD.gear = g;
+  ['hood', 'monocle', 'crown'].forEach((item) => {
+    document.getElementById(`btn-gear-${item}`).className = item === g
+      ? 'stone-btn stone-btn-active py-1.5 px-1.5 rounded font-pixel text-[8px]'
+      : 'stone-btn py-1.5 px-1.5 rounded font-pixel text-[8px]';
+  });
+  playTone(740, 0.05, 0.02);
+  updateSetupPreview();
+}
+
+// -------------------- 4. RENDER DEL FONDO PIXEL-ART DE LA PORTADA --------------------
+function renderTitleBackdrop(canvas) {
+  if (!canvas) return;
+  const W = 320;
+  const H = 180;
+  if (canvas.width !== W || canvas.height !== H) {
+    canvas.width = W;
+    canvas.height = H;
+  }
+  const g = canvas.getContext('2d');
+  g.imageSmoothingEnabled = false;
+
+  g.fillStyle = '#09151e';
+  g.fillRect(0, 0, W, 45);
+  g.fillStyle = '#112936';
+  g.fillRect(0, 45, W, 35);
+  g.fillStyle = '#1c4247';
+  g.fillRect(0, 80, W, 30);
+
+  g.fillStyle = '#fef08a';
+  g.fillRect(46, 22, 16, 16);
+  g.fillStyle = '#fde047';
+  g.fillRect(48, 24, 12, 12);
+
+  const stars = [[25, 16], [85, 30], [125, 14], [195, 25], [240, 15], [285, 32], [298, 18]];
+  stars.forEach(([sx, sy], idx) => {
+    if (Math.floor(TD.time * 2 + idx) % 4 !== 0) {
+      g.fillStyle = '#e2e8f0';
+      g.fillRect(sx, sy, 2, 2);
+    }
+  });
+
+  g.fillStyle = '#132a2e';
+  g.beginPath();
+  g.moveTo(40, 125);
+  g.lineTo(135, 52);
+  g.lineTo(165, 52);
+  g.lineTo(260, 125);
+  g.closePath();
+  g.fill();
+
+  const drift = Math.sin(TD.time * 1.2) * 8;
+  g.fillStyle = 'rgba(126, 34, 206, 0.32)';
+  g.fillRect(72 + drift, 86, 56, 8);
+  g.fillRect(150 - drift, 96, 68, 7);
+
+  g.fillStyle = '#143628';
+  g.fillRect(0, 118, W, 62);
+  g.fillStyle = '#1b4734';
+  g.fillRect(0, 132, W, 48);
+
+  g.fillStyle = '#334155';
+  g.fillRect(235, 76, 85, 68);
+  g.fillStyle = '#475569';
+  g.fillRect(248, 56, 24, 88);
+  g.fillRect(284, 62, 26, 82);
+
+  g.fillStyle = '#1e293b';
+  for (let x = 236; x < 316; x += 8) {
+    g.fillRect(x, 72, 4, 4);
+  }
+  g.fillStyle = '#fbbf24';
+  g.fillRect(257, 68, 5, 7);
+  g.fillRect(294, 74, 5, 7);
+
+  g.fillStyle = '#78350f';
+  g.fillRect(92, 126, 3, 14);
+  g.fillRect(178, 126, 3, 14);
+  g.fillStyle = '#34d399';
+  g.fillRect(90, 122, 7, 5);
+  g.fillRect(176, 122, 7, 5);
+
+  for (let i = 0; i < 8; i++) {
+    const fx = (30 + i * 37 + Math.sin(TD.time + i) * 10) % W;
+    const fy = 105 + Math.cos(TD.time * 1.5 + i * 2) * 14;
+    g.fillStyle = '#a7f3d0';
+    g.fillRect(fx, fy, 2, 2);
+  }
+}
+
+// -------------------- 5. PLANTAS Y ENEMIGOS (BALANCE JUSTO PERO RETADOR) --------------------
+const TOWER_DEFS = {
+  manzanilla: {
+    name: 'Manzanilla Real',
+    cost: 55,
+    range: 132,
+    cooldown: 0.74,
+    power: 16,
+    color: '#fbbf24',
+    accent: '#ffffff'
+  },
+  menta: {
+    name: 'Menta Boreal',
+    cost: 85,
+    range: 118,
+    cooldown: 1.4,
+    power: 12,
+    slowFactor: 0.52,
+    slowDur: 2.5,
+    color: '#38bdf8',
+    accent: '#bae6fd'
+  },
+  salvia: {
+    name: 'Salvia Purificadora',
+    cost: 115,
+    range: 145,
+    cooldown: 1.22,
+    power: 26,
+    chains: 3,
+    color: '#c084fc',
+    accent: '#f3e8ff'
+  },
+  ginkgo: {
+    name: 'Alambique de Ginkgo',
+    cost: 100,
+    range: 80,
+    cooldown: 6.0,
+    power: 20,
+    color: '#facc15',
+    accent: '#86efac'
+  }
+};
+
+const ENEMY_TYPES = {
+  febril: {
+    name: 'Aldeano Febril',
+    baseHp: 52,
+    speed: 70,
+    reward: 8,
+    damage: 1,
+    cloth: '#9a3412',
+    aura: 'rgba(251, 146, 60, 0.35)',
+    scale: 1
+  },
+  letargico: {
+    name: 'Colono Letárgico',
+    baseHp: 165,
+    speed: 40,
+    reward: 14,
+    damage: 2,
+    cloth: '#334155',
+    aura: 'rgba(56, 189, 248, 0.35)',
+    scale: 1.22
+  },
+  portador: {
+    name: 'Portador de Esporas',
+    baseHp: 98,
+    speed: 58,
+    reward: 12,
+    damage: 1,
+    cloth: '#581c87',
+    aura: 'rgba(168, 85, 247, 0.45)',
+    scale: 1.05,
+    hasteAura: true
+  },
+  emisario: {
+    name: 'Emisario Corrupto',
+    baseHp: 510,
+    speed: 34,
+    reward: 38,
+    damage: 5,
+    cloth: '#881337',
+    aura: 'rgba(244, 63, 94, 0.52)',
+    scale: 1.48
+  }
+};
+
+// -------------------- 6. MAPA CON DOS SENDEROS SIMULTÁNEOS --------------------
+const WORLD_W = 960;
+const WORLD_H = 540;
+
+const PATHS = [
+  [
+    { x: -20, y: 115 },
+    { x: 260, y: 115 },
+    { x: 260, y: 205 },
+    { x: 560, y: 205 },
+    { x: 560, y: 120 },
+    { x: 755, y: 120 },
+    { x: 755, y: 270 },
+    { x: 872, y: 270 }
+  ],
+  [
+    { x: -20, y: 425 },
+    { x: 220, y: 425 },
+    { x: 220, y: 335 },
+    { x: 510, y: 335 },
+    { x: 510, y: 430 },
+    { x: 755, y: 430 },
+    { x: 755, y: 270 },
+    { x: 872, y: 270 }
+  ]
+];
+
+const BUILD_PADS = [
+  { id: 0, x: 140, y: 185 },
+  { id: 1, x: 345, y: 135 },
+  { id: 2, x: 475, y: 135 },
+  { id: 3, x: 655, y: 190 },
+  { id: 4, x: 140, y: 270 },
+  { id: 5, x: 350, y: 270 },
+  { id: 6, x: 445, y: 270 },
+  { id: 7, x: 655, y: 270 },
+  { id: 8, x: 140, y: 355 },
+  { id: 9, x: 310, y: 405 },
+  { id: 10, x: 430, y: 405 },
+  { id: 11, x: 655, y: 355 },
+  { id: 12, x: 815, y: 195 },
+  { id: 13, x: 815, y: 345 }
+];
+
+// -------------------- 7. INICIO EN MODO PREPARACIÓN + OLEADAS --------------------
+function startGame() {
+  updateSetupPreview();
+  document.getElementById('screen-setup').classList.add('hidden');
+  document.getElementById('game-hud').classList.remove('hidden');
+  document.getElementById('build-bar').classList.remove('hidden');
+  document.getElementById('hud-name').textContent = TD.heroName;
+  drawShopIcons();
+  restartTD();
+  TD.screen = 'playing';
+}
+
+function restartTD() {
+  document.getElementById('modal-gameover').classList.add('hidden');
+  // 220 monedas iniciales: permite colocar 3-4 plantas o combinar Ginkgo + defensa en ambos caminos
+  TD.coins = 220;
+  TD.lives = 15;
+  TD.wave = 0;
+  TD.healedCount = 0;
+  TD.started = false;
+  TD.waveActive = false;
+  TD.spawnQueue = [];
+  TD.betweenWaveTimer = 0;
+  TD.towers = [];
+  TD.enemies = [];
+  TD.projectiles = [];
+  TD.particles = [];
+  TD.floatingTexts = [];
+
+  const nextBtn = document.getElementById('btn-next-wave');
+  nextBtn.disabled = false;
+  nextBtn.textContent = 'EMPEZAR OLEADA 1';
+  document.getElementById('prep-banner').classList.remove('hidden');
+
+  deselectPlacedTower();
+  updateHUD();
+}
+
+function toggleSpeed() {
+  TD.speed = TD.speed === 1 ? 2 : 1;
+  document.getElementById('btn-speed').textContent = `VEL: ${TD.speed}x`;
+  playTone(660, 0.05, 0.02);
+}
+
+function triggerNextWave() {
+  if (TD.waveActive) return;
+  TD.started = true;
+  document.getElementById('prep-banner').classList.add('hidden');
+  startWave(TD.wave + 1);
+}
+
+function startWave(waveNum) {
+  TD.wave = waveNum;
+  TD.waveActive = true;
+  const queue = [];
+  const totalCount = 8 + waveNum * 4;
+  const hpMult = 1 + (waveNum - 1) * 0.28;
+
+  for (let i = 0; i < totalCount; i++) {
+    let typeKey = 'febril';
+    const roll = Math.random();
+    if (waveNum >= 2 && roll < 0.30) typeKey = 'letargico';
+    if (waveNum >= 2 && roll >= 0.30 && roll < 0.56) typeKey = 'portador';
+    const pathId = i % 2;
+    queue.push({ typeKey, hpMult, pathId });
+  }
+
+  if (waveNum >= 2) {
+    queue.push({ typeKey: 'emisario', hpMult: hpMult * 1.12, pathId: waveNum % 2 });
+    if (waveNum >= 5) {
+      queue.push({ typeKey: 'emisario', hpMult: hpMult * 1.12, pathId: (waveNum + 1) % 2 });
+    }
+  }
+
+  TD.spawnQueue = queue;
+  TD.spawnTimer = 0.25;
+  const nextBtn = document.getElementById('btn-next-wave');
+  nextBtn.disabled = true;
+  nextBtn.textContent = `OLEADA ${waveNum} EN CURSO`;
+  showToast(`Oleada ${waveNum}: ¡Avanzan por los dos senderos!`);
+  playTone(440, 0.12, 0.03, 'square');
+  updateHUD();
+}
+
+function spawnEnemy(spec) {
+  const def = ENEMY_TYPES[spec.typeKey];
+  const maxHp = Math.round(def.baseHp * spec.hpMult);
+  const path = PATHS[spec.pathId];
+  TD.enemies.push({
+    typeKey: spec.typeKey,
+    pathId: spec.pathId,
+    def,
+    x: path[0].x,
+    y: path[0].y,
+    wpIndex: 1,
+    hp: maxHp,
+    maxHp,
+    slowTimer: 0,
+    slowFactor: 1,
+    healed: false,
+    stepTimer: Math.random() * 2,
+    stepFrame: 0
+  });
+}
+
+// -------------------- 8. INTERACCIÓN CON PARCELAS Y TORRES --------------------
+const tdCanvas = document.getElementById('tdCanvas');
+const ctx = tdCanvas.getContext('2d');
+
+function clientToWorld(clientX, clientY) {
+  const rect = tdCanvas.getBoundingClientRect();
+  return {
+    x: ((clientX - rect.left) / rect.width) * WORLD_W,
+    y: ((clientY - rect.top) / rect.height) * WORLD_H
+  };
+}
+
+tdCanvas.addEventListener('pointermove', (e) => {
+  if (TD.screen !== 'playing') return;
+  const pt = clientToWorld(e.clientX, e.clientY);
+  TD.hoverPad = BUILD_PADS.find((p) => Math.hypot(pt.x - p.x, pt.y - p.y) < 30) || null;
+});
+
+tdCanvas.addEventListener('pointerdown', (e) => {
+  if (TD.screen !== 'playing') return;
+  const pt = clientToWorld(e.clientX, e.clientY);
+  const pad = BUILD_PADS.find((p) => Math.hypot(pt.x - p.x, pt.y - p.y) < 30);
+  if (!pad) {
+    deselectPlacedTower();
+    return;
+  }
+
+  const existing = TD.towers.find((t) => t.padId === pad.id);
+  if (existing) {
+    selectPlacedTower(existing);
+    return;
+  }
+
+  const def = TOWER_DEFS[TD.selectedShopType];
+  if (TD.coins < def.cost) {
+    showToast(`Necesitas ${def.cost} monedas para plantar ${def.name}.`);
+    playTone(220, 0.1, 0.03, 'square');
+    return;
+  }
+
+  TD.coins -= def.cost;
+  TD.towers.push({
+    padId: pad.id,
+    x: pad.x,
+    y: pad.y,
+    type: TD.selectedShopType,
+    level: 1,
+    timer: 0.35,
+    pulseFx: 0
+  });
+  spawnBurst(pad.x, pad.y, def.color, 12);
+  playTone(587.33, 0.08, 0.03);
+  setTimeout(() => playTone(783.99, 0.1, 0.03), 70);
+  deselectPlacedTower();
+  updateHUD();
+});
+
+function selectShopTower(type) {
+  TD.selectedShopType = type;
+  ['manzanilla', 'menta', 'salvia', 'ginkgo'].forEach((k) => {
+    const el = document.getElementById(`shop-${k}`);
+    if (k === type) el.classList.add('tower-card-selected');
+    else el.classList.remove('tower-card-selected');
+  });
+  playTone(523.25, 0.05, 0.02);
+}
+
+function selectPlacedTower(tower) {
+  TD.selectedTower = tower;
+  const def = TOWER_DEFS[tower.type];
+  const upgCost = getUpgradeCost(tower);
+  const sellVal = getSellValue(tower);
+
+  document.getElementById('insp-level').textContent = `NIVEL ${tower.level} / 5`;
+  document.getElementById('insp-name').textContent = def.name;
+  const pow = Math.round(def.power * (1 + (tower.level - 1) * 0.38));
+  const rng = Math.round(def.range * (1 + (tower.level - 1) * 0.07));
+  document.getElementById('insp-stats').textContent = tower.type === 'ginkgo'
+    ? `Genera +${pow} monedas cada ${def.cooldown.toFixed(1)}s.`
+    : `Potencia curativa: ${pow} · Alcance: ${rng}`;
+
+  const upgBtn = document.getElementById('btn-upgrade-tower');
+  if (tower.level >= 5) {
+    upgBtn.textContent = 'MÁXIMO';
+    upgBtn.disabled = true;
+  } else {
+    upgBtn.textContent = `MEJORAR (${upgCost})`;
+    upgBtn.disabled = TD.coins < upgCost;
+  }
+  // Si aún no ha empezado la oleada 1, devolver el 100% del coste para que pueda recolocar libremente
+  const displaySell = !TD.started && tower.level === 1 ? def.cost : sellVal;
+  document.getElementById('btn-sell-tower').textContent = `RETIRAR (+${displaySell})`;
+  document.getElementById('tower-inspector').classList.remove('hidden');
+}
+
+function deselectPlacedTower() {
+  TD.selectedTower = null;
+  document.getElementById('tower-inspector').classList.add('hidden');
+}
+
+function getUpgradeCost(tower) {
+  return Math.round(TOWER_DEFS[tower.type].cost * (1.05 + tower.level * 0.65));
+}
+
+function getSellValue(tower) {
+  if (!TD.started && tower.level === 1) return TOWER_DEFS[tower.type].cost;
+  return Math.round(TOWER_DEFS[tower.type].cost * 0.5 * tower.level);
+}
+
+function upgradeSelectedTower() {
+  const t = TD.selectedTower;
+  if (!t || t.level >= 5) return;
+  const cost = getUpgradeCost(t);
+  if (TD.coins < cost) return;
+  TD.coins -= cost;
+  t.level += 1;
+  spawnBurst(t.x, t.y, '#fde047', 16);
+  playTone(659.25, 0.08, 0.03);
+  setTimeout(() => playTone(880, 0.14, 0.03), 80);
+  selectPlacedTower(t);
+  updateHUD();
+}
+
+function sellSelectedTower() {
+  const t = TD.selectedTower;
+  if (!t) return;
+  TD.coins += getSellValue(t);
+  TD.towers = TD.towers.filter((item) => item !== t);
+  spawnBurst(t.x, t.y, '#94a3b8', 10);
+  deselectPlacedTower();
+  updateHUD();
+}
+
+// -------------------- 9. SIMULACIÓN DE COMBATE --------------------
+function updateGame(dt) {
+  // No inicia oleadas automáticamente hasta que el jugador pulse "EMPEZAR OLEADA 1"
+  if (!TD.started) return;
+
+  if (TD.waveActive) {
+    if (TD.spawnQueue.length > 0) {
+      TD.spawnTimer -= dt;
+      if (TD.spawnTimer <= 0) {
+        spawnEnemy(TD.spawnQueue.shift());
+        TD.spawnTimer = Math.max(0.30, 0.88 - TD.wave * 0.035);
+      }
+    } else if (TD.enemies.filter((e) => !e.healed).length === 0) {
+      TD.waveActive = false;
+      const bonus = 22 + TD.wave * 6;
+      TD.coins += bonus;
+      addFloatingText(480, 260, `¡Oleada ${TD.wave} superada! +${bonus} 🪙`, '#fde047');
+      const nextBtn = document.getElementById('btn-next-wave');
+      nextBtn.disabled = false;
+      nextBtn.textContent = `EMPEZAR OLEADA ${TD.wave + 1}`;
+      TD.betweenWaveTimer = 6.5;
+      updateHUD();
+    }
+  } else {
+    TD.betweenWaveTimer -= dt;
+    if (TD.betweenWaveTimer <= 0) {
+      startWave(TD.wave + 1);
+    }
+  }
+
+  for (const t of TD.towers) {
+    const def = TOWER_DEFS[t.type];
+    const mult = 1 + (t.level - 1) * 0.38;
+    const range = def.range * (1 + (t.level - 1) * 0.07);
+    if (t.pulseFx > 0) t.pulseFx = Math.max(0, t.pulseFx - dt * 2.5);
+
+    t.timer -= dt;
+    if (t.timer > 0) continue;
+
+    if (t.type === 'ginkgo') {
+      if (TD.waveActive) {
+        const gain = Math.round(def.power * mult);
+        TD.coins += gain;
+        t.timer = def.cooldown;
+        t.pulseFx = 1;
+        addFloatingText(t.x, t.y - 22, `+${gain} 🪙`, '#fde047');
+        spawnBurst(t.x, t.y - 10, '#facc15', 8);
+        updateHUD();
+      } else {
+        t.timer = 0.5;
+      }
+      continue;
+    }
+
+    const candidates = TD.enemies.filter((e) => !e.healed && Math.hypot(e.x - t.x, e.y - t.y) <= range);
+    if (candidates.length === 0) continue;
+
+    candidates.sort((a, b) => b.wpIndex - a.wpIndex);
+    const mainTarget = candidates[0];
+    t.timer = def.cooldown;
+    t.pulseFx = 1;
+
+    if (t.type === 'menta') {
+      for (const e of candidates) {
+        e.slowTimer = def.slowDur;
+        e.slowFactor = def.slowFactor;
+        healEnemy(e, def.power * mult);
+      }
+      spawnBurst(t.x, t.y, '#38bdf8', 14);
+      playTone(740, 0.07, 0.015, 'sine');
+    } else if (t.type === 'salvia') {
+      const targets = candidates.slice(0, def.chains);
+      for (const e of targets) {
+        healEnemy(e, def.power * mult);
+        TD.projectiles.push({
+          isBeam: true,
+          sx: t.x, sy: t.y - 12,
+          tx: e.x, ty: e.y - 12,
+          life: 0.18,
+          color: '#c084fc'
+        });
+      }
+      playTone(622.25, 0.08, 0.018, 'triangle');
+    } else {
+      TD.projectiles.push({
+        isBeam: false,
+        x: t.x, y: t.y - 12,
+        target: mainTarget,
+        speed: 380,
+        power: def.power * mult,
+        color: '#fbbf24'
+      });
+      playTone(523.25, 0.05, 0.015, 'triangle');
+    }
+  }
+
+  for (let i = TD.projectiles.length - 1; i >= 0; i--) {
+    const p = TD.projectiles[i];
+    if (p.isBeam) {
+      p.life -= dt;
+      if (p.life <= 0) TD.projectiles.splice(i, 1);
+      continue;
+    }
+    if (!p.target || p.target.healed || p.target.gone) {
+      TD.projectiles.splice(i, 1);
+      continue;
+    }
+    const dx = p.target.x - p.x;
+    const dy = (p.target.y - 12) - p.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 14) {
+      healEnemy(p.target, p.power);
+      spawnBurst(p.target.x, p.target.y - 12, p.color, 6);
+      TD.projectiles.splice(i, 1);
+    } else {
+      p.x += (dx / dist) * p.speed * dt;
+      p.y += (dy / dist) * p.speed * dt;
+    }
+  }
+
+  for (let i = TD.enemies.length - 1; i >= 0; i--) {
+    const e = TD.enemies[i];
+    const path = PATHS[e.pathId];
+    e.stepTimer += dt;
+    if (e.stepTimer >= 0.16) {
+      e.stepTimer = 0;
+      e.stepFrame = e.stepFrame === 1 ? 2 : 1;
+    }
+
+    if (e.healed) {
+      const wp = path[e.wpIndex];
+      const dx = wp.x - e.x;
+      const dy = wp.y - e.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 10) {
+        e.wpIndex -= 1;
+        if (e.wpIndex < 0) {
+          e.gone = true;
+          TD.enemies.splice(i, 1);
+        }
+      } else {
+        e.x += (dx / dist) * 105 * dt;
+        e.y += (dy / dist) * 105 * dt;
+      }
+      continue;
+    }
+
+    if (e.slowTimer > 0) {
+      e.slowTimer -= dt;
+      if (e.slowTimer <= 0) e.slowFactor = 1;
+    }
+
+    let haste = 1;
+    for (const other of TD.enemies) {
+      if (other !== e && !other.healed && other.def.hasteAura) {
+        if (Math.hypot(other.x - e.x, other.y - e.y) < 90) {
+          haste = 1.3;
+          break;
+        }
+      }
+    }
+
+    const wp = path[e.wpIndex];
+    const dx = wp.x - e.x;
+    const dy = wp.y - e.y;
+    const dist = Math.hypot(dx, dy);
+    const spd = e.def.speed * e.slowFactor * haste;
+
+    if (dist < 8) {
+      e.wpIndex += 1;
+      if (e.wpIndex >= path.length) {
+        TD.lives = Math.max(0, TD.lives - e.def.damage);
+        e.gone = true;
+        TD.enemies.splice(i, 1);
+        spawnBurst(880, 270, '#f43f5e', 16);
+        addFloatingText(855, 240, `-${e.def.damage} 🛡️`, '#fb7185');
+        playTone(150, 0.2, 0.04, 'sawtooth');
+        updateHUD();
+
+        if (TD.lives <= 0) {
+          triggerGameOver();
+          return;
+        }
+      }
+    } else {
+      e.x += (dx / dist) * spd * dt;
+      e.y += (dy / dist) * spd * dt;
+    }
+  }
+
+  for (let i = TD.particles.length - 1; i >= 0; i--) {
+    const pt = TD.particles[i];
+    pt.x += pt.vx * dt;
+    pt.y += pt.vy * dt;
+    pt.life -= dt;
+    if (pt.life <= 0) TD.particles.splice(i, 1);
+  }
+
+  for (let i = TD.floatingTexts.length - 1; i >= 0; i--) {
+    const ft = TD.floatingTexts[i];
+    ft.y -= 28 * dt;
+    ft.life -= dt;
+    if (ft.life <= 0) TD.floatingTexts.splice(i, 1);
+  }
+}
+
+function healEnemy(e, amount) {
+  if (e.healed) return;
+  e.hp -= amount;
+  if (e.hp <= 0) {
+    e.hp = 0;
+    e.healed = true;
+    e.wpIndex = Math.max(0, e.wpIndex - 1);
+    TD.coins += e.def.reward;
+    TD.healedCount += 1;
+    spawnBurst(e.x, e.y - 12, '#34d399', 12);
+    addFloatingText(e.x, e.y - 26, `+${e.def.reward} 🪙`, '#6ee7b7');
+    playTone(659.25, 0.09, 0.025, 'sine');
+    updateHUD();
+  }
+}
+
+function spawnBurst(x, y, color, count) {
+  for (let i = 0; i < count; i++) {
+    const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+    const spd = 35 + Math.random() * 65;
+    TD.particles.push({
+      x, y,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd,
+      color,
+      life: 0.45 + Math.random() * 0.25
+    });
+  }
+}
+
+function addFloatingText(x, y, text, color) {
+  TD.floatingTexts.push({ x, y, text, color, life: 1.05 });
+}
+
+function triggerGameOver() {
+  TD.screen = 'gameover';
+  if (TD.wave > TD.bestWave) {
+    TD.bestWave = TD.wave;
+    localStorage.setItem('dualite_td_best_wave_v2', String(TD.bestWave));
+  }
+  document.getElementById('go-hero').textContent = TD.heroName;
+  document.getElementById('go-wave').textContent = TD.wave;
+  document.getElementById('go-healed').textContent = TD.healedCount;
+  document.getElementById('go-best').textContent = TD.bestWave;
+  document.getElementById('modal-gameover').classList.remove('hidden');
+}
+
+function updateHUD() {
+  document.getElementById('hud-wave-label').textContent =
+    TD.wave === 0 ? 'PREPARACIÓN' : `OLEADA ${TD.wave}`;
+  document.getElementById('hud-coins').textContent = TD.coins;
+  document.getElementById('hud-lives').textContent = TD.lives;
+  document.getElementById('hud-healed').textContent = TD.healedCount;
+  if (TD.selectedTower) selectPlacedTower(TD.selectedTower);
+}
+
+function showToast(msg) {
+  const box = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = 'fortress-panel px-4 py-1.5 rounded-full font-retro text-xl text-amber-200 transition-all duration-300';
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    setTimeout(() => el.remove(), 300);
+  }, 2400);
+}
+
+function openBestiaryModal() { document.getElementById('modal-bestiary').classList.remove('hidden'); }
+function closeBestiaryModal() { document.getElementById('modal-bestiary').classList.add('hidden'); }
+
+// -------------------- 10. RENDERIZADO DEL CAMPO CON DOS CAMINOS --------------------
+function drawShopIcons() {
+  const drawMini = (id, main, top) => {
+    const c = document.getElementById(id);
+    if (!c) return;
+    const g = c.getContext('2d');
+    g.imageSmoothingEnabled = false;
+    g.clearRect(0, 0, 24, 24);
+    setPx(g, 7, 14, 10, 8, '#92400e');
+    setPx(g, 11, 8, 2, 6, '#16a34a');
+    setPx(g, 7, 4, 10, 6, main);
+    setPx(g, 9, 2, 6, 4, top);
+  };
+  drawMini('shopIconManzanilla', '#ffffff', '#f59e0b');
+  drawMini('shopIconMenta', '#0ea5e9', '#bae6fd');
+  drawMini('shopIconSalvia', '#9333ea', '#f3e8ff');
+  drawMini('shopIconGinkgo', '#eab308', '#86efac');
+}
+
+function renderWorld() {
+  ctx.imageSmoothingEnabled = false;
+
+  ctx.fillStyle = '#24402d';
+  ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+  ctx.fillStyle = '#2d4f38';
+  for (let y = 16; y < WORLD_H; y += 34) {
+    for (let x = (y % 68 === 0 ? 18 : 42); x < WORLD_W - 90; x += 52) {
+      ctx.fillRect(x, y, 8, 4);
+      ctx.fillRect(x + 2, y - 3, 4, 3);
+    }
+  }
+
+  const mist = ctx.createLinearGradient(0, 0, 95, 0);
+  mist.addColorStop(0, 'rgba(88, 28, 135, 0.55)');
+  mist.addColorStop(1, 'rgba(88, 28, 135, 0)');
+  ctx.fillStyle = mist;
+  ctx.fillRect(0, 0, 95, WORLD_H);
+
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (const path of PATHS) {
+    ctx.strokeStyle = '#5c4028';
+    ctx.lineWidth = 48;
+    ctx.beginPath();
+    path.forEach((wp, i) => (i === 0 ? ctx.moveTo(wp.x, wp.y) : ctx.lineTo(wp.x, wp.y)));
+    ctx.stroke();
+
+    ctx.strokeStyle = '#b08962';
+    ctx.lineWidth = 38;
+    ctx.beginPath();
+    path.forEach((wp, i) => (i === 0 ? ctx.moveTo(wp.x, wp.y) : ctx.lineTo(wp.x, wp.y)));
+    ctx.stroke();
+
+    ctx.strokeStyle = '#96714d';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([7, 13]);
+    ctx.beginPath();
+    path.forEach((wp, i) => (i === 0 ? ctx.moveTo(wp.x, wp.y) : ctx.lineTo(wp.x, wp.y)));
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(865, 0, 95, WORLD_H);
+  ctx.fillStyle = '#475569';
+  for (let y = 12; y < WORLD_H; y += 36) {
+    ctx.fillRect(872, y, 80, 24);
+  }
+  for (let y = 8; y < WORLD_H; y += 44) {
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(855, y, 14, 24);
+  }
+
+  ctx.fillStyle = '#78350f';
+  ctx.fillRect(858, 225, 36, 90);
+  ctx.strokeStyle = '#fde047';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(858, 225, 36, 90);
+
+  drawGuardianSprite(ctx, 916, 222, Math.floor(TD.time * 2) % 2, 2.5);
+
+  for (const pad of BUILD_PADS) {
+    const isHover = TD.hoverPad && TD.hoverPad.id === pad.id;
+    ctx.fillStyle = isHover ? '#6b4c2e' : '#4a3520';
+    ctx.fillRect(pad.x - 22, pad.y - 22, 44, 44);
+    ctx.strokeStyle = isHover ? '#fde047' : '#34d399';
+    ctx.lineWidth = isHover ? 3 : 2;
+    ctx.strokeRect(pad.x - 22, pad.y - 22, 44, 44);
+  }
+
+  if (TD.selectedTower) {
+    const def = TOWER_DEFS[TD.selectedTower.type];
+    const rng = def.range * (1 + (TD.selectedTower.level - 1) * 0.07);
+    ctx.fillStyle = 'rgba(253, 224, 71, 0.12)';
+    ctx.beginPath();
+    ctx.arc(TD.selectedTower.x, TD.selectedTower.y, rng, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fde047';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  } else if (TD.hoverPad && !TD.towers.some((t) => t.padId === TD.hoverPad.id)) {
+    const def = TOWER_DEFS[TD.selectedShopType];
+    ctx.fillStyle = 'rgba(52, 211, 153, 0.14)';
+    ctx.beginPath();
+    ctx.arc(TD.hoverPad.x, TD.hoverPad.y, def.range, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  for (const t of TD.towers) {
+    const def = TOWER_DEFS[t.type];
+    const bounce = t.pulseFx * 4;
+    ctx.fillStyle = '#92400e';
+    ctx.fillRect(t.x - 13, t.y + 2, 26, 15);
+    ctx.strokeStyle = '#451a03';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(t.x - 13, t.y + 2, 26, 15);
+
+    ctx.fillStyle = '#16a34a';
+    ctx.fillRect(t.x - 3, t.y - 11 - bounce, 6, 13);
+    ctx.fillStyle = def.color;
+    ctx.beginPath();
+    ctx.arc(t.x, t.y - 15 - bounce, 12 + t.level * 1.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = def.accent;
+    ctx.beginPath();
+    ctx.arc(t.x, t.y - 15 - bounce, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#fef08a';
+    ctx.font = 'bold 9px "Press Start 2P", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('★'.repeat(t.level), t.x, t.y + 27);
+  }
+
+  const sortedEnemies = [...TD.enemies].sort((a, b) => a.y - b.y);
+  for (const e of sortedEnemies) {
+    ctx.save();
+    ctx.translate(e.x, e.y);
+    ctx.scale(e.def.scale, e.def.scale);
+
+    ctx.fillStyle = e.healed ? 'rgba(52, 211, 153, 0.45)' : e.def.aura;
+    ctx.beginPath();
+    ctx.arc(0, -12, 18 + Math.sin(TD.time * 6) * 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.fillRect(-10, 2, 20, 4);
+
+    const bob = e.stepFrame === 1 ? -2 : 0;
+    ctx.fillStyle = e.healed ? '#10b981' : e.def.cloth;
+    ctx.fillRect(-9, -20 + bob, 18, 16);
+    ctx.fillStyle = e.healed ? '#fde0c8' : (e.slowTimer > 0 ? '#bae6fd' : '#cbd5e1');
+    ctx.fillRect(-8, -34 + bob, 16, 14);
+    ctx.fillStyle = '#3b2314';
+    ctx.fillRect(-9, -36 + bob, 18, 5);
+    ctx.fillStyle = e.healed ? '#0f172a' : '#dc2626';
+    ctx.fillRect(-4, -28 + bob, 3, 3);
+    ctx.fillRect(3, -28 + bob, 3, 3);
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(-7, -4, 5, 7);
+    ctx.fillRect(2, -4, 5, 7);
+
+    if (!e.healed) {
+      const ratio = Math.max(0, e.hp / e.maxHp);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(-14, -44, 28, 5);
+      ctx.fillStyle = ratio > 0.5 ? '#f43f5e' : '#34d399';
+      ctx.fillRect(-13, -43, 26 * ratio, 3);
+    }
+
+    ctx.restore();
+  }
+
+  for (const p of TD.projectiles) {
+    if (p.isBeam) {
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(p.sx, p.sy);
+      ctx.lineTo(p.tx, p.ty);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  }
+
+  for (const pt of TD.particles) {
+    ctx.fillStyle = pt.color;
+    ctx.fillRect(pt.x - 3, pt.y - 3, 6, 6);
+  }
+
+  ctx.font = 'bold 18px "VT323", monospace';
+  ctx.textAlign = 'center';
+  for (const ft of TD.floatingTexts) {
+    ctx.fillStyle = '#0f172a';
+    ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
+    ctx.fillStyle = ft.color;
+    ctx.fillText(ft.text, ft.x, ft.y);
+  }
+}
+
+// -------------------- 11. BUCLE PRINCIPAL --------------------
+let lastTs = 0;
+function loop(ts) {
+  const dt = Math.min((ts - lastTs) / 1000, 0.05);
+  lastTs = ts;
+  TD.time += dt;
+
+  if (TD.screen === 'title') {
+    renderTitleBackdrop(document.getElementById('titleBgCanvas'));
+  } else if (TD.screen === 'setup') {
+    const spC = document.getElementById('previewSpriteCanvas');
+    if (spC) {
+      const sCtx = spC.getContext('2d');
+      sCtx.imageSmoothingEnabled = false;
+      sCtx.clearRect(0, 0, 24, 32);
+      const frame = Math.floor(TD.time * 3) % 2;
+      drawGuardianSprite(sCtx, 12, 28, frame, 1);
+    }
+  } else if (TD.screen === 'playing') {
+    if (tdCanvas.width !== WORLD_W || tdCanvas.height !== WORLD_H) {
+      tdCanvas.width = WORLD_W;
+      tdCanvas.height = WORLD_H;
+    }
+    const hudC = document.getElementById('hudSpriteCanvas');
+    if (hudC) {
+      const hCtx = hudC.getContext('2d');
+      hCtx.imageSmoothingEnabled = false;
+      hCtx.clearRect(0, 0, 24, 32);
+      drawGuardianSprite(hCtx, 12, 28, 0, 1);
+    }
+    updateGame(dt * TD.speed);
+    renderWorld();
+  }
+
+  requestAnimationFrame(loop);
+}
+
+window.addEventListener('load', () => {
+  document.getElementById('title-best-wave').textContent = TD.bestWave;
+  requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>

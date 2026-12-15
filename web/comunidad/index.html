@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comunidad &amp; Concursos Adprosumer — IsloTÉ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="comunidad.css" />
+</head>
+<body>
+  <div class="comm-shell">
+    <!-- Navegación superior en píldora (igual que web-games.html) -->
+    <nav class="comm-nav" aria-label="Secciones de la comunidad">
+      <button type="button" class="comm-tab active" data-tab="concursos">Concursos</button>
+      <button type="button" class="comm-tab" data-tab="chat">Chat</button>
+      <button type="button" class="comm-tab" data-tab="fans">Hecho por Fans</button>
+    </nav>
+
+    <!-- =========================================================
+         1. PESTAÑA CONCURSOS (ACTIVA POR DEFECTO)
+         ========================================================= -->
+    <section class="comm-panel active" id="panel-concursos">
+      <div class="contests-stack">
+
+        <!-- CONCURSO 1: RECETAS DE ALQUIMIA -->
+        <article class="contest-card featured-contest">
+          <div class="contest-badge-row">
+            <span class="contest-kicker">CONCURSO I · CO-CREACIÓN BOTÁNICA</span>
+            <span class="contest-prize-tag">🏆 Entra al Catálogo Oficial</span>
+          </div>
+          <h2>Recetas de Alquimia</h2>
+          <p class="contest-desc">
+            Formula una infusión inédita inspirada en el universo de <strong>IsloTÉ</strong> y <em>Naturae Alquimia</em>. La receta ganadora pasará a producirse e integrarse en nuestro catálogo oficial con el nombre de su creador.
+          </p>
+
+          <!-- Contador regresivo -->
+          <div class="countdown-box" aria-label="Tiempo restante para enviar recetas">
+            <span class="countdown-label">Cierre de candidaturas en:</span>
+            <div class="countdown-digits" id="alchemy-countdown">
+              <div class="cd-unit"><strong id="cd-days">14</strong><span>Días</span></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-unit"><strong id="cd-hours">08</strong><span>Horas</span></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-unit"><strong id="cd-mins">42</strong><span>Min</span></div>
+              <span class="cd-sep">:</span>
+              <div class="cd-unit"><strong id="cd-secs">19</strong><span>Seg</span></div>
+            </div>
+          </div>
+
+          <div class="contest-actions">
+            <button type="button" class="btn-bronze" id="btn-open-recipe-modal">
+              🧪 Enviar mi receta
+            </button>
+            <button type="button" class="btn-outline" id="btn-toggle-recipes-list" aria-expanded="false">
+              🗳️ Votar recetas (<span id="recipes-count-badge">0</span>) ▾
+            </button>
+          </div>
+
+          <!-- Lista completa de recetas colapsada por defecto -->
+          <div class="recipes-showcase hidden" id="recipes-showcase"></div>
+        </article>
+
+        <!-- CONCURSO 2: MOCKUPS DE PACKAGING -->
+        <article class="contest-card">
+          <div class="contest-badge-row">
+            <span class="contest-kicker">CONCURSO II · DISEÑO DE ENVASE</span>
+            <span class="contest-prize-tag">📦 Edición Producida</span>
+          </div>
+          <h2>Mockups de Packaging</h2>
+          <p class="contest-desc">
+            Descarga el troquel oficial de nuestra caja de infusiones DualiTÉ, plasma tu propuesta ilustrada respetando el sello botánico y envíanos tu arte final por correo para optar a su fabricación real.
+          </p>
+
+          <div class="packaging-steps">
+            <div class="pkg-step">
+              <span class="pkg-num">1</span>
+              <span>Descarga la plantilla troquelada oficial (SVG / editable).</span>
+            </div>
+            <div class="pkg-step">
+              <span class="pkg-num">2</span>
+              <span>Diseña las caras manteniendo los márgenes de corte y sangrado.</span>
+            </div>
+            <div class="pkg-step">
+              <span class="pkg-num">3</span>
+              <span>Envía tu archivo PDF/PNG al correo oficial del certamen.</span>
+            </div>
+          </div>
+
+          <div class="contest-actions">
+            <a href="assets/plantilla-packaging-dualite.svg" download="Plantilla-Packaging-DualiTE.svg" class="btn-bronze">
+              ⬇️ Descargar plantilla oficial
+            </a>
+            <a href="mailto:concursos@islote-dualite.com?subject=Candidatura%20Mockup%20Packaging%20DualiT%C3%89" class="btn-outline" id="btn-copy-mail">
+              ✉️ Enviar por correo
+            </a>
+          </div>
+          <p class="contest-footnote" id="mail-hint">Dirección de entrega: <strong>concursos@islote-dualite.com</strong></p>
+        </article>
+
+        <!-- CONCURSO 3: ARG LA BÚSQUEDA DE LA FLOR DORADA -->
+        <article class="contest-card arg-card">
+          <div class="contest-badge-row">
+            <span class="contest-kicker">EVENTO ARG · BÚSQUEDA DEL TESORO</span>
+            <span class="contest-prize-tag gold-prize">✨ Premio: 3.000 €</span>
+          </div>
+          <h2>La Búsqueda de la Flor Dorada</h2>
+          <p class="contest-desc">
+            Diez fragmentos ocultos a través de nuestras pistas en redes y en el reino de IsloTÉ conducen hasta la ubicación de la <strong>Flor Dorada</strong>. Sigue el rastro cronológico de pistas reveladas:
+          </p>
+
+          <!-- Línea cronológica de 10 pistas (2 reveladas, 8 selladas) -->
+          <div class="arg-progress-bar">
+            <span>Progreso del enigma: <strong>2 / 10 pistas reveladas</strong></span>
+            <div class="arg-meter"><div class="arg-meter-fill" style="width: 20%;"></div></div>
+          </div>
+
+          <ol class="arg-timeline" id="arg-timeline"></ol>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. PESTAÑA CHAT (FORO CONVERSACIONAL CON VOTOS Y RESPUESTAS)
+         ========================================================= -->
+    <section class="comm-panel" id="panel-chat">
+      <div class="board-toolbar">
+        <div class="board-title-group">
+          <span class="contest-kicker">TABERNA &amp; HERBARIO</span>
+          <h2>Conversaciones de IsloTÉ</h2>
+        </div>
+        <div class="board-controls">
+          <select id="chat-sort" class="wix-select" aria-label="Ordenar hilos">
+            <option value="top">Más votados</option>
+            <option value="new">Más recientes</option>
+          </select>
+          <button type="button" class="btn-bronze btn-sm" id="btn-new-chat-thread">+ Nuevo hilo</button>
+        </div>
+      </div>
+
+      <!-- Formulario desplegable para crear hilo en vivo -->
+      <form class="composer-card hidden" id="chat-composer">
+        <h3>Abrir nueva conversación</h3>
+        <div class="form-row-2">
+          <input type="text" id="chat-author" class="wix-input" placeholder="Tu alias (ej. Aprendiz_Boreal)" maxlength="24" required />
+          <select id="chat-badge" class="wix-select">
+            <option value="🌿 Guardiana">🌿 Guardiana</option>
+            <option value="🔮 Hechicera">🔮 Hechicera</option>
+            <option value="👑 Corona">👑 Corona</option>
+            <option value="🐈‍⬛ Gato Explorador">🐈‍⬛ Gato Explorador</option>
+            <option value="🐀 Emisario">🐀 Emisario</option>
+          </select>
+        </div>
+        <input type="text" id="chat-title" class="wix-input" placeholder="Título del tema..." maxlength="90" required />
+        <textarea id="chat-body" class="wix-textarea" rows="3" placeholder="Escribe tu mensaje para la comunidad..." required></textarea>
+        <div class="composer-actions">
+          <button type="button" class="btn-outline btn-sm" id="btn-cancel-chat">Cancelar</button>
+          <button type="submit" class="btn-bronze btn-sm">Publicar hilo</button>
+        </div>
+      </form>
+
+      <div class="reddit-feed" id="chat-feed"></div>
+    </section>
+
+    <!-- =========================================================
+         3. PESTAÑA HECHO POR FANS (BIBLIOTECA TIPO REDDIT CON SCROLL)
+         ========================================================= -->
+    <section class="comm-panel" id="panel-fans">
+      <div class="board-toolbar">
+        <div class="board-title-group">
+          <span class="contest-kicker">ARCHIVO ADPROSUMER</span>
+          <h2>Hecho por Fans</h2>
+        </div>
+        <div class="board-controls">
+          <select id="fans-sort" class="wix-select" aria-label="Ordenar creaciones">
+            <option value="top">Más votados</option>
+            <option value="new">Más recientes</option>
+          </select>
+          <button type="button" class="btn-bronze btn-sm" id="btn-new-fan-post">+ Compartir obra</button>
+        </div>
+      </div>
+
+      <!-- Subfiltros de categoría -->
+      <div class="subfilter-bar" id="fan-subfilters">
+        <button type="button" class="sub-pill active" data-cat="all">Todos</button>
+        <button type="button" class="sub-pill" data-cat="fanfics">📖 Fanfics</button>
+        <button type="button" class="sub-pill" data-cat="fanarts">🎨 Fan Arts</button>
+        <button type="button" class="sub-pill" data-cat="fangames">🕹️ Fangames</button>
+        <button type="button" class="sub-pill" data-cat="clips">🎬 Clips</button>
+        <button type="button" class="sub-pill" data-cat="otros">✨ Otros</button>
+      </div>
+
+      <!-- Formulario para compartir obra de fan -->
+      <form class="composer-card hidden" id="fan-composer">
+        <h3>Publicar creación de fan</h3>
+        <div class="form-row-2">
+          <input type="text" id="fan-author" class="wix-input" placeholder="Tu alias de creador..." maxlength="24" required />
+          <select id="fan-category" class="wix-select">
+            <option value="fanfics">📖 Fanfics</option>
+            <option value="fanarts">🎨 Fan Arts</option>
+            <option value="fangames">🕹️ Fangames</option>
+            <option value="clips">🎬 Clips</option>
+            <option value="otros">✨ Otros</option>
+          </select>
+        </div>
+        <input type="text" id="fan-title" class="wix-input" placeholder="Título de tu obra..." maxlength="90" required />
+        <textarea id="fan-body" class="wix-textarea" rows="3" placeholder="Sinopsis, historia, descripción o enlace a tu proyecto..." required></textarea>
+        <input type="url" id="fan-media" class="wix-input" placeholder="URL de imagen o enlace opcional (https://...)" />
+        <div class="composer-actions">
+          <button type="button" class="btn-outline btn-sm" id="btn-cancel-fan">Cancelar</button>
+          <button type="submit" class="btn-bronze btn-sm">Publicar en biblioteca</button>
+        </div>
+      </form>
+
+      <div class="reddit-feed" id="fans-feed"></div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       MODAL FORMULARIO: ENVIAR RECETA DE ALQUIMIA
+       ========================================================= -->
+  <div class="comm-modal hidden" id="recipe-modal" role="dialog" aria-modal="true" aria-labelledby="recipe-modal-title">
+    <div class="comm-modal-card">
+      <div class="comm-modal-head">
+        <div>
+          <span class="contest-kicker">CONCURSO DE ALQUIMIA</span>
+          <h3 id="recipe-modal-title">Nueva Fórmula Botánica</h3>
+        </div>
+        <button type="button" class="icon-close-wix" id="btn-close-recipe-modal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <form id="recipe-form" class="recipe-form">
+        <div class="form-row-2">
+          <label class="field-group">
+            <span>Nombre de la infusión *</span>
+            <input type="text" id="rec-name" class="wix-input" placeholder="Ej. Susurro de Alba" required />
+          </label>
+          <label class="field-group">
+            <span>Tu alias de alquimista *</span>
+            <input type="text" id="rec-author" class="wix-input" placeholder="Ej. Herbolario_Sur" required />
+          </label>
+        </div>
+
+        <label class="field-group">
+          <span>Ingredientes botánicos *</span>
+          <input type="text" id="rec-ingredients" class="wix-input" placeholder="Ej. Flor de saúco, melisa, piel de naranja dulce y canela" required />
+        </label>
+
+        <label class="field-group">
+          <span>Dolencia o estado que alivia *</span>
+          <input type="text" id="rec-ailment" class="wix-input" placeholder="Ej. Fatiga mental y tensión tras jornadas largas" required />
+        </label>
+
+        <label class="field-group">
+          <span>Lore / Historia en el universo IsloTÉ *</span>
+          <textarea id="rec-lore" class="wix-textarea" rows="2" placeholder="¿En qué rincón del reino nació esta infusión o quién la destiló?" required></textarea>
+        </label>
+
+        <label class="field-group">
+          <span>Preparación y ritual *</span>
+          <textarea id="rec-prep" class="wix-textarea" rows="2" placeholder="Temperatura del agua, minutos de reposo y recomendación de toma..." required></textarea>
+        </label>
+
+        <div class="composer-actions">
+          <button type="button" class="btn-outline" id="btn-cancel-recipe">Cancelar</button>
+          <button type="submit" class="btn-bronze">Publicar candidatura</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast discreto de confirmación -->
+  <div class="comm-toast hidden" id="comm-toast"></div>
+
+  <script src="comunidad-data.js"></script>
+  <script src="comunidad.js"></script>
+</body>
+</html>
