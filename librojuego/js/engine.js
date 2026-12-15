@@ -540,9 +540,6 @@
           this.startNewGame();
         });
       }
-      if (this.dom.btnMenuFullscreen) {
-        this.dom.btnMenuFullscreen.addEventListener("click", () => this.toggleFullscreen());
-      }
 
       if (this.dom.menuBtnContinue) {
         this.dom.menuBtnContinue.addEventListener("click", () => {
@@ -1143,23 +1140,25 @@
         return;
       }
 
-      // Si está incrustado dentro de Wix (iframe de terceros) y Wix bloquea fullscreen, abrir en pestaña completa
-      const openStandalone = () => {
+      const fallbackOpen = () => {
         if (window.self !== window.top) {
-          window.open(window.location.href, "_blank", "noopener,noreferrer");
+          const win = window.open(window.location.href, "_blank", "noopener,noreferrer");
+          if (!win && window.top) {
+            window.top.location.href = window.location.href;
+          }
         }
       };
 
       if (target.requestFullscreen) {
-        target.requestFullscreen().catch(openStandalone);
+        target.requestFullscreen().catch(fallbackOpen);
       } else if (target.webkitRequestFullscreen) {
         try {
           target.webkitRequestFullscreen();
         } catch (e) {
-          openStandalone();
+          fallbackOpen();
         }
       } else {
-        openStandalone();
+        fallbackOpen();
       }
     }
 
