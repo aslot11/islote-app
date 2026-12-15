@@ -1844,3 +1844,41 @@ body {
 #btn-menu-fullscreen.is-fullscreen .icon-compress {
   display: block;
 }
+/* Botón Pantalla Completa en el Menú Principal */
+.menu-fs-btn {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  z-index: 60;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(201, 168, 92, 0.55);
+  color: #e2e8f0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  backdrop-filter: blur(6px);
+}
+
+.menu-fs-btn:hover {
+  transform: scale(1.06);
+  border-color: #c9a85c;
+  box-shadow: 0 0 18px rgba(201, 168, 92, 0.35);
+  color: #ffffff;
+}
+
+.menu-fs-btn .icon-compress {
+  display: none;
+}
+
+.menu-fs-btn.is-fullscreen .icon-expand {
+  display: none;
+}
+
+.menu-fs-btn.is-fullscreen .icon-compress {
+  display: block;
+}

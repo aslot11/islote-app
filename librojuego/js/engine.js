@@ -82,6 +82,7 @@
         menuBtnDirector: document.getElementById("menu-btn-director"),
         preloadStatus: document.getElementById("preload-status"),
         preloadText: document.getElementById("preload-text"),
+        btnMenuFullscreen: document.getElementById("btn-menu-fullscreen"),
 
         // Ajustes unificados
         btnHudSettings: document.getElementById("btn-settings"),
@@ -538,6 +539,9 @@
           if (this.audio) this.audio.playSfx("choice");
           this.startNewGame();
         });
+      }
+      if (this.dom.btnMenuFullscreen) {
+        this.dom.btnMenuFullscreen.addEventListener("click", () => this.toggleFullscreen());
       }
 
       if (this.dom.menuBtnContinue) {
