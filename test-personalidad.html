@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DualiTÉ · Test Oficial de Personalidad · El Equilibrio de IsloTé</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías Google Fonts: Cormorant Garamond & Playfair Display para estética DualiTÉ, e Inter para lectura -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: {
+              pure: '#FFFFFF',
+              ivory: '#F8FAF6',
+            },
+            leaf: {
+              DEFAULT: '#2C8C32',
+              mid: '#73B877',
+              soft: '#EBF5EC',
+            },
+            olive: {
+              DEFAULT: '#3E412C',
+              muted: '#5D6147',
+            },
+            terracotta: {
+              DEFAULT: '#A65E2E',
+              light: '#C77F4E',
+              soft: '#FDF5EF',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Lienzo limpio, luminoso y orgánico inspirado en el logotipo de DualiTÉ */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAF6;
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(44, 140, 50, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(166, 94, 46, 0.06) 0%, transparent 45%),
+        linear-gradient(180deg, #FFFFFF 0%, #F8FAF6 100%);
+      min-height: 100vh;
+      color: #3E412C;
+    }
+
+    /* Marco artesanal de herbolario moderno y alquimia natural */
+    .dualite-frame {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(44, 140, 50, 0.25);
+      box-shadow:
+        0 20px 50px -15px rgba(62, 65, 44, 0.12),
+        0 4px 16px -4px rgba(44, 140, 50, 0.06),
+        inset 0 0 0 6px #F8FAF6,
+        inset 0 0 0 7px rgba(166, 94, 46, 0.18);
+      position: relative;
+    }
+
+    /* Transiciones fluidas tipo presentación interactiva Genially */
+    @keyframes slideFadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .slide-enter {
+      animation: slideFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Resplandor orgánico para el resultado secreto Efecto DualiTé */
+    @keyframes dualiteAura {
+      0%, 100% {
+        box-shadow: 0 10px 30px rgba(44, 140, 50, 0.18), 0 0 0 2px rgba(166, 94, 46, 0.45);
+      }
+      50% {
+        box-shadow: 0 14px 40px rgba(166, 94, 46, 0.28), 0 0 0 2px rgba(44, 140, 50, 0.55);
+      }
+    }
+
+    .secret-card-glow {
+      animation: dualiteAura 3.5s ease-in-out infinite;
+    }
+
+    /* Scrollbar minimalista acorde a la paleta */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8FAF6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #73B877;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center p-3 sm:p-6 selection:bg-leaf-soft selection:text-olive">
+
+  <!-- Contenedor principal tipo lienzo interactivo Genially -->
+  <main id="app-container" class="w-full max-w-4xl dualite-frame rounded-3xl overflow-hidden transition-all duration-300">
+    
+    <!-- Barra superior con el logotipo oficial SVG de DualiTÉ y controles -->
+    <header class="flex items-center justify-between px-4 sm:px-8 py-3 border-b border-leaf/15 bg-canvas-pure/95 backdrop-blur-sm">
+      <button onclick="goHome()" class="flex items-center gap-3 text-left group cursor-pointer focus:outline-none" title="Volver al inicio">
+        <!-- Logotipo SVG compacto de DualiTÉ -->
+        <svg viewBox="0 0 280 128" class="h-11 sm:h-12 w-auto overflow-visible" aria-label="Logotipo DualiTÉ">
+          <!-- Rama botánica superior en verde hoja vivo (#2C8C32) -->
+          <g fill="none" stroke="#2C8C32" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Tallo principal -->
+            <path d="M46 58 C 88 59, 134 56, 198 47" stroke-width="2.1"/>
+            <path d="M46 60 C 88 61, 134 58, 198 47" stroke-width="1.2" opacity="0.75"/>
+            <!-- Hoja grande izquierda hacia arriba -->
+            <path d="M87 58 C 82 36, 94 14, 118 4 C 122 25, 115 47, 87 58 Z" fill="#FFFFFF" stroke-width="2"/>
+            <!-- Nervadura central y secundarias de la hoja grande -->
+            <path d="M88 57 C 98 37, 108 20, 117 6" stroke-width="1.5"/>
+            <path d="M93 46 C 90 38, 91 31, 94 25" stroke-width="1"/>
+            <path d="M99 36 C 96 28, 98 21, 101 16" stroke-width="1"/>
+            <path d="M105 26 C 103 20, 105 14, 108 10" stroke-width="1"/>
+            <path d="M94 47 C 102 45, 108 41, 113 36" stroke-width="1"/>
+            <path d="M100 37 C 107 35, 113 31, 116 25" stroke-width="1"/>
+            <path d="M106 26 C 112 24, 116 20, 118 15" stroke-width="1"/>
+            <!-- Hoja pequeña inferior -->
+            <path d="M89 60 C 102 68, 118 71, 134 67 C 121 59, 105 57, 89 60 Z" fill="#FFFFFF" stroke-width="1.7"/>
+            <path d="M90 60 C 105 64, 119 66, 132 67" stroke-width="1.1"/>
+            <!-- Brote derecho: hoja media hacia arriba y hoja pequeña -->
+            <path d="M153 53 C 156 41, 164 33, 173 27" stroke-width="1.5"/>
+            <path d="M156 52 C 162 41, 173 36, 187 37 C 179 47, 168 52, 156 52 Z" fill="#FFFFFF" stroke-width="1.7"/>
+            <path d="M157 52 C 167 46, 176 42, 185 38" stroke-width="1.1"/>
+          </g>
+
+          <!-- Texto "Duali" en serif elegante verde oliva oscuro (#3E412C) -->
+          <text x="45" y="106" font-family="'Cormorant Garamond', Georgia, serif" font-size="52" font-weight="600" fill="#3E412C" letter-spacing="-1">Duali</text>
+
+          <!-- Letras artesanales "TÉ" en terracota (#A65E2E) con filete interior claro (#C77F4E) y arco curvo sobre la É -->
+          <g>
+            <!-- T con barra superior en arco que cubre a la É -->
+            <path d="M148 63 C 154 67, 163 62, 174 55 C 188 46, 203 46, 214 54 C 216 56, 214 60, 210 59 C 201 53, 189 53, 177 61 L 177 101 C 177 104, 180 105, 182 106 L 163 106 C 165 105, 168 104, 168 101 L 168 66 C 160 70, 152 71, 146 67 C 144 65, 145 62, 148 63 Z" fill="#A65E2E"/>
+            <!-- Filete interior claro de la T -->
+            <path d="M172.5 63 L 172.5 102 M 151 65.5 C 162 67, 174 58, 185 52 C 195 49, 204 50, 211 55" fill="none" stroke="#C77F4E" stroke-width="2.1" stroke-linecap="round"/>
+
+            <!-- Tilde sobre la É -->
+            <path d="M197 65 L 204 58 L 208 61 L 200 67 Z" fill="#A65E2E"/>
+
+            <!-- Letra E gruesa artesanal -->
+            <path d="M185 69 L 214 69 L 216 77 L 212 77 C 210 74, 207 73, 202 73 L 195 73 L 195 85 L 205 85 C 208 85, 209 83, 210 81 L 213 81 L 213 93 L 210 93 C 209 90, 208 89, 205 89 L 195 89 L 195 102 L 205 102 C 210 102, 213 99, 216 94 L 220 96 L 215 106 L 185 106 C 187 105, 188 104, 188 101 L 188 74 C 188 71, 187 70, 185 69 Z" fill="#A65E2E"/>
+            <!-- Filete interior claro de la E -->
+            <path d="M191.5 72 L 191.5 103 M 191.5 71 L 211 71 M 191.5 87 L 208 87 M 191.5 104 L 212 104" fill="none" stroke="#C77F4E" stroke-width="1.9" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div class="hidden md:block border-l border-leaf/20 pl-3">
+          <span class="text-xs font-bold uppercase tracking-widest text-leaf block">El Equilibrio de IsloTé</span>
+          <span class="text-[11px] text-olive-muted font-medium">Naturae Alquimia · Test Oficial</span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button
+          onclick="openCharacterModal()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold text-olive bg-leaf-soft hover:bg-leaf/15 border border-leaf/25 transition cursor-pointer"
+          title="Explorar los 6 personajes de IsloTé">
+          <svg class="w-3.5 h-3.5 text-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2C7.5 2 4 5.5 4 10c0 5.5 8 12 8 12s8-6.5 8-12c0-4.5-3.5-8-8-8z"/>
+            <path d="M12 7v8" stroke-linecap="round"/>
+          </svg>
+          <span>Los 6 Personajes</span>
+        </button>
+
+        <button
+          id="btn-sound"
+          onclick="toggleSound()"
+          class="p-2 rounded-full bg-terracotta-soft hover:bg-terracotta/15 text-terracotta border border-terracotta/25 transition cursor-pointer"
+          aria-label="Activar o desactivar sonido"
+          title="Sonido interactivo">
+          <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Lienzo principal donde se renderizan portada, preguntas y resultado -->
+    <div id="slide-stage" class="p-5 sm:p-8 md:p-10 min-h-[540px] flex flex-col justify-between bg-gradient-to-b from-canvas-pure via-canvas-pure to-canvas-ivory/70">
+      <!-- Contenido inyectado dinámicamente -->
+    </div>
+
+  </main>
+
+  <!-- Notificación flotante (sin alert) -->
+  <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div class="bg-olive text-white px-5 py-3 rounded-full shadow-xl border border-leaf flex items-center gap-2.5 text-sm font-medium">
+      <svg class="w-4 h-4 text-leaf-mid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      <span id="toast-text">Mensaje</span>
+    </div>
+  </div>
+
+  <!-- Modal Galería de los 6 Personajes -->
+  <div id="character-modal" class="fixed inset-0 z-40 hidden bg-olive/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-canvas-pure border-2 border-leaf/30 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden slide-enter">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-leaf/15 bg-canvas-ivory">
+        <div>
+          <h3 class="font-serif font-bold text-xl sm:text-2xl text-olive">Habitantes de IsloTé</h3>
+          <p class="text-xs text-olive-muted">Los seis protagonistas del universo DualiTÉ & Naturae Alquimia</p>
+        </div>
+        <button onclick="closeCharacterModal()" class="p-2 rounded-full hover:bg-leaf-soft text-olive transition cursor-pointer" aria-label="Cerrar">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-cards-grid" class="p-5 sm:p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4 bg-canvas-pure">
+        <!-- Tarjetas generadas por JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. LOGO SVG VECTORIAL DE ALTA FIDELIDAD PARA LA PORTADA
+       ========================================================================== */
+    function getFullDualiteLogoSVG(className = "w-72 sm:w-80 md:w-96 h-auto mx-auto") {
+      return `
+        <svg viewBox="0 0 320 145" class="${className} overflow-visible select-none" role="img" aria-label="Logotipo oficial de DualiTÉ">
+          <!-- Rama botánica superior en verde hoja vivo (#2C8C32) -->
+          <g fill="none" stroke="#2C8C32" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Tallo horizontal ligeramente arqueado -->
+            <path d="M52 67 C 102 68, 155 65, 228 54" stroke-width="2.3"/>
+            <path d="M52 69.5 C 102 70.5, 155 67.5, 228 54" stroke-width="1.2" opacity="0.75"/>
+
+            <!-- Hoja grande izquierda apuntando hacia arriba -->
+            <path d="M99 67 C 93 41, 108 16, 136 4 C 141 29, 132 54, 99 67 Z" fill="#FFFFFF" stroke-width="2.2"/>
+            <!-- Nervadura principal y nervios laterales -->
+            <path d="M100 66 C 112 43, 124 23, 135 6" stroke-width="1.6"/>
+            <path d="M106 53 C 103 44, 104 35, 108 28" stroke-width="1.1"/>
+            <path d="M113 41 C 110 32, 112 24, 116 18" stroke-width="1.1"/>
+            <path d="M120 30 C 118 22, 120 16, 124 11" stroke-width="1.1"/>
+            <path d="M108 54 C 117 52, 124 47, 130 41" stroke-width="1.1"/>
+            <path d="M115 42 C 123 40, 130 35, 134 29" stroke-width="1.1"/>
+            <path d="M122 30 C 129 28, 134 23, 136 17" stroke-width="1.1"/>
+
+            <!-- Hoja pequeña apuntando hacia abajo bajo el tallo -->
+            <path d="M102 69.5 C 117 79, 136 82, 155 77.5 C 140 68.5, 121 66, 102 69.5 Z" fill="#FFFFFF" stroke-width="1.9"/>
+            <path d="M103 69.5 C 121 74, 137 76.5, 152 77.5" stroke-width="1.2"/>
+            <path d="M118 73 C 122 71, 126 70, 130 70" stroke-width="0.9"/>
+            <path d="M125 75 C 130 77, 135 78, 140 78" stroke-width="0.9"/>
+
+            <!-- Brote derecho: ramita superior y hoja media apuntando hacia arriba a la derecha -->
+            <path d="M175 61 C 179 47, 188 38, 199 31" stroke-width="1.6"/>
+            <path d="M179 60 C 186 47, 199 41, 216 42.5 C 206 54, 193 60, 179 60 Z" fill="#FFFFFF" stroke-width="1.9"/>
+            <path d="M180 60 C 192 53, 203 48, 214 43.5" stroke-width="1.2"/>
+            <path d="M190 54 C 191 50, 193 47, 196 45" stroke-width="0.9"/>
+            <path d="M196 52 C 200 52, 204 51, 207 49" stroke-width="0.9"/>
+          </g>
+
+          <!-- Palabra "Duali" en tipografía serif elegante en verde oliva oscuro (#3E412C) -->
+          <text x="51" y="122" font-family="'Cormorant Garamond', Georgia, serif" font-size="61" font-weight="600" fill="#3E412C" letter-spacing="-1.2">Duali</text>
+
+          <!-- Letras "TÉ" artesanales en terracota/canela (#A65E2E) con filete interior claro (#C77F4E) -->
+          <g>
+            <!-- Letra T con arco superior curvo que cubre a la É y resguarda el punto de la i -->
+            <path d="M170 72.5 C 177 77, 188 71.5, 200 63.5 C 216 53, 234 53, 247 62 C 249.5 64, 247 69, 242 67.5 C 231.5 60.5, 217.5 60.5, 203.5 70 L 203.5 116.5 C 203.5 120, 207 121, 209.5 122 L 187.5 122 C 190 121, 193.5 120, 193.5 116.5 L 193.5 76 C 184 80.5, 175 81.5, 168 77 C 165.5 75, 167 71.5, 170 72.5 Z" fill="#A65E2E"/>
+            <!-- Filete interior claro de la T -->
+            <path d="M198.5 72.5 L 198.5 117.5 M 173.5 75.5 C 186.5 77, 200.5 67, 213 60 C 224.5 56.5, 235 57.5, 243.5 63.5" fill="none" stroke="#C77F4E" stroke-width="2.4" stroke-linecap="round"/>
+
+            <!-- Tilde sobre la É bajo el arco de la T -->
+            <path d="M227 74.5 L 235 66.5 L 239.5 70 L 230.5 77 Z" fill="#A65E2E"/>
+
+            <!-- Letra E artesanal en terracota -->
+            <path d="M213 79.5 L 246.5 79.5 L 249 88.5 L 244.5 88.5 C 242 85, 238.5 84, 232.5 84 L 224.5 84 L 224.5 98 L 236 98 C 239.5 98, 241 95.5, 242 93 L 245.5 93 L 245.5 107 L 242 107 C 241 103.5, 239.5 102.5, 236 102.5 L 224.5 102.5 L 224.5 117.5 L 236 117.5 C 242 117.5, 245.5 114, 249 108.5 L 253.5 110.5 L 248 122 L 213 122 C 215.5 121, 216.5 120, 216.5 116.5 L 216.5 85 C 216.5 81.5, 215.5 80.5, 213 79.5 Z" fill="#A65E2E"/>
+            <!-- Filete interior claro de la E -->
+            <path d="M220.5 83 L 220.5 118.5 M 220.5 81.8 L 243 81.8 M 220.5 100.2 L 239.5 100.2 M 220.5 119.5 L 244.5 119.5" fill="none" stroke="#C77F4E" stroke-width="2.1" stroke-linecap="round"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    /* ==========================================================================
+       2. SISTEMA DE SONIDO SINTETIZADO (WEB AUDIO API)
+       ========================================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playChime(type = 'select') {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        if (type === 'select') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.12);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (type === 'start') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.28);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'reveal') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq, now + i * 0.08);
+            g.gain.setValueAtTime(0.07, now + i * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.45);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(now + i * 0.08);
+            o.stop(now + i * 0.08 + 0.46);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', soundEnabled);
+      showToast(soundEnabled ? 'Sonido interactivo activado' : 'Sonido silenciado');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const textEl = document.getElementById('toast-text');
+      textEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    /* ==========================================================================
+       3. BASE DE DATOS DE PERSONAJES (FICHAS COMPLETAS E ICONOS SVG BOTÁNICOS)
+       ========================================================================== */
+    const CHARACTERS = {
+      buena: {
+        id: 'buena',
+        name: 'La Bruja Buena',
+        subtitle: 'La Guardiana de IsloTé',
+        shortDesc: 'Empática, botánica experta y creadora de las infusiones curativas de DualiTÉ.',
+        badgeColor: 'bg-leaf-soft text-olive border-leaf/30',
+        accentHex: '#2C8C32',
+        headerBgClass: 'bg-gradient-to-br from-[#F4FAF5] via-[#FFFFFF] to-[#EBF5EC] border-leaf/40',
+        lightBgClass: 'bg-leaf-soft/60 border-leaf/25',
+        adjectives: ['Empática', 'Perseverante', 'Luminosa', 'Metódica', 'Protectora', 'Resiliente', 'Compasiva', 'Optimista'],
+        summary: 'Si te ha salido la Bruja Buena, tienes una de las combinaciones más valiosas y raras que existen: una sensibilidad enorme respaldada por una mente ordenada y práctica. Eres una persona luminosa y empática, pero tu bondad no tiene nada de ingenua. Cuando algo o alguien te importa, investigas, pruebas y no te rindes hasta aliviar el problema de raíz.',
+        eresSi: {
+          comportamiento: 'Siempre llevas encima «algo por si acaso» (una infusión, un consejo exacto o un detalle útil) y te cuesta pasar de largo cuando notas que alguien cercano está decaído, aunque no te haya dicho ni una palabra.',
+          gustos: 'Disfrutas de los espacios llenos de luz natural, los cuadernos bonitos donde apuntas ideas o recetas, el olor a hierbas frescas o a lluvia, las mañanas tranquilas sin prisas y las conversaciones largas frente a una taza humeante.',
+          crisis: 'Cuando el resto entra en pánico, respiras hondo y te pones manos a la obra paso a paso. Estudias los detalles con rigor antes de actuar, mezclando cabeza fría y corazón cálido para que nadie se quede atrás.',
+          relaciones: 'Eres el «kit de primeros auxilios emocional» de tus amigos. Incluso cuando alguien te decepciona o te hace daño, una parte de ti sigue buscando entender por qué actúa así y guarda la esperanza de que pueda sanar.',
+          vulnerable: 'Tu mayor reto no es ayudar a los demás, sino acordarte de ayudarte a ti. A veces cargas con culpas que no te corresponden y te olvidas de parar hasta que el cansancio te pasa factura.',
+          compartes: 'Igual que la Guardiana asumió el legado botánico de sus padres y formuló las infusiones de DualiTÉ junto a Naturae Alquimia, conviertes el cuidado en un arte cotidiano. Tu ritual ideal es una infusión suave de manzanilla y melisa.'
+        },
+        stats: {
+          edadNacimiento: '24 años — 6 de junio',
+          zodiaco: 'Géminis (ciencia y naturaleza, luz frente a sombra)',
+          mbtiEneagrama: 'INFJ (El Abogado) · Eneatipo 2w1',
+          alineamiento: 'Legal Bueno',
+          elemento: 'Agua y Savia Viva (fluye, sana y apacigua)',
+          arquetipo: 'La Sanadora Resiliente',
+          infusion: 'Manzanilla y melisa con un toque de cáñamo ancestral (calma y claridad)',
+          apoyoConflicto: 'Su gato negro y la cocinera / Su propia hermana gemela',
+          frase: '«Cada mal que nace del rencor tiene su antídoto esperando en la naturaleza».'
+        },
+        svgIcon: `<svg viewBox="0 0 64 64" class="w-16 h-16">
+          <circle cx="32" cy="32" r="29" fill="#FFFFFF" stroke="#2C8C32" stroke-width="2.2"/>
+          <circle cx="32" cy="32" r="24" fill="#EBF5EC"/>
+          <path d="M32 14c-7 7-10 14-10 20a10 10 0 0 0 20 0c0-6-3-13-10-20z" fill="#2C8C32" opacity="0.18"/>
+          <path d="M32 16v32M32 26l-7-5M32 33l8-5M32 39l-6-4" stroke="#2C8C32" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="32" cy="13" r="2.5" fill="#A65E2E"/>
+        </svg>`
+      },
+
+      mala: {
+        id: 'mala',
+        name: 'La Bruja Mala',
+        subtitle: 'La Hechicera Creadora',
+        shortDesc: 'Alquimista brillante de mente afilada, inconformista y dueña de una voluntad de hierro.',
+        badgeColor: 'bg-terracotta-soft text-terracotta border-terracotta/30',
+        accentHex: '#A65E2E',
+        headerBgClass: 'bg-gradient-to-br from-[#FDF5EF] via-[#FFFFFF] to-[#F5EBE3] border-terracotta/40',
+        lightBgClass: 'bg-terracotta-soft/70 border-terracotta/25',
+        adjectives: ['Rencorosa', 'Ingeniosa', 'Calculadora', 'Herida', 'Ambiciosa', 'Vengativa', 'Oscura', 'Manipuladora'],
+        summary: 'Si tu resultado es la Bruja Mala, despídete de los tópicos simples: este perfil no habla de maldad gratuita, sino de una mente brillante, inconformista y profundamente independiente que aprendió a protegerse a toda costa. Lees a la gente en segundos y prefieres construir tus propias reglas antes que encajar en un molde ajeno.',
+        eresSi: {
+          comportamiento: 'Valoras tu soledad por encima de las reuniones superficiales. Cuando tienes un proyecto o una obsesión entre manos, puedes desaparecer durante horas hasta perfeccionarlo sin pedir permiso ni opinión a nadie.',
+          gustos: 'Te atraen los colores intensos y nocturnos, las historias con antihéroes complejos, los lugares altos o apartados desde donde observar sin ser molestado, los sabores especiados y todo lo que tenga un aire misterioso.',
+          crisis: 'No esperas a que nadie venga a rescatarte. Si estalla una crisis, tu cerebro ya está trazando cómo darle la vuelta al tablero para salir fortalecido. Tu mente va a mil revoluciones, razón por la que el Mal del Insomnio suele rondarte.',
+          relaciones: 'Eres la mente crítica que dice en voz alta lo que nadie se atreve a admitir. Te cuesta abrirte o mostrarte vulnerable; perdonar de verdad te lleva mucho tiempo y olvidar, prácticamente nunca. Pero defiendes a tus aliados con uñas y dientes.',
+          vulnerable: 'Tu orgullo y tu miedo a depender de otros te impiden a veces aceptar ayuda sincera, incluso cuando la necesitas. Mantener la guardia siempre en alto cansa más de lo que reconoces.',
+          compartes: 'Como la Hechicera que dominó la alquimia desde las sombras del distrito amurallado, tienes un talento descomunal. Tu antídoto ideal en DualiTÉ es una infusión nocturna que apague el ruido mental del Mal del Insomnio.'
+        },
+        stats: {
+          edadNacimiento: '24 años — 6 de junio (gemela de la Bruja Buena)',
+          zodiaco: 'Géminis (brillantez intelectual puesta al servicio de la sombra)',
+          mbtiEneagrama: 'INTJ (El Arquitecto) · Eneatipo 4w5',
+          alineamiento: 'Neutral Malvado',
+          elemento: 'Fuego sombrío (consume y altera todo lo que toca)',
+          arquetipo: 'La Antagonista Trágica',
+          infusion: 'Belladona simbólica destilada (y un elixir calmante DualiTÉ para dormir)',
+          apoyoConflicto: 'Su inseparable rata / El recuerdo de su familia y su hermana',
+          frase: '«Me encerraron para proteger su paraíso; ahora verán qué se siente vivir sin paz».'
+        },
+        svgIcon: `<svg viewBox="0 0 64 64" class="w-16 h-16">
+          <circle cx="32" cy="32" r="29" fill="#FFFFFF" stroke="#A65E2E" stroke-width="2.2"/>
+          <circle cx="32" cy="32" r="24" fill="#FDF5EF"/>
+          <path d="M26 16h12l-2 7c5 3 8 8 8 14a12 12 0 0 1-24 0c0-6 3-11 8-14l-2-7z" fill="#A65E2E" opacity="0.2" stroke="#A65E2E" stroke-width="2.2"/>
+          <circle cx="29" cy="36" r="2" fill="#3E412C"/>
+          <circle cx="35" cy="32" r="1.6" fill="#2C8C32"/>
+          <path d="M25 16h14" stroke="#3E412C" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>`
+      },
+
+      rey: {
+        id: 'rey',
+        name: 'Papá · El Rey',
+        subtitle: 'El Monarca Alquimista de IsloTé',
+        shortDesc: 'Sabio, meticuloso y pilar inquebrantable de orden, lógica y sentido del deber.',
+        badgeColor: 'bg-[#F3F4EE] text-olive border-olive/30',
+        accentHex: '#3E412C',
+        headerBgClass: 'bg-gradient-to-br from-[#F6F7F2] via-[#FFFFFF] to-[#FDF5EF] border-olive/35',
+        lightBgClass: 'bg-[#F6F7F2] border-olive/20',
+        adjectives: ['Sabio', 'Severo', 'Protector', 'Analítico', 'Sacrificado', 'Meticuloso', 'Autoritario', 'Abrumado'],
+        summary: 'Que te haya salido el Rey dice mucho de tu solidez interior: eres el pilar al que todo el mundo mira cuando las cosas se ponen realmente serias. Te definen una mente analítica y meticulosa acompañada de un sentido del deber casi inquebrantable. Para ti el cariño se demuestra cumpliendo tu palabra y manteniendo a salvo a los tuyos.',
+        eresSi: {
+          comportamiento: 'Te cuesta relajarte si quedan tareas pendientes o cosas fuera de su sitio. Antes de dar un paso importante, investigas, comparas datos, evalúas riesgos y diseñas un plan estructurado.',
+          gustos: 'Aprecias lo clásico, duradero y bien hecho: bibliotecas silenciosas, libros de historia o ciencia, mapas, objetos con precisión artesanal, cafés o tés intensos y conversaciones inteligentes donde se aprenda algo útil.',
+          crisis: 'Mientras otros dudan o se bloquean, mantienes la cabeza fría y asumes las decisiones difíciles —aunque sepas que van a ser impopulares— porque alguien tiene que hacerse responsable.',
+          relaciones: 'Eres quien organiza los planes, pone límites claros cuando alguien cruza la raya y sostiene la estructura del grupo. Puede que no seas la persona más efusiva con las palabras, pero si hay un problema grave de madrugada, eres el primero en aparecer.',
+          vulnerable: 'Te cuesta soltar el control y delegar. Esa costumbre de echarte el mundo a la espalda suele pasarte factura física en forma de tensión acumulada —el auténtico Nudo de Hierro—.',
+          compartes: 'Al igual que el monarca alquimista que dedicó su vida a blindar el futuro de IsloTé, tu legado es la constancia. Tu ritual perfecto de DualiTÉ es una infusión nocturna que deshaga el Nudo de Hierro.'
+        },
+        stats: {
+          edadNacimiento: '54 años — 14 de enero',
+          zodiaco: 'Capricornio (sentido absoluto del deber y liderazgo en crisis)',
+          mbtiEneagrama: 'ISTJ (El Logista) · Eneatipo 1w9',
+          alineamiento: 'Legal Neutral',
+          elemento: 'Tierra (firmeza, estructura y legado)',
+          arquetipo: 'El Gobernante Sobrecargado',
+          infusion: 'Té negro ahumado con corteza de roble y notas relajantes DualiTÉ',
+          apoyoConflicto: 'Su esposa la Reina / El peso de las decisiones irrevocables',
+          frase: '«Un rey no elige entre lo bueno y lo malo, sino entre lo doloroso y lo irreparable».'
+        },
+        svgIcon: `<svg viewBox="0 0 64 64" class="w-16 h-16">
+          <circle cx="32" cy="32" r="29" fill="#FFFFFF" stroke="#3E412C" stroke-width="2.2"/>
+          <circle cx="32" cy="32" r="24" fill="#F6F7F2"/>
+          <path d="M16 40l4-16 12 9 12-9 4 16H16z" fill="#A65E2E" opacity="0.2" stroke="#3E412C" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="16" y1="45" x2="48" y2="45" stroke="#3E412C" stroke-width="2.3" stroke-linecap="round"/>
+          <circle cx="20" cy="21" r="2" fill="#2C8C32"/>
+          <circle cx="32" cy="18" r="2.5" fill="#A65E2E"/>
+          <circle cx="44" cy="21" r="2" fill="#2C8C32"/>
+        </svg>`
+      },
+
+      reina: {
+        id: 'reina',
+        name: 'Mamá · La Reina',
+        subtitle: 'La Matriarca Botánica de IsloTé',
+        shortDesc: 'Cálida, serena e intuitiva; el refugio emocional y sabio del reino.',
+        badgeColor: 'bg-leaf-soft text-leaf border-leaf/35',
+        accentHex: '#2C8C32',
+        headerBgClass: 'bg-gradient-to-br from-[#EBF5EC] via-[#FFFFFF] to-[#F8FAF6] border-leaf/45',
+        lightBgClass: 'bg-leaf-soft/75 border-leaf/25',
+        adjectives: ['Cálida', 'Sabia', 'Dedicada', 'Serena', 'Paciente', 'Intuitiva', 'Afectuosa', 'Armoniosa'],
+        summary: 'Si tu resultado es la Reina, tu verdadera fuerza está en la calma con la que sostienes el mundo a tu alrededor. Eres una persona cálida, serena y profundamente armoniosa, de esas cuya sola compañía baja las pulsaciones de una habitación. Sabes escuchar de verdad y entiendes que las cosas valiosas crecen con tiempo y cuidado.',
+        eresSi: {
+          comportamiento: 'Cuidas los pequeños rituales que hacen bonita la rutina: una casa acogedora, luz cálida, música suave de fondo, plantas bien cuidadas o un detalle pensado expresamente para alegrarle el día a alguien.',
+          gustos: 'Te recargan la naturaleza, los jardines, los aromas florales y botánicos, la cocina pausada o cualquier actividad que te conecte con los sentidos. Prefieres una sobremesa tranquila a cualquier fiesta ruidosa.',
+          crisis: 'Detestas las guerras de egos. Cuando hay tensión en tu entorno, actúas como mediadora natural, escuchas todas las versiones sin juzgar a la ligera y buscas soluciones que preserven el vínculo.',
+          relaciones: 'Eres el pegamento invisible que mantiene unida a la familia o al grupo de amigos. La gente acude a ti para desahogarse porque sabe que contigo encontrará ternura, discreción y un consejo sensato.',
+          vulnerable: 'Absorbes demasiado el ambiente que te rodea; cuando hay mal clima o conflictos sin resolver, te afecta hasta físicamente (esa sensación exacta de Niebla Pesada) y a veces cedes demasiado por evitar roces.',
+          compartes: 'Como la matriarca botánica que conocía el secreto curativo de cada flor de IsloTé, tienes el don de nutrir con paciencia. Tu combinación ideal de DualiTÉ son notas suaves de lavanda, tila y hierbas digestivas.'
+        },
+        stats: {
+          edadNacimiento: '52 años — 2 de mayo',
+          zodiaco: 'Tauro (vínculo profundo con la tierra, la botánica y la estabilidad)',
+          mbtiEneagrama: 'ISFJ (El Defensor) · Eneatipo 9w1',
+          alineamiento: 'Neutral Bueno',
+          elemento: 'Tierra viva (fertilidad, nutrición y refugio)',
+          arquetipo: 'La Matriarca Botánica',
+          infusion: 'Lavanda, tila y hojas de olivo (equilibrio, ternura y paz duradera)',
+          apoyoConflicto: 'El Rey y sus hijas / La impotencia de no llegar a tiempo con la cura',
+          frase: '«La tierra siempre guarda la respuesta; solo hay que saber escucharla con paciencia».'
+        },
+        svgIcon: `<svg viewBox="0 0 64 64" class="w-16 h-16">
+          <circle cx="32" cy="32" r="29" fill="#FFFFFF" stroke="#2C8C32" stroke-width="2.2"/>
+          <circle cx="32" cy="32" r="24" fill="#EBF5EC"/>
+          <path d="M32 46c-10-4-15-13-13-23 9 1 15 7 13 23z" fill="#2C8C32" opacity="0.24" stroke="#2C8C32" stroke-width="2"/>
+          <path d="M32 46c10-4 15-13 13-23-9 1-15 7-13 23z" fill="#2C8C32" opacity="0.24" stroke="#2C8C32" stroke-width="2"/>
+          <circle cx="32" cy="18" r="3" fill="#A65E2E"/>
+        </svg>`
+      },
+
+      gato: {
+        id: 'gato',
+        name: 'El Gato',
+        subtitle: 'Compañero Fiel y Explorador',
+        shortDesc: 'Ágil, independiente, observador y leal hasta el final en la Zona Misteriosa.',
+        badgeColor: 'bg-[#F4F5F0] text-olive border-olive/30',
+        accentHex: '#5D6147',
+        headerBgClass: 'bg-gradient-to-br from-[#F8FAF6] via-[#FFFFFF] to-[#EBF5EC] border-olive/35',
+        lightBgClass: 'bg-[#F8FAF6] border-olive/20',
+        adjectives: ['Leal', 'Ágil', 'Observador', 'Valiente', 'Elegante', 'Silencioso', 'Curioso', 'Protector'],
+        summary: 'Si te ha salido el Gato, eres espíritu libre con corazón de oro. Combinas una independencia elegante con una fidelidad a prueba de balas hacia tu círculo más íntimo. Detectas detalles que a todo el mundo se le escapan y tienes un instinto tan afinado que rara vez te equivocas al juzgar a una persona o situación.',
+        eresSi: {
+          comportamiento: 'Necesitas tus ratos a solas para recargar batería social; si te sientes atrapado en rutinas rígidas o ambientes controladores, buscas una salida por instinto. Te encanta ir a tu aire y descubrir rincones nuevos.',
+          gustos: 'Disfrutas de los paseos nocturnos o al atardecer, los lugares con vistas despejadas, las escapadas improvisadas, el confort bien elegido (una manta cálida o un rincón soleado) y los retos que despierten tu curiosidad.',
+          crisis: 'No entras en pánico ni haces drama. Evalúas la salida en silencio, confías en tu intuición, te mueves rápido y casi siempre acabas cayendo de pie, sorprendiendo a quienes no te veían venir.',
+          relaciones: 'Eres selectivo con tu cariño. No finges simpatía por compromiso y, si alguien traiciona tu confianza, marcas distancia sin montar espectáculos. Pero con tu pequeño grupo elegido, tu lealtad es absoluta.',
+          vulnerable: 'Tu autosuficiencia a veces te lleva a asumir demasiados riesgos en solitario sin pedir apoyo, y puedes dar la impresión de frialdad a quienes aún no te conocen lo suficiente.',
+          compartes: 'Igual que el compañero fiel que se adentró en la Zona Misteriosa para hallar la planta ancestral de cáñamo medicinal, eres explorador por naturaleza. Conectas con las infusiones botánicas más puras de DualiTÉ.'
+        },
+        stats: {
+          edadNacimiento: '11 años — 27 de noviembre',
+          zodiaco: 'Sagitario (espíritu explorador, instinto certero y valentía)',
+          mbtiEneagrama: 'ISTP (El Virtuoso) · Eneatipo 6w7',
+          alineamiento: 'Caótico Bueno',
+          elemento: 'Aire (rapidez, ligereza y alcance hacia lugares inaccesibles)',
+          arquetipo: 'El Compañero Fiel y Explorador',
+          infusion: 'Cáñamo ancestral rico en CBD (calma equilibrante tras la aventura)',
+          apoyoConflicto: 'La Bruja Buena / La rata de la Bruja Mala en su duelo del yin y el yang',
+          frase: '«No hace falta hacer ruido para llegar primero y salvar el día».'
+        },
+        svgIcon: `<svg viewBox="0 0 64 64" class="w-16 h-16">
+          <circle cx="32" cy="32" r="29" fill="#FFFFFF" stroke="#3E412C" stroke-width="2.2"/>
+          <circle cx="32" cy="32" r="24" fill="#F4F5F0"/>
+          <path d="M20 28l3-11 7 6h4l7-6 3 11c2 3 2 8 0 12-3 5-8 7-12 7s-9-2-12-7c-2-4-2-9 0-12z" fill="#3E412C" opacity="0.16" stroke="#3E412C" stroke-width="2.1" stroke-linejoin="round"/>
+          <circle cx="27" cy="32" r="2.2" fill="#2C8C32"/>
+          <circle cx="37" cy="32" r="2.2" fill="#2C8C32"/>
+          <path d="M30 37l2 2 2-2" stroke="#A65E2E" stroke-width="2" stroke-linecap="round"/>
+        </svg>`
+      },
+
+      rata: {
+        id: 'rata',
+        name: 'La Rata',
+        subtitle: 'La Emisaria Astuta de las Sombras',
+        shortDesc: 'Sigilosa, ingeniosa, superviviente nata y devota hasta el extremo de los suyos.',
+        badgeColor: 'bg-terracotta-soft text-terracotta border-terracotta/30',
+        accentHex: '#C77F4E',
+        headerBgClass: 'bg-gradient-to-br from-[#FDF5EF] via-[#FFFFFF] to-[#F6F4EF] border-terracotta/35',
+        lightBgClass: 'bg-terracotta-soft/60 border-terracotta/20',
+        adjectives: ['Astuta', 'Sigilosa', 'Tenaz', 'Oportunista', 'Rápida', 'Devota', 'Escurridiza', 'Implacable'],
+        summary: 'Si tu resultado es la Rata, enhorabuena: tienes el instinto de supervivencia más fino de todo IsloTé. Eres una persona tremendamente astuta, rápida y tenaz, de esas que siempre encuentran una rendija cuando los demás solo ven un muro cerrado. Quien te conoce de verdad sabe que escondes una devoción incondicional hacia tu persona favorita.',
+        eresSi: {
+          comportamiento: 'Te enteras de todo casi sin preguntarlo. Tienes una habilidad natural para resolver imprevistos sobre la marcha, encontrar atajos ingeniosos y adaptarte a entornos cambiantes donde otros se rendirían.',
+          gustos: 'Te encantan los lugares escondidos que poca gente conoce, los acertijos, los juegos de estrategia, las historias llenas de giros, observar a la gente desde una mesa discreta y tener tu propio refugio seguro.',
+          crisis: 'No te quedas quieto esperando instrucciones. Te escabulles del ruido, recopilas la información clave, analizas quién mueve los hilos y actúas en el segundo exacto con precisión impecable.',
+          relaciones: 'Eres el estratega discreto y el consejero más realista del grupo. No montas escenas si alguien te falla, pero tomas nota. En cambio, con quien se gana tu confianza muestras un humor cómplice y una fidelidad absoluta.',
+          vulnerable: 'Vivir siempre en modo alerta, anticipando trampas y defendiendo tu terreno, termina desgastando tu energía y tus defensas —como el Aliento Helado—.',
+          compartes: 'Tal como la inseparable emisaria de la Bruja Mala que recorre los pasadizos de IsloTé y compite cara a cara con el gato en la Zona Misteriosa, tu superpoder es el ingenio bajo presión. Necesitas una infusión cálida frente al Aliento Helado.'
+        },
+        stats: {
+          edadNacimiento: '11 años (longevidad alterada por la alquimia) — 8 de noviembre',
+          zodiaco: 'Escorpio (sigilo, resistencia extrema y lealtad feroz)',
+          mbtiEneagrama: 'ENTP (El Innovador táctico) · Eneatipo 8w7',
+          alineamiento: 'Caótico Malvado (devota de su ama)',
+          elemento: 'Sombra / Tierra subterránea (pasadizos y grietas ocultas)',
+          arquetipo: 'La Espía Emisaria',
+          infusion: 'Raíz de mandrágora simbólica y especias cálidas DualiTÉ contra el Aliento Helado',
+          apoyoConflicto: 'La Bruja Mala / El gato de la Bruja Buena en la Zona Misteriosa',
+          frase: '«Nadie mira hacia las sombras hasta que ya es demasiado tarde».'
+        },
+        svgIcon: `<svg viewBox="0 0 64 64" class="w-16 h-16">
+          <circle cx="32" cy="32" r="29" fill="#FFFFFF" stroke="#A65E2E" stroke-width="2.2"/>
+          <circle cx="32" cy="32" r="24" fill="#FDF5EF"/>
+          <circle cx="22" cy="23" r="5.5" fill="#A65E2E" opacity="0.2" stroke="#3E412C" stroke-width="2"/>
+          <circle cx="42" cy="23" r="5.5" fill="#A65E2E" opacity="0.2" stroke="#3E412C" stroke-width="2"/>
+          <path d="M22 28c0-4 4-7 10-7s10 3 10 7l-6 15c-1.5 3-6.5 3-8 0l-6-15z" fill="#3E412C" opacity="0.16" stroke="#3E412C" stroke-width="2.1"/>
+          <circle cx="32" cy="44" r="2.3" fill="#A65E2E"/>
+        </svg>`
+      },
+
+      dualite: {
+        id: 'dualite',
+        name: 'Efecto DualiTÉ',
+        subtitle: 'Resultado Secreto · El Equilibrio de IsloTé',
+        shortDesc: 'Has desbloqueado el empate perfecto entre luz y sombra: la unión de DualiTÉ.',
+        badgeColor: 'bg-leaf-soft text-olive border-terracotta/40',
+        accentHex: '#2C8C32',
+        headerBgClass: 'bg-gradient-to-r from-[#EBF5EC] via-[#FFFFFF] to-[#FDF5EF] border-terracotta/50',
+        lightBgClass: 'bg-gradient-to-r from-leaf-soft/70 via-white to-terracotta-soft/70 border-terracotta/30',
+        adjectives: ['Dual', 'Magnético', 'Complejo', 'Adaptable', 'Intuitivo', 'Profundo', 'Impredecible', 'Equilibrado'],
+        summary: '¡Has desbloqueado el resultado oculto de IsloTé! Al empatar exactamente entre luz y sombra, perteneces a un perfil tan poco común como fascinante. Eres una persona profundamente dual y compleja que no cabe en una sola etiqueta porque ha aprendido a integrar sus dos caras: la sensibilidad botánica que cuida y la astucia alquímica que protege.',
+        eresSi: {
+          comportamiento: 'Puedes pasar de ser la persona más dulce, atenta y conciliadora a sacar un carácter afilado y estratégico si notas que alguien intenta aprovecharse de tu buena fe. Cambias de registro según lo que pida el momento.',
+          gustos: 'Te atraen los contrastes: disfrutas tanto de una mañana tranquila rodeado de plantas y una infusión suave como de una conversación intensa a medianoche, las historias con antihéroes complejos y los sabores que mezclan dulce y especiado.',
+          crisis: 'Combinas la empatía con la astucia. Entiendes perfectamente cómo se sienten los demás, pero también ves venir las segundas intenciones a kilómetros, resolviendo conflictos con cabeza fría, ingenio y mano izquierda a la vez.',
+          relaciones: 'Eres la persona más difícil de encasillar y, precisamente por eso, la más interesante. Sabes escuchar y cuidar sin juzgar, pero también sabes poner límites firmes cuando toca defender lo tuyo.',
+          vulnerable: 'Tu propia dualidad puede agotarte mentalmente. A veces sientes que tiran de ti dos fuerzas opuestas —las ganas de cuidar del mundo y el impulso de desaparecer en tu propio refugio—.',
+          compartes: 'Representas la esencia misma que da nombre a DualiTÉ y al trabajo de Naturae Alquimia: la certeza de que la luz y la sombra no son enemigas, sino dos mitades necesarias. Como la planta ancestral de la Zona Misteriosa, devuelves el equilibrio.'
+        },
+        stats: {
+          edadNacimiento: 'Atemporal — 21 de marzo o 23 de septiembre (Equinoccios)',
+          zodiaco: 'Libra con ascendente en Géminis o Escorpio (la balanza y la dualidad)',
+          mbtiEneagrama: 'INFJ / ENTP en armonía · Eneatipo 9w8 o 4w3',
+          alineamiento: 'Auténtico Neutral (restaura la armonía según cada momento)',
+          elemento: 'Éter Botánico (la unión del agua que sana con el fuego que transforma)',
+          arquetipo: 'El Alquimista del Yin y el Yang',
+          infusion: 'Planta ancestral de la Zona Misteriosa (cáñamo puro CBD) y hierbas de DualiTÉ',
+          apoyoConflicto: 'Tu propia intuición / La tensión entre entregarte y blindar tu espacio',
+          frase: '«No existe luz sin sombra ni cura sin veneno; el verdadero poder está en dominar el equilibrio entre ambos».'
+        },
+        svgIcon: `<svg viewBox="0 0 64 64" class="w-16 h-16">
+          <circle cx="32" cy="32" r="29" fill="#FFFFFF" stroke="#A65E2E" stroke-width="2.4"/>
+          <path d="M32 6a26 26 0 0 1 0 52 13 13 0 0 1 0-26 13 13 0 0 0 0-26z" fill="#A65E2E" opacity="0.88"/>
+          <path d="M32 6a26 26 0 0 0 0 52 13 13 0 0 0 0-26 13 13 0 0 1 0-26z" fill="#2C8C32" opacity="0.22"/>
+          <circle cx="32" cy="19" r="4" fill="#2C8C32"/>
+          <circle cx="32" cy="45" r="4" fill="#FFFFFF"/>
+        </svg>`
+      }
+    };
+
+    /* ==========================================================================
+       4. LAS 10 PREGUNTAS EXACTAS CON SUS 6 OPCIONES Y MAPEO OFICIAL
+       ========================================================================== */
+    const QUESTIONS = [
+      {
+        q: 'Tienes una mañana completamente libre en IsloTé. ¿Qué plan eliges?',
+        options: [
+          { letter: 'A', char: 'reina', text: 'Cuidar las plantas del invernadero y secar flores con calma.' },
+          { letter: 'B', char: 'gato', text: 'Perderte por un sendero nuevo que nadie ha explorado todavía.' },
+          { letter: 'C', char: 'mala', text: 'Quedarte a solas ideando un proyecto ambicioso sin que nadie te moleste.' },
+          { letter: 'D', char: 'rey', text: 'Organizar tu agenda, repasar pendientes y estudiar algo útil.' },
+          { letter: 'E', char: 'rata', text: 'Observar el movimiento de la ciudad desde un rincón discreto para enterarte de todo.' },
+          { letter: 'F', char: 'buena', text: 'Preparar una tetera recién hecha y charlar tranquilamente con alguien a quien quieres.' }
+        ]
+      },
+      {
+        q: 'Surge una crisis inesperada en tu entorno. ¿Cuál es tu primera reacción?',
+        options: [
+          { letter: 'A', char: 'rey', text: 'Mantengo la cabeza fría y tomo la decisión más práctica, aunque sea dura.' },
+          { letter: 'B', char: 'buena', text: 'Busco cómo aliviar el malestar de todos sin rendirme hasta hallar una solución real.' },
+          { letter: 'C', char: 'rata', text: 'Me escabullo del caos, recopilo información clave y actúo cuando nadie mira.' },
+          { letter: 'D', char: 'mala', text: 'Analizo cómo sacar ventaja de la situación y asegurarme de no salir perjudicado.' },
+          { letter: 'E', char: 'reina', text: 'Intento mediar, calmar los ánimos y sostener emocionalmente al grupo.' },
+          { letter: 'F', char: 'gato', text: 'Me adelanto al terreno para explorar salidas y avisar antes de que empeore.' }
+        ]
+      },
+      {
+        q: 'De las dolencias que acechan IsloTé, ¿cuál crees que te cuesta más mantener a raya?',
+        options: [
+          { letter: 'A', char: 'mala', text: 'El Mal del Insomnio: tu mente nunca deja de maquinar por la noche.' },
+          { letter: 'B', char: 'rey', text: 'El Nudo de Hierro: cargas con demasiada responsabilidad sobre los hombros.' },
+          { letter: 'C', char: 'buena', text: 'El agotamiento por cuidar siempre de los demás antes que de ti.' },
+          { letter: 'D', char: 'gato', text: 'La inquietud de sentirte encerrado en la rutina sin espacio para moverte.' },
+          { letter: 'E', char: 'reina', text: 'La Niebla Pesada: cuando el ambiente está tenso, te afecta hasta al estómago.' },
+          { letter: 'F', char: 'rata', text: 'El Aliento Helado: vivir siempre en alerta termina pasando factura a tus defensas.' }
+        ]
+      },
+      {
+        q: 'Si pudieras elegir tu rincón favorito del mapa, sería...',
+        options: [
+          { letter: 'A', char: 'gato', text: 'La frontera de la Zona Misteriosa, llena de secretos por descubrir.' },
+          { letter: 'B', char: 'rata', text: 'Los pasadizos ocultos y callejones donde solo entra quien sabe moverse.' },
+          { letter: 'C', char: 'reina', text: 'Un jardín soleado repleto de lavanda, tila y sombra tranquila.' },
+          { letter: 'D', char: 'buena', text: 'Un laboratorio luminoso con frascos, cuadernos botánicos y aroma a infusión.' },
+          { letter: 'E', char: 'rey', text: 'Una biblioteca silenciosa con mapas antiguos y libros de ciencia exacta.' },
+          { letter: 'F', char: 'mala', text: 'Una torre apartada con vistas a todo el reino, lejos del ruido ajeno.' }
+        ]
+      },
+      {
+        q: 'Alguien cercano te decepciona profundamente. ¿Cómo lo gestionas?',
+        options: [
+          { letter: 'A', char: 'rata', text: 'No armo un escándalo, pero tomo nota y me aseguro de devolver el golpe si hace falta.' },
+          { letter: 'B', char: 'mala', text: 'Levanto una coraza impenetrable: perdono poco y olvido menos.' },
+          { letter: 'C', char: 'gato', text: 'Tomo distancia de inmediato; mi confianza se gana lento y se pierde rápido.' },
+          { letter: 'D', char: 'reina', text: 'Me duele en silencio, pero intento comprender sus motivos antes de juzgar.' },
+          { letter: 'E', char: 'buena', text: 'Aunque me rompa por dentro, sigo guardando la esperanza de que pueda cambiar.' },
+          { letter: 'F', char: 'rey', text: 'Pongo límites claros y firmes para proteger al resto y evitar que se repita.' }
+        ]
+      },
+      {
+        q: 'Encuentras seis objetos sobre una mesa de madera. Solo puedes quedarte con uno:',
+        options: [
+          { letter: 'A', char: 'buena', text: 'Un mortero de cerámica lleno de hierbas frescas recién cortadas.' },
+          { letter: 'B', char: 'reina', text: 'Un herbario ilustrado a mano que ha pasado de generación en generación.' },
+          { letter: 'C', char: 'rey', text: 'Una balanza de precisión de latón antiguo.' },
+          { letter: 'D', char: 'rata', text: 'Una llave maestra oxidada que abre puertas olvidadas.' },
+          { letter: 'E', char: 'mala', text: 'Un frasco de cristal morado con un brebaje de fórmula secreta.' },
+          { letter: 'F', char: 'gato', text: 'Una brújula silenciosa que siempre señala el camino oculto.' }
+        ]
+      },
+      {
+        q: 'En tu grupo de amigos o de trabajo, ¿qué papel sueles asumir de forma natural?',
+        options: [
+          { letter: 'A', char: 'reina', text: 'El pegamento emocional que escucha a todos y mantiene la armonía.' },
+          { letter: 'B', char: 'buena', text: 'Quien cuida los detalles, trae remedios para todo y no deja a nadie atrás.' },
+          { letter: 'C', char: 'mala', text: 'La mente brillante e inconformista que cuestiona las reglas establecidas.' },
+          { letter: 'D', char: 'gato', text: 'El espíritu independiente que aparece justo cuando más se le necesita.' },
+          { letter: 'E', char: 'rey', text: 'Quien pone orden, organiza el plan y asume el liderazgo en los momentos clave.' },
+          { letter: 'F', char: 'rata', text: 'El estratega silencioso que siempre tiene un plan B bajo la manga.' }
+        ]
+      },
+      {
+        q: 'Termina un día agotador. ¿Qué ritual te devuelve el equilibrio?',
+        options: [
+          { letter: 'A', char: 'gato', text: 'Dar un paseo nocturno en silencio para despejar la cabeza.' },
+          { letter: 'B', char: 'rey', text: 'Dejar todo recogido y planificado para dormir con la conciencia tranquila.' },
+          { letter: 'C', char: 'reina', text: 'Regar tus plantas, poner música suave y disfrutar de una taza caliente.' },
+          { letter: 'D', char: 'mala', text: 'Desconectar del mundo entero y sumergirte en tus pensamientos sin dar explicaciones.' },
+          { letter: 'E', char: 'rata', text: 'Refugiarte en tu rincón seguro con la única persona en la que confías de verdad.' },
+          { letter: 'F', char: 'buena', text: 'Preparar una infusión reconfortante y compartirla con alguien especial.' }
+        ]
+      },
+      {
+        q: 'Te encargan encontrar la planta ancestral en la Zona Misteriosa. ¿Cuál es tu estrategia?',
+        options: [
+          { letter: 'A', char: 'rata', text: 'Seguir de cerca a quien mejor conozca el terreno y adelantarme en el último segundo.' },
+          { letter: 'B', char: 'gato', text: 'Confiar en mi instinto, moverme con agilidad y entrar por donde nadie se atreve.' },
+          { letter: 'C', char: 'buena', text: 'Estudiar primero cada pista botánica para recolectarla sin dañar su esencia.' },
+          { letter: 'D', char: 'rey', text: 'Trazar un mapa riguroso, evaluar riesgos y preparar el equipo exacto antes de salir.' },
+          { letter: 'E', char: 'mala', text: 'Diseñar un plan ingenioso para hacerme con ella antes que nadie y controlar su poder.' },
+          { letter: 'F', char: 'reina', text: 'Observar con paciencia las señales del entorno: la naturaleza siempre guía a quien sabe mirar.' }
+        ]
+      },
+      {
+        q: 'Si tuvieras que definir tu mayor superpoder en una frase, sería...',
+        options: [
+          { letter: 'A', char: 'rey', text: 'La disciplina y el sentido del deber incluso bajo presión.' },
+          { letter: 'B', char: 'rata', text: 'La astucia y la capacidad de sobrevivir en cualquier entorno.' },
+          { letter: 'C', char: 'reina', text: 'La serenidad y la empatía para crear paz a mi alrededor.' },
+          { letter: 'D', char: 'buena', text: 'La resiliencia para transformar el dolor en algo que ayude a los demás.' },
+          { letter: 'E', char: 'gato', text: 'La lealtad inquebrantable combinada con un instinto certero.' },
+          { letter: 'F', char: 'mala', text: 'El ingenio afilado y la determinación para no depender de nadie.' }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       5. ESTADO DE NAVEGACIÓN Y LÓGICA DE PUNTUACIÓN
+       ========================================================================== */
+    let currentStep = 0; // 0 = Portada, 1..10 = Preguntas, 11 = Resultado
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let activeResultTab = 'perfil';
+
+    const stage = document.getElementById('slide-stage');
+
+    function goHome() {
+      playChime('select');
+      currentStep = 0;
+      renderSlide();
+    }
+
+    function startQuiz() {
+      playChime('start');
+      currentStep = 1;
+      renderSlide();
+    }
+
+    function restartQuiz() {
+      playChime('select');
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      currentStep = 0;
+      activeResultTab = 'perfil';
+      renderSlide();
+    }
+
+    function prevQuestion() {
+      if (currentStep > 1) {
+        playChime('select');
+        currentStep--;
+        renderSlide();
+      } else if (currentStep === 1) {
+        playChime('select');
+        currentStep = 0;
+        renderSlide();
+      }
+    }
+
+    function selectAnswer(charId) {
+      userAnswers[currentStep - 1] = charId;
+
+      if (currentStep < QUESTIONS.length) {
+        playChime('select');
+        renderSlide(true);
+        setTimeout(() => {
+          currentStep++;
+          renderSlide();
+        }, 230);
+      } else {
+        playChime('reveal');
+        currentStep = 11;
+        activeResultTab = 'perfil';
+        renderSlide();
+      }
+    }
+
+    function calculateResults() {
+      const scores = { buena: 0, mala: 0, rey: 0, reina: 0, gato: 0, rata: 0 };
+      userAnswers.forEach(charId => {
+        if (charId && scores.hasOwnProperty(charId)) {
+          scores[charId]++;
+        }
+      });
+
+      const maxScore = Math.max(...Object.values(scores));
+      const topCharacters = Object.keys(scores).filter(k => scores[k] === maxScore);
+
+      let winnerId = topCharacters[0];
+      let isSecretDualite = false;
+
+      // Regla especial "Efecto DualiTé": empate exacto entre opuestos (Brujas o Mascotas)
+      if (topCharacters.length === 2) {
+        const hasBrujas = topCharacters.includes('buena') && topCharacters.includes('mala');
+        const hasMascotas = topCharacters.includes('gato') && topCharacters.includes('rata');
+        if (hasBrujas || hasMascotas) {
+          isSecretDualite = true;
+          winnerId = 'dualite';
+        }
+      }
+
+      // En cualquier otro empate, la respuesta elegida en la pregunta 10 vale doble
+      if (!isSecretDualite && topCharacters.length > 1) {
+        const q10Choice = userAnswers[9];
+        if (topCharacters.includes(q10Choice)) {
+          winnerId = q10Choice;
+        }
+      }
+
+      return {
+        winner: CHARACTERS[winnerId],
+        scores,
+        isSecretDualite
+      };
+    }
+
+    /* ==========================================================================
+       6. RENDERIZADO DE DIAPOSITIVAS (PORTADA, PREGUNTAS, RESULTADO)
+       ========================================================================== */
+    function renderSlide(highlightOnly = false) {
+      if (currentStep === 0) {
+        renderCover();
+      } else if (currentStep >= 1 && currentStep <= 10) {
+        renderQuestion(currentStep - 1, highlightOnly);
+      } else {
+        renderResult();
+      }
+    }
+
+    /* --- PANTALLA 1: PORTADA ESTILO GENIALLY CON LOGO OFICIAL DUALITÉ --- */
+    function renderCover() {
+      stage.innerHTML = `
+        <div class="slide-enter flex flex-col items-center text-center my-auto py-2 sm:py-4">
+          <!-- Etiqueta botánica superior -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-leaf-soft border border-leaf/25 text-leaf text-xs font-semibold tracking-wider uppercase mb-4">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2C7.5 2 4 5.5 4 10c0 5.5 8 12 8 12s8-6.5 8-12c0-4.5-3.5-8-8-8z"/>
+              <path d="M12 6v10" stroke-linecap="round"/>
+            </svg>
+            <span>Test de Personalidad · El Universo de IsloTé &amp; Naturae Alquimia</span>
+          </div>
+
+          <!-- Logotipo vectorial oficial de DualiTÉ -->
+          <div class="my-1 sm:my-2">
+            ${getFullDualiteLogoSVG("w-72 sm:w-80 md:w-[360px] h-auto mx-auto")}
+          </div>
+
+          <!-- Línea divisoria botánica -->
+          <div class="flex items-center justify-center gap-3 w-full max-w-xs my-3">
+            <span class="h-px flex-1 bg-gradient-to-r from-transparent to-leaf/40"></span>
+            <span class="text-terracotta text-xs">✦</span>
+            <span class="h-px flex-1 bg-gradient-to-l from-transparent to-terracotta/40"></span>
+          </div>
+
+          <h1 class="font-serif font-bold text-2xl sm:text-3xl text-olive mb-3">
+            El Equilibrio de IsloTé
+          </h1>
+
+          <p class="max-w-2xl text-olive-muted text-sm sm:text-base leading-relaxed mb-7 px-2">
+            En el corazón de <strong>IsloTé</strong>, la ciencia natural de <em>Naturae Alquimia</em> y la sabiduría botánica mantienen el delicado equilibrio entre la luz y la sombra. Responde a <strong>10 preguntas</strong> para descubrir qué personaje de <strong>DualiTÉ</strong> refleja tu esencia y qué infusión ancestral está hecha para ti.
+          </p>
+
+          <!-- Botones de acción principales -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
+            <button
+              onclick="startQuiz()"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-terracotta to-terracotta-light hover:from-[#935125] hover:to-terracotta text-white font-bold text-base shadow-lg shadow-terracotta/20 hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5 cursor-pointer">
+              <span>Descubrir mi personaje</span>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+
+            <button
+              onclick="openCharacterModal()"
+              class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-leaf-soft/85 hover:bg-leaf-soft text-olive font-semibold text-sm sm:text-base border border-leaf/30 transition-all flex items-center justify-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 text-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+              <span>Explorar los 6 personajes</span>
+            </button>
+          </div>
+
+          <p class="mt-6 text-xs text-olive-muted/80 italic">
+            Incluye 6 perfiles botánicos ilustrados y 1 carta secreta oculta para quienes encarnan el equilibrio exacto.
+          </p>
+        </div>
+      `;
+    }
+
+    /* --- PANTALLA 2: TEST INTERACTIVO DE 10 PREGUNTAS --- */
+    function renderQuestion(qIndex, highlightOnly = false) {
+      const qData = QUESTIONS[qIndex];
+      const selectedChar = userAnswers[qIndex];
+      const progressPercent = ((qIndex + 1) / QUESTIONS.length) * 100;
+
+      const optionsHtml = qData.options.map(opt => {
+        const isSelected = selectedChar === opt.char;
+        const cardStyle = isSelected
+          ? 'bg-terracotta text-white border-terracotta ring-2 ring-terracotta/30 shadow-md scale-[1.01]'
+          : 'bg-canvas-pure hover:bg-terracotta-soft/60 text-olive border-leaf/25 hover:border-terracotta/50 hover:shadow-sm';
+
+        const badgeStyle = isSelected
+          ? 'bg-white text-terracotta font-extrabold'
+          : 'bg-leaf-soft border border-leaf/25 text-leaf font-bold group-hover:bg-terracotta group-hover:text-white group-hover:border-terracotta';
+
+        return `
+          <button
+            onclick="selectAnswer('${opt.char}')"
+            class="group text-left p-4 rounded-2xl border transition-all duration-200 flex items-start gap-3.5 cursor-pointer ${cardStyle}">
+            <span class="w-8 h-8 rounded-xl shrink-0 flex items-center justify-center text-sm transition-colors ${badgeStyle}">
+              ${opt.letter}
+            </span>
+            <span class="text-sm sm:text-[15px] leading-snug pt-1 font-medium">
+              ${opt.text}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      stage.innerHTML = `
+        <div class="${highlightOnly ? '' : 'slide-enter'} flex flex-col h-full justify-between">
+          <div>
+            <!-- Cabecera de navegación y progreso -->
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <button
+                onclick="prevQuestion()"
+                class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-olive hover:text-terracotta px-3.5 py-1.5 rounded-xl bg-canvas-ivory hover:bg-terracotta-soft border border-olive/15 transition cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                <span>${qIndex === 0 ? 'Portada' : 'Anterior'}</span>
+              </button>
+
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-leaf bg-leaf-soft px-3.5 py-1.5 rounded-full border border-leaf/25">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 2C7.5 2 4 5.5 4 10c0 5.5 8 12 8 12s8-6.5 8-12c0-4.5-3.5-8-8-8z"/>
+                  <path d="M12 6v10" stroke-linecap="round"/>
+                </svg>
+                <span>Pregunta ${qIndex + 1} de ${QUESTIONS.length}</span>
+              </div>
+            </div>
+
+            <!-- Barra de progreso botánica con hoja móvil -->
+            <div class="relative w-full h-3 bg-leaf-soft rounded-full mb-6 border border-leaf/20 flex items-center">
+              <div
+                class="h-full bg-gradient-to-r from-leaf-mid to-leaf rounded-full transition-all duration-500"
+                style="width: ${progressPercent}%">
+              </div>
+              <div
+                class="absolute -translate-x-1/2 w-6 h-6 rounded-full bg-canvas-pure border-2 border-leaf shadow-sm flex items-center justify-center transition-all duration-500"
+                style="left: ${progressPercent}%">
+                <svg class="w-3.5 h-3.5 text-leaf" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Enunciado de la pregunta -->
+            <h2 class="font-serif font-bold text-2xl sm:text-[28px] text-olive leading-snug mb-6">
+              ${qData.q}
+            </h2>
+          </div>
+
+          <!-- Cuadrícula de 6 opciones -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-3.5 my-auto">
+            ${optionsHtml}
+          </div>
+
+          <!-- Pie informativo -->
+          <div class="mt-6 pt-3 border-t border-leaf/15 flex items-center justify-between text-xs text-olive-muted">
+            <span>Selecciona la opción con la que más te identifiques</span>
+            <span class="font-semibold text-leaf">${Math.round(progressPercent)}% completado</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- PANTALLA 3: FICHA DE RESULTADO ESTILO HERBOLARIO DUALITÉ --- */
+    function setResultTab(tabName) {
+      playChime('select');
+      activeResultTab = tabName;
+      renderResult(true);
+    }
+
+    function renderResult(tabSwitchOnly = false) {
+      const { winner, scores, isSecretDualite } = calculateResults();
+      const totalAnswers = QUESTIONS.length;
+
+      const adjectivesHtml = winner.adjectives.map(adj => `
+        <span class="px-3 py-1 rounded-full text-xs font-semibold border ${winner.badgeColor}">
+          ${adj}
+        </span>
+      `).join('');
+
+      let tabContentHtml = '';
+
+      if (activeResultTab === 'perfil') {
+        tabContentHtml = `
+          <div class="space-y-4 slide-enter">
+            <p class="text-olive text-sm sm:text-base leading-relaxed bg-canvas-ivory p-4 rounded-2xl border border-leaf/20">
+              ${winner.summary}
+            </p>
+
+            <h4 class="font-serif font-bold text-xl text-olive flex items-center gap-2 pt-1">
+              <span class="text-terracotta">✦</span>
+              <span>${isSecretDualite ? 'Encarnas el Efecto DualiTÉ si...' : `Eres ${winner.name} si...`}</span>
+            </h4>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div class="p-4 rounded-2xl bg-canvas-pure border border-leaf/20 shadow-2xs">
+                <div class="text-xs font-bold uppercase tracking-wider text-leaf mb-1">En tu comportamiento diario</div>
+                <p class="text-sm text-olive-muted leading-relaxed">${winner.eresSi.comportamiento}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-canvas-pure border border-terracotta/20 shadow-2xs">
+                <div class="text-xs font-bold uppercase tracking-wider text-terracotta mb-1">En tus gustos y pequeños placeres</div>
+                <p class="text-sm text-olive-muted leading-relaxed">${winner.eresSi.gustos}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-canvas-pure border border-leaf/20 shadow-2xs">
+                <div class="text-xs font-bold uppercase tracking-wider text-olive mb-1">En tu forma de afrontar crisis</div>
+                <p class="text-sm text-olive-muted leading-relaxed">${winner.eresSi.crisis}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-canvas-pure border border-terracotta/20 shadow-2xs">
+                <div class="text-xs font-bold uppercase tracking-wider text-terracotta mb-1">En tus relaciones y tu grupo</div>
+                <p class="text-sm text-olive-muted leading-relaxed">${winner.eresSi.relaciones}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div class="p-4 rounded-2xl bg-terracotta-soft/75 border border-terracotta/25">
+                <div class="text-xs font-bold uppercase tracking-wider text-terracotta mb-1">Tu punto vulnerable</div>
+                <p class="text-sm text-olive leading-relaxed">${winner.eresSi.vulnerable}</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-leaf-soft/75 border border-leaf/25">
+                <div class="text-xs font-bold uppercase tracking-wider text-leaf mb-1">Lo que compartes con su esencia</div>
+                <p class="text-sm text-olive leading-relaxed">${winner.eresSi.compartes}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (activeResultTab === 'ficha') {
+        const s = winner.stats;
+        tabContentHtml = `
+          <div class="space-y-4 slide-enter">
+            <blockquote class="p-4 sm:p-5 rounded-2xl bg-terracotta-soft border border-terracotta/30 text-center">
+              <p class="font-serif italic font-semibold text-lg sm:text-xl text-terracotta leading-relaxed">${s.frase}</p>
+            </blockquote>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-canvas-pure border border-leaf/20">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-olive-muted block">Edad y Nacimiento</span>
+                <span class="text-sm font-semibold text-olive">${s.edadNacimiento}</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-canvas-pure border border-leaf/20">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-olive-muted block">Signo del Zodiaco</span>
+                <span class="text-sm font-semibold text-olive">${s.zodiaco}</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-canvas-pure border border-leaf/20">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-olive-muted block">Personalidad MBTI y Eneagrama</span>
+                <span class="text-sm font-semibold text-olive">${s.mbtiEneagrama}</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-canvas-pure border border-leaf/20">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-olive-muted block">Alineamiento Moral</span>
+                <span class="text-sm font-semibold text-olive">${s.alineamiento}</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-canvas-pure border border-leaf/20">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-olive-muted block">Elemento</span>
+                <span class="text-sm font-semibold text-olive">${s.elemento}</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-canvas-pure border border-leaf/20">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-olive-muted block">Arquetipo</span>
+                <span class="text-sm font-semibold text-olive">${s.arquetipo}</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-leaf-soft/80 border border-leaf/30 sm:col-span-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-leaf block">Infusión o Planta DualiTÉ que te representa</span>
+                <span class="text-sm font-semibold text-olive">${s.infusion}</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-canvas-pure border border-terracotta/25 sm:col-span-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta block">Mayor Apoyo / Mayor Conflicto</span>
+                <span class="text-sm font-semibold text-olive">${s.apoyoConflicto}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const sortedChars = ['buena', 'mala', 'rey', 'reina', 'gato', 'rata']
+          .map(id => ({
+            char: CHARACTERS[id],
+            score: scores[id],
+            pct: Math.round((scores[id] / totalAnswers) * 100)
+          }))
+          .sort((a, b) => b.score - a.score);
+
+        const barsHtml = sortedChars.map(item => `
+          <div class="p-3.5 rounded-2xl bg-canvas-pure border border-leaf/20">
+            <div class="flex items-center justify-between text-sm font-semibold mb-1.5">
+              <span class="text-olive">${item.char.name} <span class="text-xs font-normal text-olive-muted">(${item.char.subtitle})</span></span>
+              <span class="font-bold text-leaf">${item.pct}% <span class="text-xs font-normal text-olive-muted">(${item.score}/10)</span></span>
+            </div>
+            <div class="w-full h-2.5 bg-canvas-ivory rounded-full overflow-hidden border border-olive/10">
+              <div class="h-full rounded-full transition-all duration-700" style="width: ${item.pct}%; background-color: ${item.char.accentHex};"></div>
+            </div>
+          </div>
+        `).join('');
+
+        tabContentHtml = `
+          <div class="space-y-3.5 slide-enter">
+            <div class="p-4 rounded-2xl bg-leaf-soft/75 border border-leaf/25 text-sm text-olive">
+              <strong>Mapa de afinidad DualiTÉ:</strong> Así se distribuyen los rasgos de los seis habitantes de IsloTé en tu personalidad según tus respuestas.
+            </div>
+            <div class="space-y-2.5">
+              ${barsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="${tabSwitchOnly ? '' : 'slide-enter'} flex flex-col gap-5">
+          <!-- Tarjeta cabecera limpia y luminosa del personaje -->
+          <div class="rounded-3xl p-5 sm:p-6 border-2 ${winner.headerBgClass} shadow-sm ${isSecretDualite ? 'secret-card-glow' : ''}">
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-5 text-center sm:text-left">
+              <div class="shrink-0">
+                ${winner.svgIcon}
+              </div>
+              <div class="flex-1">
+                <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-canvas-pure border border-terracotta/30 text-terracotta text-[11px] font-bold uppercase tracking-widest mb-1.5">
+                  ${isSecretDualite ? '✦ Carta Secreta Desbloqueada ✦' : 'Tu Perfil en IsloTé'}
+                </div>
+                <h2 class="font-serif font-bold text-3xl sm:text-4xl text-olive tracking-tight">
+                  ${winner.name}
+                </h2>
+                <p class="text-leaf font-serif text-base sm:text-lg font-bold mb-3">
+                  ${winner.subtitle}
+                </p>
+                <div class="flex flex-wrap justify-center sm:justify-start gap-1.5">
+                  ${adjectivesHtml}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pestañas interactivas -->
+          <div class="flex flex-wrap gap-2 bg-canvas-ivory p-1.5 rounded-2xl border border-leaf/20">
+            <button
+              onclick="setResultTab('perfil')"
+              class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${activeResultTab === 'perfil' ? 'bg-terracotta text-white shadow-xs' : 'text-olive hover:bg-canvas-pure'}">
+              Eres ${isSecretDualite ? 'DualiTÉ' : winner.name} si...
+            </button>
+            <button
+              onclick="setResultTab('ficha')"
+              class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${activeResultTab === 'ficha' ? 'bg-terracotta text-white shadow-xs' : 'text-olive hover:bg-canvas-pure'}">
+              Zodiaco, MBTI e Infusión
+            </button>
+            <button
+              onclick="setResultTab('afinidad')"
+              class="flex-1 min-w-[130px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${activeResultTab === 'afinidad' ? 'bg-terracotta text-white shadow-xs' : 'text-olive hover:bg-canvas-pure'}">
+              Afinidad (%)
+            </button>
+          </div>
+
+          <!-- Contenido dinámico -->
+          <div>
+            ${tabContentHtml}
+          </div>
+
+          <!-- Botones finales -->
+          <div class="pt-4 border-t border-leaf/15 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <button
+              onclick="copyResultText('${winner.id}')"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-terracotta hover:bg-[#935125] text-white font-bold text-sm shadow-md shadow-terracotta/15 flex items-center justify-center gap-2 transition cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copiar mi resultado para compartir</span>
+            </button>
+
+            <div class="flex items-center gap-2.5 w-full sm:w-auto">
+              <button
+                onclick="openCharacterModal()"
+                class="flex-1 sm:flex-initial px-4 py-3.5 rounded-2xl bg-leaf-soft hover:bg-leaf/15 text-olive font-semibold text-sm border border-leaf/25 flex items-center justify-center gap-1.5 transition cursor-pointer">
+                <span>Ver todos</span>
+              </button>
+
+              <button
+                onclick="restartQuiz()"
+                class="flex-1 sm:flex-initial px-5 py-3.5 rounded-2xl bg-canvas-pure hover:bg-canvas-ivory text-olive font-semibold text-sm border border-olive/20 flex items-center justify-center gap-2 transition cursor-pointer">
+                <svg class="w-4 h-4 text-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="1 4 1 10 7 10"></polyline>
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+                <span>Repetir el test</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       7. COPIAR RESULTADO AL PORTAPAPELES (COMPATIBLE CON IFRAMES GENIALLY/WIX)
+       ========================================================================== */
+    function copyResultText(winnerId) {
+      const char = CHARACTERS[winnerId];
+      const textToCopy = `🌿 Test DualiTÉ · El Equilibrio de IsloTé\n✨ Mi resultado es: ${char.name} (${char.subtitle})\n🍃 Mis rasgos: ${char.adjectives.slice(0, 4).join(', ')}\n🍵 Mi infusión ideal: ${char.stats.infusion}\n${char.stats.frase}`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = textToCopy;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        playChime('select');
+        showToast('¡Resultado copiado! Listo para pegar y compartir');
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    /* ==========================================================================
+       8. MODAL DE GALERÍA DE LOS 6 PERSONAJES
+       ========================================================================== */
+    function openCharacterModal() {
+      playChime('select');
+      const modal = document.getElementById('character-modal');
+      const grid = document.getElementById('modal-cards-grid');
+
+      const mainIds = ['buena', 'mala', 'rey', 'reina', 'gato', 'rata'];
+      grid.innerHTML = mainIds.map(id => {
+        const c = CHARACTERS[id];
+        return `
+          <div class="p-4 rounded-2xl border ${c.lightBgClass} flex items-start gap-3.5">
+            <div class="shrink-0">${c.svgIcon}</div>
+            <div>
+              <h4 class="font-serif font-bold text-lg text-olive leading-tight">${c.name}</h4>
+              <span class="text-xs font-semibold text-leaf block mb-1">${c.subtitle}</span>
+              <p class="text-xs text-olive-muted leading-relaxed mb-2">${c.shortDesc}</p>
+              <div class="flex flex-wrap gap-1">
+                ${c.adjectives.slice(0, 4).map(a => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-canvas-pure border border-olive/15 text-olive font-medium">${a}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeCharacterModal() {
+      document.getElementById('character-modal').classList.add('hidden');
+    }
+
+    document.getElementById('character-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeCharacterModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCover();
+    });
+  </script>
+</body>
+</html>

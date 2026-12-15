@@ -534,7 +534,206 @@
         height: 48px !important;
         font-size: 1.55rem !important;
       }
+      /* === ORÁCULO CON BUSTO ANIMADO EN PALETA WIX === */
+    .oracle-wix-stage {
+      width: 100%;
+      max-width: 580px;
+      background: var(--wix-card);
+      border: 1.5px solid var(--wix-ochre);
+      border-radius: 22px;
+      padding: 22px 20px 24px;
+      box-shadow: 0 18px 42px rgba(28, 53, 45, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
     }
+
+    .oracle-wix-header {
+      text-align: center;
+    }
+
+    .oracle-wix-header .kicker {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--wix-ochre);
+    }
+
+    .oracle-wix-header h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.85rem;
+      color: var(--wix-forest);
+      margin-top: 2px;
+    }
+
+    /* Marco del busto de la Bruja Buena */
+    .oracle-bust-frame {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      height: 250px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #243D33 0%, #15261F 70%, #0D1914 100%);
+      border: 2px solid var(--wix-ochre);
+      box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.45), 0 10px 24px rgba(28, 53, 45, 0.16);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .oracle-aura {
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .oracle-witch-sprite {
+      position: relative;
+      z-index: 2;
+      max-height: 96%;
+      max-width: 96%;
+      object-fit: contain;
+      transform-origin: bottom center;
+      transition: filter 0.3s ease;
+    }
+
+    .oracle-witch-sprite.state-idle {
+      animation: witchBreathe 4.2s ease-in-out infinite;
+    }
+
+    .oracle-witch-sprite.state-thinking {
+      animation: witchThink 1.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.55));
+    }
+
+    .oracle-witch-sprite.state-talking {
+      animation: witchTalk 0.45s ease-in-out infinite alternate;
+    }
+
+    @keyframes witchBreathe {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50%      { transform: scale(1.025) translateY(-3px); }
+    }
+
+    @keyframes witchThink {
+      0%, 100% { transform: rotate(-1.2deg) scale(1.02); }
+      50%      { transform: rotate(1.2deg) scale(1.04); }
+    }
+
+    @keyframes witchTalk {
+      0%   { transform: translateY(0) scale(1.01); }
+      100% { transform: translateY(-3px) scale(1.025); }
+    }
+
+    .oracle-state-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 239, 230, 0.92);
+      border: 1px solid var(--wix-ochre);
+      color: var(--wix-bronze);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* Caja de diálogo estilo grimorio claro */
+    .oracle-dialogue-card {
+      width: 100%;
+      min-height: 122px;
+      background: var(--wix-bg);
+      border: 1.5px solid var(--wix-ochre);
+      border-radius: 14px;
+      padding: 14px 16px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: inset 0 0 0 3px rgba(217, 206, 188, 0.45);
+    }
+
+    .oracle-speaker-tag {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--wix-bronze);
+    }
+
+    .oracle-dialogue-text {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.18rem;
+      line-height: 1.45;
+      color: var(--wix-forest);
+    }
+
+    .oracle-dialogue-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 24px;
+    }
+
+    .oracle-page-indicator {
+      font-size: 0.75rem;
+      color: var(--wix-forest-soft);
+    }
+
+    .oracle-next-btn {
+      background: var(--wix-bronze);
+      color: #F5EFE6;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .oracle-next-btn.hidden {
+      display: none;
+    }
+
+    /* Píldoras rápidas */
+    .oracle-quick-pills {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .oracle-pill {
+      background: var(--wix-bg);
+      border: 1px solid var(--wix-ochre);
+      color: var(--wix-forest);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .oracle-pill:hover {
+      background: var(--wix-bronze);
+      color: #F5EFE6;
+      border-color: var(--wix-bronze);
+    }
+    }
+
   </style>
 </head>
 <body>
@@ -600,26 +799,63 @@
     </section>
 
     <!-- =====================================================
-         3. SECCIÓN CHATBOT (CONECTADO AL ORÁCULO DE LA APP)
+         3. SECCIÓN ORÁCULO (BUSTO ANIMADO DE LA BRUJA BUENA + DIFY)
          ===================================================== -->
     <section class="hub-panel" id="panel-chatbot">
-      <div class="section-card-wix">
-        <span class="kicker">BOTICA DE LA BRUJA BUENA</span>
-        <h2>Consulta al Oráculo</h2>
-        <p>Cuéntale qué sientes o qué buscas y te recomendará la infusión adecuada del catálogo de IsloTÉ.</p>
-
-        <div class="web-chat-box">
-          <div class="web-chat-log" id="web-chat-log">
-            <div class="web-msg bot">Bienvenido a mi botica, viajero. Dime qué malestar te aqueja o qué momento del día deseas acompañar y destilaré para ti la infusión exacta.</div>
-          </div>
-          <form class="web-chat-form" id="web-chat-form">
-            <input type="text" class="web-chat-input" id="web-chat-input" placeholder="Ej. Me cuesta dormir y tengo estrés..." autocomplete="off" required />
-            <button type="submit" class="cover-play-btn" style="width: auto; padding: 10px 18px;">Enviar</button>
-          </form>
+      <div class="oracle-wix-stage" id="oracle-stage">
+        <div class="oracle-wix-header">
+          <span class="kicker">BOTICA DE LA BRUJA BUENA</span>
+          <h2>Oráculo de las Infusiones</h2>
         </div>
+
+        <!-- Escenario visual con el busto de la Bruja Buena y partículas -->
+        <div class="oracle-bust-frame">
+          <div class="oracle-aura"></div>
+          <img
+            id="oracle-witch-sprite"
+            class="oracle-witch-sprite state-idle"
+            src="assets/oracle/bruja-idle.png"
+            alt="La Bruja Buena de IsloTÉ"
+          />
+          <span id="oracle-state-badge" class="oracle-state-badge">En reposo</span>
+        </div>
+
+        <!-- Caja de diálogo estilo grimorio botánico claro (toca para completar texto) -->
+        <div class="oracle-dialogue-card" id="oracle-dialogue-card" title="Toca para completar el texto">
+          <div class="oracle-speaker-tag">✦ La Bruja Buena</div>
+          <p id="oracle-dialogue-text" class="oracle-dialogue-text">
+            Bienvenido a mi botica, viajero. Dime qué malestar te aqueja o qué momento del día deseas acompañar y destilaré para ti la infusión exacta.
+          </p>
+          <div class="oracle-dialogue-footer">
+            <span id="oracle-page-indicator" class="oracle-page-indicator"></span>
+            <button type="button" id="btn-oracle-next-page" class="oracle-next-btn hidden">Siguiente ▸</button>
+          </div>
+        </div>
+
+        <!-- Píldoras de consulta rápida -->
+        <div class="oracle-quick-pills">
+          <button type="button" class="oracle-pill" data-q="Me cuesta dormir y tengo la mente agitada">🌙 Para dormir</button>
+          <button type="button" class="oracle-pill" data-q="Necesito energía y concentración sin nervios">☀️ Energía</button>
+          <button type="button" class="oracle-pill" data-q="Siento pesadez después de comer">🌿 Digestión</button>
+          <button type="button" class="oracle-pill" data-q="Busco algo reconfortante para el estrés">🕯️ Calma</button>
+        </div>
+
+        <!-- Entrada de pregunta libre -->
+        <form class="web-chat-form" id="web-chat-form" style="width: 100%;">
+          <input
+            type="text"
+            class="web-chat-input"
+            id="web-chat-input"
+            placeholder="Pregunta a la Bruja Buena..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="cover-play-btn" id="btn-oracle-send" style="width: auto; padding: 11px 20px;">
+            Consultar
+          </button>
+        </form>
       </div>
     </section>
-  </div>
 
   <!-- Modal compartido del minijuego -->
   <div id="game-modal" class="modal hidden">
@@ -733,32 +969,131 @@
         document.getElementById("game-modal").classList.add("hidden");
       });
 
-      /* --- CHATBOT WEB CONECTADO A DIFY (MISMO CEREBRO QUE LA APP) --- */
+     /* --- ORÁCULO CON BUSTO ANIMADO (3 ESTADOS + MÁQUINA DE ESCRIBIR + DIFY) --- */
       const DIFY_ENDPOINT = "https://api.dify.ai/v1/chat-messages";
       const DIFY_KEY = "app-vsdnQyy7jqs2rhOq5Z0Pj28p";
       let conversationId = "";
 
+      // Si tus imágenes en assets/ tienen otro nombre (ej. .webp o .jpg), ajústalo aquí:
+      const SPRITES = {
+        idle: "assets/oracle/bruja-idle.png",
+        thinking: "assets/oracle/bruja-thinking.png",
+        talking: "assets/oracle/bruja-talking.png"
+      };
+
+      const spriteEl = document.getElementById("oracle-witch-sprite");
+      const badgeEl = document.getElementById("oracle-state-badge");
+      const dialogueCard = document.getElementById("oracle-dialogue-card");
+      const dialogueText = document.getElementById("oracle-dialogue-text");
+      const pageIndicator = document.getElementById("oracle-page-indicator");
+      const nextPageBtn = document.getElementById("btn-oracle-next-page");
       const chatForm = document.getElementById("web-chat-form");
       const chatInput = document.getElementById("web-chat-input");
-      const chatLog = document.getElementById("web-chat-log");
 
-      function appendWebMsg(text, role) {
-        const div = document.createElement("div");
-        div.className = `web-msg ${role}`;
-        div.textContent = text;
-        chatLog.appendChild(div);
-        chatLog.scrollTop = chatLog.scrollHeight;
-        return div;
+      let pages = [];
+      let pageIndex = 0;
+      let typeTimer = null;
+      let isTyping = false;
+      let currentPageFull = "";
+
+      // Si algún sprite opcional no existe todavía, mantiene el idle sin icono roto
+      spriteEl.addEventListener("error", () => {
+        if (!spriteEl.src.endsWith(SPRITES.idle)) {
+          spriteEl.src = SPRITES.idle;
+        }
+      });
+
+      function setWitchState(state) {
+        spriteEl.classList.remove("state-idle", "state-thinking", "state-talking");
+        spriteEl.classList.add(`state-${state}`);
+        spriteEl.src = SPRITES[state] || SPRITES.idle;
+
+        const labels = {
+          idle: "En reposo",
+          thinking: "Destilando...",
+          talking: "Hablando"
+        };
+        badgeEl.textContent = labels[state] || "En reposo";
       }
 
-      chatForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const query = chatInput.value.trim();
-        if (!query) return;
+      function splitIntoPages(text, maxChars = 220) {
+        const clean = text.replace(/\s+/g, " ").trim();
+        if (clean.length <= maxChars) return [clean];
+        const sentences = clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [clean];
+        const result = [];
+        let buffer = "";
+        for (const s of sentences) {
+          if ((buffer + " " + s).trim().length > maxChars && buffer) {
+            result.push(buffer.trim());
+            buffer = s;
+          } else {
+            buffer = (buffer + " " + s).trim();
+          }
+        }
+        if (buffer) result.push(buffer.trim());
+        return result;
+      }
 
-        appendWebMsg(query, "user");
-        chatInput.value = "";
-        const typingBubble = appendWebMsg("Consultando las hierbas...", "bot");
+      function renderOraclePage(idx) {
+        clearInterval(typeTimer);
+        pageIndex = idx;
+        currentPageFull = pages[idx] || "";
+        dialogueText.textContent = "";
+        isTyping = true;
+        setWitchState("talking");
+
+        if (pages.length > 1) {
+          pageIndicator.textContent = `Página ${idx + 1} de ${pages.length}`;
+          nextPageBtn.classList.toggle("hidden", idx >= pages.length - 1);
+        } else {
+          pageIndicator.textContent = "";
+          nextPageBtn.classList.add("hidden");
+        }
+
+        let charPos = 0;
+        typeTimer = setInterval(() => {
+          charPos++;
+          dialogueText.textContent = currentPageFull.slice(0, charPos);
+          if (charPos >= currentPageFull.length) {
+            clearInterval(typeTimer);
+            isTyping = false;
+            setWitchState("idle");
+          }
+        }, 20);
+      }
+
+      function speakAnswer(fullText) {
+        pages = splitIntoPages(fullText, 220);
+        renderOraclePage(0);
+      }
+
+      dialogueCard.addEventListener("click", () => {
+        if (isTyping) {
+          clearInterval(typeTimer);
+          isTyping = false;
+          dialogueText.textContent = currentPageFull;
+          setWitchState("idle");
+        } else if (pageIndex < pages.length - 1) {
+          renderOraclePage(pageIndex + 1);
+        }
+      });
+
+      nextPageBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (pageIndex < pages.length - 1) {
+          renderOraclePage(pageIndex + 1);
+        }
+      });
+
+      async function askOracle(query) {
+        if (!query) return;
+        clearInterval(typeTimer);
+        isTyping = false;
+        pages = [];
+        pageIndicator.textContent = "";
+        nextPageBtn.classList.add("hidden");
+        dialogueText.textContent = "Consultando los vapores del alambique...";
+        setWitchState("thinking");
 
         try {
           const res = await fetch(DIFY_ENDPOINT, {
@@ -777,14 +1112,28 @@
           });
           const data = await res.json();
           if (data.conversation_id) conversationId = data.conversation_id;
-          typingBubble.textContent = data.answer || "Las hojas guardan silencio ahora mismo. Inténtalo de nuevo.";
+          speakAnswer(data.answer || "Las hojas guardan silencio ahora mismo. Inténtalo de nuevo.");
         } catch (err) {
-          typingBubble.textContent = "La conexión con la botica se ha interrumpido momentáneamente.";
+          speakAnswer("La conexión con la botica se ha interrumpido momentáneamente.");
         }
+      }
+
+      chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = chatInput.value.trim();
+        if (!q) return;
+        chatInput.value = "";
+        askOracle(q);
       });
 
-      renderCarousel();
-    })();
+      document.querySelectorAll(".oracle-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          if (window.AudioFX) AudioFX.tap();
+          askOracle(pill.dataset.q);
+        });
+      });
+      });
+
   </script>
 </body>
 </html>

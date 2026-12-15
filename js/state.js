@@ -32,17 +32,17 @@ window.IsloteData = {
   QR_PATH: [
     {
       step: 1,
-      title: "Infusión 1: Rocío del Alba",
-      benefit: "Calma la mente y despeja la fatiga matinal.",
-      ingredients: "Hierbaluisa, hojas tiernas de menta silvestre y piel de limón.",
+      title: "Infusión 1: Respiro Boreal",
+      benefit: "Combate los síntomas del resfriado.",
+      ingredients: "Eucalipto tomillo, flor de saúco y jengibre.",
       lore: "Destilada al amanecer en los bancales altos del castillo para devolver claridad tras las noches de niebla.",
       rewardOutfit: "hat_leaf"
     },
     {
       step: 2,
-      title: "Infusión 2: Raíz de Calma",
+      title: "Infusión 2: Dulce Saciedad",
       benefit: "Alivia la tensión digestiva tras las comidas.",
-      ingredients: "Manzanilla dulce, anís estrellado y raíz de regaliz.",
+      ingredients: "Manzanilla dulce, menta, hinojo y anís.",
       lore: "Fórmula tradicional de las cocinas reales de IsloTÉ para asentar el cuerpo tras los banquetes.",
       rewardOutfit: "scarf_gold"
     },
@@ -56,41 +56,41 @@ window.IsloteData = {
     },
     {
       step: 4,
-      title: "Infusión 4: Pétalo de Luna",
+      title: "Infusión 4: Serenidad Nocturna",
       benefit: "Prepara el cuerpo para un descanso profundo.",
-      ingredients: "Melisa, flor de azahar y lavanda azul del invernadero.",
+      ingredients: "Tila, lavanda, pasiflora y raíz de valeriana.",
       lore: "Creada por la Guardiana para contrarrestar los desvelos provocados por la sombra de la torre.",
       rewardOutfit: "crown_flower"
     },
     {
       step: 5,
-      title: "Infusión 5: Brisa del Bosque",
-      benefit: "Reconforta la garganta y suaviza la respiración.",
-      ingredients: "Tomillo limoncero, eucalipto suave y miel de brezo.",
+      title: "Infusión 5: Equlibrio arterial",
+      benefit: "Control de la tensión alta leve.",
+      ingredients: "Hojas de olivo, té verde Sencha, diente de león y moringa.",
       lore: "Recolectada en los senderos húmedos donde se unen los bosques de ambas hermanas.",
       rewardOutfit: "cloak_mist"
     },
     {
       step: 6,
-      title: "Infusión 6: Ámbar Tibio",
-      benefit: "Aporta vitalidad suave sin nerviosismo.",
-      ingredients: "Rooibos rojo, canela en rama y un toque de jengibre.",
+      title: "Infusión 6: Calmo manantial.",
+      benefit: "Alivia síntomas de la cistitis leve.",
+      ingredients: "Gayuba, arándano desecado y cola de caballo.",
       lore: "Su color dorado recuerda a la primera fiala que las dos gemelas destilaron juntas.",
       rewardOutfit: "amulet_te"
     },
     {
       step: 7,
-      title: "Infusión 7: Escudo Verde",
-      benefit: "Refuerza el bienestar natural en cambios de estación.",
-      ingredients: "Té verde Kukicha, equinácea y bayas de saúco.",
+      title: "Infusión 7: Jardín de Melisa",
+      benefit: "Mitiga la ansiedad leve y el estrés.",
+      ingredients: "Melisa, ramas de espino blanco, tila y ginseng.",
       lore: "El último peldaño antes de la cumbre: protege al viajero contra las esporas del muro.",
       rewardOutfit: "hat_witch"
     },
     {
       step: 8,
-      title: "LA CIMA: Elixir de las Dos Hermanas",
+      title: "LA CIMA: Clarividencia",
       benefit: "Armonía total de IsloTÉ. Desbloquea el 5.º Minijuego Exclusivo.",
-      ingredients: "Esencia equilibrada de luz y sombra botánica del reino.",
+      ingredients: "Hoja de ginkgo biloba, de romero y de moringa.",
       lore: "Solo quienes recorren las siete sendas comprenden que el verdadero remedio nace del equilibrio.",
       rewardGame: true
     }
