@@ -107,7 +107,7 @@ window.MinigamesModule = (function () {
     });
   }
 
-  // Punto de entrada desacoplado: funciona en App ("app") y en Web ("web") (#12)
+  // Punto de entrada desacoplado: funciona en App ("app") y en Web ("web")
   function mountGame(gameId, container, options = {}) {
     stopActiveGame();
     const mode = options.mode || "app";
@@ -174,7 +174,7 @@ window.MinigamesModule = (function () {
       });
     }
 
-    // Cuenta atrás visual 3 - 2 - 1 (#9)
+    // Cuenta atrás visual 3 - 2 - 1
     let count = 3;
     container.innerHTML = `
       <div class="countdown-screen">
@@ -199,6 +199,9 @@ window.MinigamesModule = (function () {
         else if (gameId === "malestar") runMalestarGame(container, finishGame, isMaestro, minScore);
         else if (gameId === "equilibrio") runEquilibrioGame(container, finishGame, isMaestro);
         else if (gameId === "cima_duelo") runCimaDueloGame(container, finishGame, isMaestro, minScore);
+        else if (gameId === "grimorio") runGrimorioGame(container, finishGame, isMaestro, minScore);
+        else if (gameId === "lluvia") runLluviaGame(container, finishGame, isMaestro, minScore);
+        else if (gameId === "melodia") runMelodiaGame(container, finishGame, isMaestro, minScore);
       }
     }, 680);
 
@@ -206,7 +209,7 @@ window.MinigamesModule = (function () {
   }
 
   // =========================================================
-  // MINIJUEGO 1: COSECHA O PODA (3 vidas, pierdes si tocas esporas o dejas marchitar brotes)
+  // MINIJUEGO 1: COSECHA O PODA
   // =========================================================
   function runCosechaGame(container, finishGame, isMaestro, minScore) {
     let timeLeft = 20;
@@ -313,7 +316,7 @@ window.MinigamesModule = (function () {
   }
 
   // =========================================================
-  // MINIJUEGO 2: PREPARA LA INFUSIÓN (Memoria estricta: 2 fallos = derrota)
+  // MINIJUEGO 2: PREPARA LA INFUSIÓN
   // =========================================================
   function runInfusionGame(container, finishGame, isMaestro) {
     const herbs = [
@@ -373,7 +376,7 @@ window.MinigamesModule = (function () {
       document.getElementById("mg2-round").textContent = `${round} / ${totalRounds}`;
       statusEl.textContent = "Memoriza el orden exacto de la Guardiana...";
 
-      const length = (isMaestro ? 4 : 3) + (round - 1); // Aprendiz: 3-4-5 | Maestro: 4-5-6
+      const length = (isMaestro ? 4 : 3) + (round - 1);
       sequence = Array.from({ length }, () => Math.floor(Math.random() * 4));
 
       sequence.forEach((herbId, idx) => {
@@ -442,7 +445,7 @@ window.MinigamesModule = (function () {
   }
 
   // =========================================================
-  // MINIJUEGO 3: FRENO AL MALESTAR (Oleadas veloces de esporas hacia el brote)
+  // MINIJUEGO 3: FRENO AL MALESTAR
   // =========================================================
   function runMalestarGame(container, finishGame, isMaestro, minScore) {
     let timeLeft = 22;
@@ -544,7 +547,7 @@ window.MinigamesModule = (function () {
   }
 
   // =========================================================
-  // MINIJUEGO 4: EQUILIBRIO EN EL REINO (3 pulsos áureos estrechos, solo 2 fallos)
+  // MINIJUEGO 4: EQUILIBRIO EN EL REINO
   // =========================================================
   function runEquilibrioGame(container, finishGame, isMaestro) {
     const phases = isMaestro
@@ -642,7 +645,7 @@ window.MinigamesModule = (function () {
   }
 
   // =========================================================
-  // MINIJUEGO 5 (EXCLUSIVO PASO 8/8): DUELO EN LA CIMA
+  // MINIJUEGO 5 (EXCLUSIVO APP PASO 8/8): DUELO EN LA CIMA
   // =========================================================
   function runCimaDueloGame(container, finishGame, isMaestro, minScore) {
     let timeLeft = 25;
@@ -737,13 +740,382 @@ window.MinigamesModule = (function () {
     };
   }
 
+  // =========================================================
+  // MINIJUEGO WEB V: EL GRIMORIO DE LOS INGREDIENTES (Memoria 4x3 / 4x4)
+  // =========================================================
+  function runGrimorioGame(container, finishGame, isMaestro, minScore) {
+    const basePairs = [
+      { id: "eucalipto", icon: "🌿", name: "Eucalipto" },
+      { id: "lavanda",   icon: "🪻", name: "Lavanda" },
+      { id: "calendula", icon: "🌼", name: "Caléndula" },
+      { id: "arandano",  icon: "🫐", name: "Arándano" },
+      { id: "ginkgo",    icon: "🍂", name: "Ginkgo" },
+      { id: "gato",      icon: "🐈‍⬛", name: "Guardián" }
+    ];
+    const extraPairs = [
+      { id: "rosa",      icon: "🌹", name: "Rosa" },
+      { id: "luna",      icon: "🌙", name: "Luna" }
+    ];
+
+    const pool = isMaestro ? [...basePairs, ...extraPairs] : basePairs;
+    const totalPairs = pool.length;
+    let timeLeft = isMaestro ? 40 : 35;
+    let moves = 0;
+    let matchedCount = 0;
+    let flipped = [];
+    let lockBoard = false;
+    let flipBackTimer = null;
+
+    // Barajar parejas
+    const deck = [...pool, ...pool]
+      .map(card => ({ ...card, sort: Math.random() }))
+      .sort((a, b) => a.sort - b.sort);
+
+    container.innerHTML = `
+      <div class="mg-hud">
+        <span>Parejas: <strong id="mg-grim-pairs">0 / ${totalPairs}</strong></span>
+        <span>Intentos: <strong id="mg-grim-moves">0</strong></span>
+        <span>Tiempo: <strong id="mg-grim-time">${timeLeft}s</strong></span>
+      </div>
+      <p class="mg-instruction">Empareja los <strong>ingredientes del grimorio</strong> antes de que se agote el tiempo.</p>
+      <div id="mg-grim-grid" style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; width:100%; max-width:440px; margin:auto;">
+        ${deck.map((c, idx) => `
+          <button type="button" class="grim-card" data-idx="${idx}" data-id="${c.id}"
+            style="aspect-ratio:1/1; border-radius:14px; border:1.5px solid #B38E59; background:#1E332A; color:#F5EFE6; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-family:inherit; transition:transform 0.15s ease, background 0.2s ease;">
+            <span class="grim-front" style="font-size:1.55rem; color:#B38E59;">✦</span>
+            <span class="grim-back" style="display:none; flex-direction:column; align-items:center;">
+              <span style="font-size:1.85rem; line-height:1;">${c.icon}</span>
+              <span style="font-size:0.65rem; color:#D9CEBC; margin-top:3px;">${c.name}</span>
+            </span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+
+    const cards = Array.from(container.querySelectorAll(".grim-card"));
+
+    function revealCard(btn, show) {
+      const front = btn.querySelector(".grim-front");
+      const back = btn.querySelector(".grim-back");
+      if (show) {
+        front.style.display = "none";
+        back.style.display = "flex";
+        btn.style.background = "#2A473B";
+        btn.style.borderColor = "#F5EFE6";
+      } else {
+        front.style.display = "block";
+        back.style.display = "none";
+        btn.style.background = "#1E332A";
+        btn.style.borderColor = "#B38E59";
+      }
+    }
+
+    cards.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (lockBoard || btn.dataset.matched === "1" || flipped.includes(btn)) return;
+        if (window.AudioFX) AudioFX.tap();
+        revealCard(btn, true);
+        flipped.push(btn);
+
+        if (flipped.length === 2) {
+          moves += 1;
+          document.getElementById("mg-grim-moves").textContent = moves;
+          const [first, second] = flipped;
+
+          if (first.dataset.id === second.dataset.id) {
+            first.dataset.matched = "1";
+            second.dataset.matched = "1";
+            first.style.background = "#385E4E";
+            second.style.background = "#385E4E";
+            first.style.borderColor = "#73B877";
+            second.style.borderColor = "#73B877";
+            flipped = [];
+            matchedCount += 1;
+            document.getElementById("mg-grim-pairs").textContent = `${matchedCount} / ${totalPairs}`;
+            if (window.AudioFX) AudioFX.equip();
+
+            if (matchedCount >= totalPairs) {
+              const score = Math.max(minScore, 90 + timeLeft * 3 - Math.max(0, moves - totalPairs) * 2);
+              finishGame(true, score, 180, "¡Grimorio Descifrado con Éxito!");
+            }
+          } else {
+            lockBoard = true;
+            if (window.AudioFX) AudioFX.error();
+            flipBackTimer = setTimeout(() => {
+              revealCard(first, false);
+              revealCard(second, false);
+              flipped = [];
+              lockBoard = false;
+            }, isMaestro ? 520 : 680);
+          }
+        }
+      });
+    });
+
+    const clockTimer = setInterval(() => {
+      timeLeft -= 1;
+      const el = document.getElementById("mg-grim-time");
+      if (el) el.textContent = `${timeLeft}s`;
+      if (timeLeft <= 0) {
+        const partialScore = matchedCount * 15;
+        finishGame(false, partialScore, 180, "Se agotó el reloj del Grimorio");
+      }
+    }, 1000);
+
+    activeCleanup = () => {
+      clearInterval(clockTimer);
+      if (flipBackTimer) clearTimeout(flipBackTimer);
+    };
+  }
+
+  // =========================================================
+  // MINIJUEGO WEB VI: LLUVIA DE HOJAS (Atrapa ingredientes, esquiva esporas)
+  // =========================================================
+  function runLluviaGame(container, finishGame, isMaestro, minScore) {
+    let timeLeft = 24;
+    let lives = 3;
+    let score = 0;
+    let cauldronX = 50; // porcentaje 8..92
+    let drops = [];
+    const goodPool = ["🍃", "🌼", "🌿", "✨"];
+    const badPool = ["🌑", "🕷️", "☠️"];
+    const spawnMs = isMaestro ? 360 : 480;
+
+    container.innerHTML = `
+      <div class="mg-hud">
+        <span>Vidas: <strong id="mg-lluvia-lives">❤️❤️❤️</strong></span>
+        <span>Meta: <strong>${minScore}</strong></span>
+        <span>Pts: <strong id="mg-lluvia-score">0</strong> (<strong id="mg-lluvia-time">24s</strong>)</span>
+      </div>
+      <p class="mg-instruction">Desliza el ratón o el dedo para mover el <strong>caldero</strong>: recoge hojas puras y esquiva sombras.</p>
+      <div id="mg-lluvia-arena" style="position:relative; width:100%; height:310px; border-radius:16px; background:radial-gradient(circle at 50% 20%, #1F382E 0%, #101D17 100%); border:1px solid #B38E59; overflow:hidden; touch-action:none; cursor:ew-resize;">
+        <div id="mg-cauldron" style="position:absolute; bottom:12px; left:50%; transform:translateX(-50%); width:64px; height:44px; border-radius:12px 12px 22px 22px; background:#7C5826; border:2px solid #F5EFE6; display:grid; place-items:center; font-size:1.75rem; box-shadow:0 6px 16px rgba(0,0,0,0.45); pointer-events:none; user-select:none;">
+          🍯
+        </div>
+      </div>
+    `;
+
+    const arena = document.getElementById("mg-lluvia-arena");
+    const cauldron = document.getElementById("mg-cauldron");
+
+    function moveCauldronFromClientX(clientX) {
+      const rect = arena.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      cauldronX = Math.max(9, Math.min(91, pct));
+      cauldron.style.left = `${cauldronX}%`;
+    }
+
+    arena.addEventListener("pointermove", (e) => moveCauldronFromClientX(e.clientX));
+    arena.addEventListener("pointerdown", (e) => moveCauldronFromClientX(e.clientX));
+
+    function spawnDrop() {
+      const isGood = Math.random() < (isMaestro ? 0.58 : 0.65);
+      const x = 8 + Math.random() * 84;
+      const el = document.createElement("div");
+      el.textContent = isGood
+        ? goodPool[Math.floor(Math.random() * goodPool.length)]
+        : badPool[Math.floor(Math.random() * badPool.length)];
+      el.style.cssText = `position:absolute; top:-24px; left:${x}%; transform:translateX(-50%); font-size:1.65rem; pointer-events:none; user-select:none;`;
+      arena.appendChild(el);
+
+      const baseVy = isMaestro ? 1.55 : 1.15;
+      drops.push({ x, y: -6, vy: baseVy + Math.random() * 0.65, isGood, el, done: false });
+    }
+
+    const spawnTimer = setInterval(spawnDrop, spawnMs);
+    spawnDrop();
+
+    const loopTimer = setInterval(() => {
+      drops.forEach(d => {
+        if (d.done) return;
+        d.y += d.vy;
+        d.el.style.top = `${d.y}%`;
+
+        // Comprobar captura con el caldero (zona inferior 82% - 94%)
+        if (d.y >= 82 && d.y <= 95 && Math.abs(d.x - cauldronX) <= 12) {
+          d.done = true;
+          d.el.remove();
+          if (d.isGood) {
+            score += 10;
+            document.getElementById("mg-lluvia-score").textContent = score;
+            if (window.AudioFX) AudioFX.tap();
+          } else {
+            lives -= 1;
+            score = Math.max(0, score - 10);
+            document.getElementById("mg-lluvia-score").textContent = score;
+            if (window.AudioFX) AudioFX.error();
+            const lEl = document.getElementById("mg-lluvia-lives");
+            if (lEl) lEl.textContent = "❤️".repeat(Math.max(0, lives)) || "💔";
+            if (lives <= 0) {
+              finishGame(false, score, 180, "El caldero se contaminó con esporas");
+            }
+          }
+        } else if (d.y > 104) {
+          d.done = true;
+          d.el.remove();
+        }
+      });
+      drops = drops.filter(d => !d.done);
+    }, 24);
+
+    const clockTimer = setInterval(() => {
+      timeLeft -= 1;
+      const el = document.getElementById("mg-lluvia-time");
+      if (el) el.textContent = `${timeLeft}s`;
+      if (timeLeft <= 0) {
+        const won = score >= minScore;
+        finishGame(won, score, 180, won ? "¡Cosecha Celeste Completada!" : "Faltaron hojas puras en el caldero");
+      }
+    }, 1000);
+
+    activeCleanup = () => {
+      clearInterval(spawnTimer);
+      clearInterval(loopTimer);
+      clearInterval(clockTimer);
+    };
+  }
+
+  // =========================================================
+  // MINIJUEGO WEB VII: LA MELODÍA DEL CALDERO (Simon Says Sonoro y Visual)
+  // =========================================================
+  function runMelodiaGame(container, finishGame, isMaestro, minScore) {
+    const cauldrons = [
+      { id: 0, name: "Caldero Esmeralda", icon: "🟢", color: "#2C8C32", freq: 329.63 },
+      { id: 1, name: "Caldero Ámbar",    icon: "🟠", color: "#B38E59", freq: 392.00 },
+      { id: 2, name: "Caldero Rubí",     icon: "🔴", color: "#A65E2E", freq: 493.88 },
+      { id: 3, name: "Caldero Lunar",    icon: "🔵", color: "#4A7C8C", freq: 587.33 }
+    ];
+
+    let round = 1;
+    const totalRounds = isMaestro ? 5 : 4;
+    let lives = 2;
+    let sequence = [];
+    let userStep = 0;
+    let locked = true;
+    let score = 0;
+    let timers = [];
+    const tempo = isMaestro ? 390 : 510;
+
+    container.innerHTML = `
+      <div class="mg-hud">
+        <span>Vidas: <strong id="mg-mel-lives">❤️❤️</strong></span>
+        <span>Compás: <strong id="mg-mel-round">1 / ${totalRounds}</strong></span>
+        <span>Pts: <strong id="mg-mel-score">0</strong></span>
+      </div>
+      <p class="mg-instruction" id="mg-mel-status">Escucha la melodía de destilación...</p>
+      <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; width:100%; max-width:390px; margin:auto;">
+        ${cauldrons.map(c => `
+          <button type="button" class="mel-pad" data-id="${c.id}" disabled
+            style="padding:20px 12px; border-radius:18px; border:2px solid ${c.color}; background:#1A2E25; color:#F5EFE6; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px; font-family:inherit; transition:transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;">
+            <span style="font-size:2.3rem;">⚗️</span>
+            <span style="font-size:0.82rem; font-weight:600;">${c.name}</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+
+    const pads = Array.from(container.querySelectorAll(".mel-pad"));
+    const statusEl = document.getElementById("mg-mel-status");
+
+    function setPadsDisabled(state) {
+      pads.forEach(p => { p.disabled = state; });
+    }
+
+    function pulseCauldron(id) {
+      const pad = pads[id];
+      const cfg = cauldrons[id];
+      if (!pad || !cfg) return;
+      pad.style.background = cfg.color;
+      pad.style.transform = "scale(1.05)";
+      pad.style.boxShadow = `0 0 22px ${cfg.color}`;
+      if (window.AudioFX) AudioFX.note(cfg.freq);
+      const t = setTimeout(() => {
+        pad.style.background = "#1A2E25";
+        pad.style.transform = "scale(1)";
+        pad.style.boxShadow = "none";
+      }, Math.round(tempo * 0.62));
+      timers.push(t);
+    }
+
+    function startRound() {
+      locked = true;
+      setPadsDisabled(true);
+      userStep = 0;
+      document.getElementById("mg-mel-round").textContent = `${round} / ${totalRounds}`;
+      statusEl.textContent = "Observa y escucha los calderos...";
+
+      const seqLen = (isMaestro ? 3 : 2) + round;
+      sequence = Array.from({ length: seqLen }, () => Math.floor(Math.random() * 4));
+
+      sequence.forEach((cid, i) => {
+        const t = setTimeout(() => pulseCauldron(cid), 480 + i * tempo);
+        timers.push(t);
+      });
+
+      const unlockT = setTimeout(() => {
+        locked = false;
+        setPadsDisabled(false);
+        statusEl.textContent = "¡Tu turno! Repite la melodía alquímica.";
+      }, 540 + sequence.length * tempo);
+      timers.push(unlockT);
+    }
+
+    pads.forEach(pad => {
+      pad.addEventListener("click", () => {
+        if (locked) return;
+        const cid = Number(pad.dataset.id);
+        pulseCauldron(cid);
+
+        if (cid === sequence[userStep]) {
+          userStep += 1;
+          score += 10;
+          document.getElementById("mg-mel-score").textContent = score;
+
+          if (userStep >= sequence.length) {
+            locked = true;
+            setPadsDisabled(true);
+            if (round >= totalRounds) {
+              const finalScore = Math.max(minScore, score + lives * 15);
+              const t = setTimeout(() => finishGame(true, finalScore, 180, "¡Sinfonía Alquímica Completada!"), 450);
+              timers.push(t);
+            } else {
+              round += 1;
+              statusEl.textContent = "¡Armonía perfecta! Siguiente compás...";
+              const t = setTimeout(startRound, 820);
+              timers.push(t);
+            }
+          }
+        } else {
+          locked = true;
+          setPadsDisabled(true);
+          lives -= 1;
+          if (window.AudioFX) AudioFX.error();
+          const lEl = document.getElementById("mg-mel-lives");
+          if (lEl) lEl.textContent = "❤️".repeat(Math.max(0, lives)) || "💔";
+
+          if (lives <= 0) {
+            const t = setTimeout(() => finishGame(false, score, 180, "La melodía del caldero se desafinó"), 450);
+            timers.push(t);
+          } else {
+            statusEl.textContent = "Nota equivocada. ¡Repitamos el compás!";
+            const t = setTimeout(startRound, 900);
+            timers.push(t);
+          }
+        }
+      });
+    });
+
+    startRound();
+    activeCleanup = () => timers.forEach(t => clearTimeout(t));
+  }
+
   function init() {
     document.getElementById("btn-close-game").addEventListener("click", () => {
       stopActiveGame();
       document.getElementById("game-modal").classList.add("hidden");
     });
 
-    // Selector de dificultad (#8)
     document.querySelectorAll(".diff-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         AudioFX.tap();
@@ -755,5 +1127,5 @@ window.MinigamesModule = (function () {
     render();
   }
 
-  return { init, render, mountGame };
+  return { init, render, mountGame, cleanup: stopActiveGame };
 })();
