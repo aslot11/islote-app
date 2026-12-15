@@ -659,6 +659,17 @@
           this.saveAccessibilitySettings();
         });
       }
+      const btnMenuFs = document.getElementById("btn-menu-fullscreen");
+      if (btnMenuFs) {
+        btnMenuFs.addEventListener("click", () => this.toggleFullscreen());
+
+        const syncMenuFsIcon = () => {
+          const isFull = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          btnMenuFs.classList.toggle("is-fullscreen", isFull);
+        };
+        document.addEventListener("fullscreenchange", syncMenuFsIcon);
+        document.addEventListener("webkitfullscreenchange", syncMenuFsIcon);
+      }
     }
 
     loadMenuBackground() {

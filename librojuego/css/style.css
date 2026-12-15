@@ -1818,3 +1818,29 @@ body {
   aspect-ratio: auto !important;
   box-shadow: none !important;
 }
+/* Grupo de iconos superior derecho en el Menú Principal */
+.menu-corner-tr-group {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-corner-tr-group .icon-btn {
+  position: static !important;
+}
+
+#btn-menu-fullscreen .icon-compress {
+  display: none;
+}
+
+#btn-menu-fullscreen.is-fullscreen .icon-expand {
+  display: none;
+}
+
+#btn-menu-fullscreen.is-fullscreen .icon-compress {
+  display: block;
+}
