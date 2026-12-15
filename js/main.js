@@ -49,10 +49,13 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-close-transmedia").addEventListener("click", () => {
     tmModal.classList.add("hidden");
   });
-  document.getElementById("btn-jump-qr-from-tm").addEventListener("click", () => {
-    tmModal.classList.add("hidden");
-    document.querySelector('.nav-btn[data-target="view-qr"]').click();
+  // En js/main.js (alrededor de la línea 52):
+const jumpQrBtn = document.getElementById("btn-jump-qr-from-tm");
+if (jumpQrBtn) {
+  jumpQrBtn.addEventListener("click", () => {
+    // ...
   });
+}
 
   // Visor integrado del Libro Juego a pantalla completa + control de orientación
   const novelOverlay = document.getElementById("librojuego-overlay");
