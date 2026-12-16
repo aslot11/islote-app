@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Recetario Oficial — IsloTÉ</title>
 
+  <!-- Precarga prioritaria de las imágenes del recetario -->
+  <link rel="preload" as="image" href="/islote-app/web/comunidad/assets/Recetario/rec1.jpeg" />
+  <link rel="preload" as="image" href="/islote-app/web/comunidad/assets/Recetario/rec2.jpeg" />
+  <link rel="preload" as="image" href="/islote-app/web/comunidad/assets/Recetario/rec3.jpeg" />
+
   <!-- Tipografías editoriales coherentes con el universo IsloTÉ -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -215,7 +220,7 @@
       display: none;
     }
 
-    /* ESTADO 2: LIBRO ABIERTO CON 2 PÁGINAS (rec2.jpeg y rec3.jpeg) */
+    /* ESTADO 2: LIBRO ABIERTO CON 2 PÁGINAS */
     .book-spread {
       position: relative;
       width: 100%;
@@ -233,7 +238,7 @@
     }
 
     .book-spread.blurred {
-      filter: blur(4px) brightness(0.88);
+      filter: blur(4px) brightness(0.86);
       pointer-events: none;
     }
 
@@ -365,14 +370,8 @@
     .leaf-back {
       transform: rotateY(180deg);
       border-radius: 8px 0 0 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      text-align: center;
-      background: linear-gradient(145deg, var(--crema-papel), #e6dacd);
       border-right: 1px solid rgba(91, 61, 28, 0.2);
+      box-shadow: inset -8px 0 22px rgba(91, 61, 28, 0.15);
     }
 
     /* === CONTROLES INFERIORES DEL LIBRO === */
@@ -425,8 +424,8 @@
     .paywall-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(43, 30, 16, 0.68);
-      backdrop-filter: blur(6px);
+      background: rgba(43, 30, 16, 0.64);
+      backdrop-filter: blur(5px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -646,6 +645,7 @@
 </head>
 <body>
 
+  </header>
 
   <!-- CONTENIDO PRINCIPAL -->
   <main class="main-wrapper">
@@ -665,39 +665,42 @@
           class="page-img"
           src="/islote-app/web/comunidad/assets/Recetario/rec1.jpeg"
           alt="Portada del Recetario IsloTÉ"
+          decoding="sync"
         />
         <span class="page-badge">Portada · Abrir</span>
         <div class="page-corner-hint"></div>
       </div>
 
-      <!-- VISTA 2: LIBRO ABIERTO CON DOS PÁGINAS (rec2.jpeg y rec3.jpeg) -->
+      <!-- VISTA 2: LIBRO ABIERTO CON DOS PÁGINAS -->
       <div class="book-spread hidden" id="book-spread">
         <div class="book-spine"></div>
 
-        <!-- PÁGINA IZQUIERDA (rec2.jpeg) -->
-        <div class="page-slot page-left" id="slot-left" title="Haz clic para cerrar portada">
+        <!-- PÁGINA IZQUIERDA -->
+        <div class="page-slot page-left" id="slot-left" title="Haz clic para volver">
           <img
             id="img-left"
             class="page-img"
             src="/islote-app/web/comunidad/assets/Recetario/rec2.jpeg"
-            alt="Página 1 del Recetario IsloTÉ"
+            alt="Página izquierda del Recetario IsloTÉ"
+            decoding="sync"
           />
-          <span class="page-badge">Página 1</span>
+          <span class="page-badge" id="badge-left">Página 1</span>
         </div>
 
-        <!-- PÁGINA DERECHA (rec3.jpeg) -->
+        <!-- PÁGINA DERECHA -->
         <div class="page-slot page-right" id="slot-right" title="Haz clic para pasar página">
           <img
             id="img-right"
             class="page-img"
             src="/islote-app/web/comunidad/assets/Recetario/rec3.jpeg"
-            alt="Página 2 del Recetario IsloTÉ"
+            alt="Página derecha del Recetario IsloTÉ"
+            decoding="sync"
           />
-          <span class="page-badge">Página 2</span>
+          <span class="page-badge" id="badge-right">Página 2</span>
           <div class="page-corner-hint"></div>
         </div>
 
-        <!-- HOJA ANIMADA EN 3D AL PASAR DE PÁGINA -->
+        <!-- HOJA ANIMADA EN 3D AL PASAR DE PÁGINA (CON IMÁGENES REALES EN AMBAS CARAS) -->
         <div class="flipping-leaf" id="flipping-leaf">
           <div class="leaf-face leaf-front">
             <img
@@ -705,16 +708,17 @@
               class="page-img"
               src="/islote-app/web/comunidad/assets/Recetario/rec3.jpeg"
               alt="Página pasando"
+              decoding="sync"
             />
           </div>
           <div class="leaf-face leaf-back">
-            <span class="kicker-pill">Contenido Exclusivo</span>
-            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: var(--verde-bosque); margin-top: 0.5rem;">
-              Capítulo I: Mezclas Maestras
-            </h3>
-            <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.85;">
-              Desbloquea el recetario completo en nuestra tienda oficial.
-            </p>
+            <img
+              id="img-leaf-back"
+              class="page-img"
+              src="/islote-app/web/comunidad/assets/Recetario/rec2.jpeg"
+              alt="Siguiente página escrita"
+              decoding="sync"
+            />
           </div>
         </div>
       </div>
@@ -763,29 +767,83 @@
 
   <script>
     (function () {
-      const BASE_PATH = "/islote-app/web/comunidad/assets/Recetario";
+      // Posibles carpetas donde pueden estar las imágenes (detecta automáticamente la válida)
+      const POSSIBLE_PATHS = [
+        "/islote-app/web/comunidad/assets/Recetario",
+        "assets/Recetario",
+        "web/comunidad/assets/Recetario",
+        "assets/recetario",
+        "Recetario"
+      ];
 
-      // Carga exacta de rec1.jpeg (portada), rec2.jpeg (página izquierda) y rec3.jpeg (página derecha)
-      function attachImageFallback(imgElement, fileName, label) {
-        imgElement.onerror = function () {
-          imgElement.onerror = null;
-          imgElement.style.display = "none";
-          const fallback = document.createElement("div");
-          fallback.className = "img-fallback";
-          fallback.innerHTML = `<strong>${label}</strong><br><small>No se encontró:<br>${BASE_PATH}/${fileName}</small>`;
-          imgElement.parentElement.appendChild(fallback);
-        };
+      const EXTENSIONS = [".jpeg", ".jpg", ".png", ".JPEG", ".JPG"];
+
+      // Almacén en memoria de las imágenes ya precargadas y decodificadas
+      const preloadedAssets = {
+        rec1: "/islote-app/web/comunidad/assets/Recetario/rec1.jpeg",
+        rec2: "/islote-app/web/comunidad/assets/Recetario/rec2.jpeg",
+        rec3: "/islote-app/web/comunidad/assets/Recetario/rec3.jpeg"
+      };
+
+      const imgCover = document.getElementById("img-cover");
+      const imgLeft = document.getElementById("img-left");
+      const imgRight = document.getElementById("img-right");
+      const imgLeafFront = document.getElementById("img-leaf-front");
+      const imgLeafBack = document.getElementById("img-leaf-back");
+
+      // Precarga y decodificación completa de los 3 archivos al iniciar la página
+      function preloadAndDecodeImage(baseName, onReady) {
+        const candidates = [];
+        for (const path of POSSIBLE_PATHS) {
+          for (const ext of EXTENSIONS) {
+            candidates.push(`${path}/${baseName}${ext}`);
+          }
+        }
+
+        let idx = 0;
+        function tryCandidate() {
+          if (idx >= candidates.length) return;
+          const url = candidates[idx];
+          const loader = new Image();
+          loader.src = url;
+
+          loader.onload = function () {
+            preloadedAssets[baseName] = url;
+            if (typeof loader.decode === "function") {
+              loader.decode().then(() => onReady(url)).catch(() => onReady(url));
+            } else {
+              onReady(url);
+            }
+          };
+
+          loader.onerror = function () {
+            idx++;
+            tryCandidate();
+          };
+        }
+
+        tryCandidate();
       }
 
-      attachImageFallback(document.getElementById("img-cover"), "rec1.jpeg", "Portada (rec1.jpeg)");
-      attachImageFallback(document.getElementById("img-left"), "rec2.jpeg", "Página 1 (rec2.jpeg)");
-      attachImageFallback(document.getElementById("img-right"), "rec3.jpeg", "Página 2 (rec3.jpeg)");
-      attachImageFallback(document.getElementById("img-leaf-front"), "rec3.jpeg", "Página 2 (rec3.jpeg)");
+      // Ejecutar precarga inmediata de rec1, rec2 y rec3
+      preloadAndDecodeImage("rec1", (url) => {
+        imgCover.src = url;
+      });
+
+      preloadAndDecodeImage("rec2", (url) => {
+        imgLeft.src = url;
+        imgLeafBack.src = url;
+      });
+
+      preloadAndDecodeImage("rec3", (url) => {
+        imgRight.src = url;
+        imgLeafFront.src = url;
+      });
 
       // Estados del Flipbook:
-      // 0 = Portada cerrada (rec1.jpeg)
-      // 1 = Libro abierto mostrando dos páginas (rec2.jpeg y rec3.jpeg)
-      // 2 = Paywall disparado al intentar avanzar desde rec3.jpeg
+      // 0 = Portada cerrada (rec1)
+      // 1 = Muestra abierta (Pág. 1: rec2 | Pág. 2: rec3)
+      // 2 = Paywall disparado (Pág. 3: rec2 repetida | Pág. 4: rec3 repetida debajo del modal)
       let currentState = 0;
       let isAnimating = false;
 
@@ -794,6 +852,8 @@
       const flippingLeaf = document.getElementById("flipping-leaf");
       const slotLeft = document.getElementById("slot-left");
       const slotRight = document.getElementById("slot-right");
+      const badgeLeft = document.getElementById("badge-left");
+      const badgeRight = document.getElementById("badge-right");
 
       const btnNext = document.getElementById("btn-next-page");
       const btnPrev = document.getElementById("btn-prev-page");
@@ -804,14 +864,19 @@
       const btnClosePaywall = document.getElementById("btn-close-paywall");
       const btnBackPreview = document.getElementById("btn-back-preview");
 
-      // Paso 0 -> 1: Abrir la portada para mostrar rec2.jpeg y rec3.jpeg
+      // Paso 0 -> 1: Abrir la portada (rec1) para mostrar rec2 y rec3
       function openBookToSpread() {
         if (isAnimating || currentState !== 0) return;
         isAnimating = true;
 
-        // Preparamos animación usando la portada como cara frontal de la hoja que se abre
-        const leafFrontImg = document.getElementById("img-leaf-front");
-        leafFrontImg.src = `${BASE_PATH}/rec1.jpeg`;
+        imgLeft.src = preloadedAssets.rec2;
+        imgRight.src = preloadedAssets.rec3;
+        badgeLeft.textContent = "Página 1";
+        badgeRight.textContent = "Página 2";
+
+        // Cara frontal: portada (rec1) | Cara trasera: primera página interior (rec2)
+        imgLeafFront.src = preloadedAssets.rec1;
+        imgLeafBack.src = preloadedAssets.rec2;
 
         coverSingle.classList.add("hidden");
         bookSpread.classList.remove("hidden");
@@ -825,7 +890,6 @@
 
         setTimeout(() => {
           flippingLeaf.classList.remove("active", "turned");
-          leafFrontImg.src = `${BASE_PATH}/rec3.jpeg`;
           currentState = 1;
           spreadIndicator.textContent = "Págs. 1 – 2";
           btnPrev.disabled = false;
@@ -833,10 +897,10 @@
           btnNext.textContent = "Pasar página →";
           introSubtitle.textContent = "Haz clic sobre la página derecha para continuar leyendo el recetario.";
           isAnimating = false;
-        }, 720);
+        }, 760);
       }
 
-      // Paso 1 -> 0: Volver a cerrar el libro en la portada (rec1.jpeg)
+      // Paso 1 -> 0: Volver a cerrar el libro en la portada (rec1)
       function closeBookToCover() {
         if (isAnimating || currentState !== 1) return;
         currentState = 0;
@@ -849,13 +913,18 @@
         introSubtitle.textContent = "Haz clic sobre la portada para abrir el libro y explorar las primeras páginas de nuestras infusiones botánicas.";
       }
 
-      // Paso 1 -> 2: Pasar página desde rec3.jpeg y lanzar el Paywall
+      // Paso 1 -> 2: Pasar página desde rec3 -> repitiendo rec2 y rec3 de fondo bajo el Paywall
       function triggerPageFlipAndPaywall() {
         if (isAnimating || currentState !== 1) return;
         isAnimating = true;
 
-        const leafFrontImg = document.getElementById("img-leaf-front");
-        leafFrontImg.src = `${BASE_PATH}/rec3.jpeg`;
+        // La página derecha debajo ya muestra la siguiente página escrita (rec3)
+        imgLeft.src = preloadedAssets.rec2;
+        imgRight.src = preloadedAssets.rec3;
+
+        // La hoja que gira lleva rec3 por delante y rec2 por detrás (continuidad real de texto)
+        imgLeafFront.src = preloadedAssets.rec3;
+        imgLeafBack.src = preloadedAssets.rec2;
 
         flippingLeaf.classList.add("active");
         requestAnimationFrame(() => {
@@ -866,16 +935,18 @@
 
         setTimeout(() => {
           currentState = 2;
+          badgeLeft.textContent = "Página 3";
+          badgeRight.textContent = "Página 4";
           bookSpread.classList.add("blurred");
           paywallOverlay.classList.add("visible");
           spreadIndicator.textContent = "Págs. 3 – 4 (Bloqueado)";
           btnPrev.disabled = false;
           btnNext.disabled = true;
           isAnimating = false;
-        }, 680);
+        }, 720);
       }
 
-      // Paso 2 -> 1: Cerrar Paywall y volver a las dos páginas abiertas (rec2 y rec3)
+      // Paso 2 -> 1: Cerrar Paywall y volver a las dos páginas abiertas (Págs. 1 – 2)
       function resetFromPaywallToSpread() {
         paywallOverlay.classList.remove("visible");
         bookSpread.classList.remove("blurred");
@@ -884,6 +955,10 @@
         setTimeout(() => {
           flippingLeaf.classList.remove("active");
           currentState = 1;
+          imgLeft.src = preloadedAssets.rec2;
+          imgRight.src = preloadedAssets.rec3;
+          badgeLeft.textContent = "Página 1";
+          badgeRight.textContent = "Página 2";
           spreadIndicator.textContent = "Págs. 1 – 2";
           btnPrev.disabled = false;
           btnNext.disabled = false;
@@ -893,24 +968,21 @@
 
       // Eventos de clic en el libro
       coverSingle.addEventListener("click", openBookToSpread);
-      slotLeft.addEventListener("click", closeBookToCover);
+      slotLeft.addEventListener("click", () => {
+        if (currentState === 2) resetFromPaywallToSpread();
+        else if (currentState === 1) closeBookToCover();
+      });
       slotRight.addEventListener("click", triggerPageFlipAndPaywall);
 
       // Botones inferiores
       btnNext.addEventListener("click", () => {
-        if (currentState === 0) {
-          openBookToSpread();
-        } else if (currentState === 1) {
-          triggerPageFlipAndPaywall();
-        }
+        if (currentState === 0) openBookToSpread();
+        else if (currentState === 1) triggerPageFlipAndPaywall();
       });
 
       btnPrev.addEventListener("click", () => {
-        if (currentState === 2) {
-          resetFromPaywallToSpread();
-        } else if (currentState === 1) {
-          closeBookToCover();
-        }
+        if (currentState === 2) resetFromPaywallToSpread();
+        else if (currentState === 1) closeBookToCover();
       });
 
       // Cierre del modal Paywall
