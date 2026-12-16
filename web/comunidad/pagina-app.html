@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IsloTÉ — Lleva el Reino de IsloTÉ en tu bolsillo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F1E9E1;       /* Fondo principal */
+      --forest-green: #3E5C2C;   /* Titular principal y detalles */
+      --leaf-lime: #74DC52;      /* Acentos brillantes y etiquetas */
+      --earth-brown: #5B3D1C;    /* Subtítulos y bordes oscuros */
+      --amber-gold: #A86C15;     /* Destacado "IsloTÉ" y destellos */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--earth-brown);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+
+    .hero-wrapper {
+      max-width: 1080px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 68px;
+      align-items: center;
+    }
+
+    /* =========================================================
+       MARCO DE MÓVIL CON IFRAME REAL DE LA APP
+       ========================================================= */
+    .phone-column {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 315px;
+      height: 645px;
+      background: #141913;
+      border-radius: 48px;
+      padding: 12px;
+      box-shadow:
+        0 0 0 2px #4c5945,
+        0 0 0 5px #1c221a,
+        0 26px 50px rgba(62, 92, 44, 0.22),
+        0 12px 24px rgba(91, 61, 28, 0.16);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Botones laterales del teléfono */
+    .phone-frame::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 125px;
+      width: 3px;
+      height: 32px;
+      background: #2f382b;
+      border-radius: 3px 0 0 3px;
+      box-shadow: 0 46px 0 #2f382b, 0 92px 0 #2f382b;
+    }
+
+    .phone-frame::after {
+      content: "";
+      position: absolute;
+      right: -7px;
+      top: 155px;
+      width: 3px;
+      height: 68px;
+      background: #2f382b;
+      border-radius: 0 3px 3px 0;
+    }
+
+    /* Isla dinámica superior */
+    .dynamic-island {
+      position: absolute;
+      top: 21px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92px;
+      height: 23px;
+      background: #090b08;
+      border-radius: 20px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+    }
+
+    .dynamic-island span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #1c2b3a;
+      border: 1px solid #2e455c;
+    }
+
+    /* Pantalla que contiene el iframe */
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 37px;
+      overflow: hidden;
+      background: var(--forest-green);
+      position: relative;
+    }
+
+    .phone-screen iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* =========================================================
+       COLUMNA DERECHA: TITULAR, PÍLDORAS Y BOTONES DE TIENDA
+       ========================================================= */
+    .content-column {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .hero-title {
+      position: relative;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(2.8rem, 4.8vw, 4.2rem);
+      line-height: 1.04;
+      color: var(--forest-green);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title .brand-highlight {
+      color: var(--amber-gold);
+    }
+
+    /* Destellos dorados junto al título */
+    .title-sparkles {
+      display: inline-flex;
+      vertical-align: top;
+      margin-left: 6px;
+      margin-top: 2px;
+      color: var(--amber-gold);
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      line-height: 1.55;
+      color: var(--earth-brown);
+      max-width: 520px;
+      font-weight: 500;
+    }
+
+    /* Fila de 4 etiquetas verdes */
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 4px 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      background-color: rgba(116, 220, 82, 0.24);
+      border: 1px solid rgba(62, 92, 44, 0.22);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--forest-green);
+    }
+
+    .pill svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--forest-green);
+    }
+
+    /* Botones oficiales App Store y Google Play */
+    .store-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background-color: #080808;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 1.5px solid #222222;
+      box-shadow: 0 8px 20px rgba(91, 61, 28, 0.14);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .store-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--amber-gold);
+      box-shadow: 0 12px 26px rgba(91, 61, 28, 0.22);
+    }
+
+    .store-btn svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .store-btn-text {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .store-btn-text small {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #d6d6d6;
+      line-height: 1.1;
+      margin-bottom: 2px;
+    }
+
+    .store-btn-text strong {
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    /* =========================================================
+       ADAPTACIÓN A MÓVIL Y TABLET
+       ========================================================= */
+    @media (max-width: 900px) {
+      .hero-wrapper {
+        grid-template-columns: 1fr;
+        gap: 44px;
+        text-align: center;
+      }
+
+      .content-column {
+        align-items: center;
+      }
+
+      .feature-pills,
+      .store-buttons {
+        justify-content: center;
+      }
+
+      .phone-frame {
+        width: 295px;
+        height: 605px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="hero-wrapper">
+    
+    <!-- COLUMNA IZQUIERDA: MÓVIL CON LA APP EN VIVO -->
+    <div class="phone-column">
+      <div class="phone-frame">
+        <div class="dynamic-island"><span></span></div>
+        <div class="phone-screen">
+          <iframe 
+            src="https://aslot11.github.io/islote-app/" 
+            title="App IsloTÉ en vivo"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNA DERECHA: TEXTOS, PÍLDORAS Y BOTONES DE DESCARGA -->
+    <section class="content-column">
+      <h1 class="hero-title">
+        Lleva el Reino de
+        <span class="title-sparkles" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+            <path d="M16 2L19.2 12.8L30 16L19.2 19.2L16 30L12.8 19.2L2 16L12.8 12.8L16 2Z" fill="#C98A2C"/>
+            <path d="M33 24L34.6 29.4L40 31L34.6 32.6L33 38L31.4 32.6L26 31L31.4 29.4L33 24Z" fill="#C98A2C" opacity="0.85"/>
+          </svg>
+        </span>
+        <br>
+        <span class="brand-highlight">IsloTÉ</span> en tu bolsillo
+      </h1>
+
+      <p class="hero-subtitle">
+        Cuida a tu compañero felino, desbloquea atuendos, escanea códigos QR y consulta el Oráculo.
+      </p>
+
+      <!-- PÍLDORAS DE CARACTERÍSTICAS -->
+      <div class="feature-pills">
+        <span class="pill">
+          <!-- Icono Huella -->
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 13.5c-2.33 0-4.5 1.38-4.5 3.5 0 1.38 1.12 2.5 2.5 2.5.85 0 1.5-.35 2-.35s1.15.35 2 .35c1.38 0 2.5-1.12 2.5-2.5 0-2.12-2.17-3.5-4.5-3.5zm-5.5-2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5 3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+          </svg>
+          Mascota virtual
+        </span>
+
+        <span class="pill">
+          <!-- Icono Cámara / QR -->
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 3L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-3.17L15 3H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.65 0-3 1.35-3 3s1.35 3 3 3 3-1.35 3-3-1.35-3-3-3z"/>
+          </svg>
+          Camino QR
+        </span>
+
+        <span class="pill">
+          <!-- Icono Mando -->
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+          </svg>
+          Minijuegos
+        </span>
+
+        <span class="pill">
+          <!-- Icono Oráculo -->
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C7.03 2 3 6.03 3 11c0 3.1 1.57 5.83 3.96 7.45L6 21h12l-.96-2.55C19.43 16.83 21 14.1 21 11c0-4.97-4.03-9-9-9zm-2.5 7.5c-.83 0-1.5-.67-1.5-1.5S8.67 6.5 9.5 6.5 11 7.17 11 8s-.67 1.5-1.5 1.5z"/>
+          </svg>
+          Oráculo IA
+        </span>
+      </div>
+
+      <!-- BOTONES DE TIENDA (AMBOS ENLAZAN A LA PWA) -->
+      <div class="store-buttons">
+        <!-- App Store -->
+        <a href="https://aslot11.github.io/islote-app/" class="store-btn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#ffffff">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+          </svg>
+          <div class="store-btn-text">
+            <small>Consíguelo en el</small>
+            <strong>App Store</strong>
+          </div>
+        </a>
+
+        <!-- Google Play -->
+        <a href="https://aslot11.github.io/islote-app/" class="store-btn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M3.61 1.81L13.79 12 3.61 22.19c-.38-.36-.61-.87-.61-1.44V3.25c0-.57.23-1.08.61-1.44z"/>
+            <path fill="#34A853" d="M16.8 8.99L5.86 2.66l8.64 8.63 2.3-2.3z"/>
+            <path fill="#FBBC05" d="M19.99 10.7L16.8 8.99 14.5 12l2.3 2.3 3.19-1.7c.9-.52.9-1.38 0-1.9z"/>
+            <path fill="#EA4335" d="M5.86 21.34l10.94-6.33-2.3-2.3-8.64 8.63z"/>
+          </svg>
+          <div class="store-btn-text">
+            <small>Disponible en</small>
+            <strong>Google Play</strong>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
