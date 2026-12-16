@@ -417,15 +417,20 @@ document.addEventListener("DOMContentLoaded", () => {
       modal.id = "fangame-modal";
       modal.className = "comm-modal";
       modal.innerHTML = `
-  <div class="comm-modal-card" style="max-width:1040px; width:96%; height:90vh; max-height:90vh; padding:14px; display:flex; flex-direction:column;">
-    <div class="comm-modal-head" style="flex-shrink:0;">
+  <div class="comm-modal-card" style="width:94%; max-width:920px; height:580px; max-height:580px; padding:14px; display:flex; flex-direction:column; margin:auto;">
+    <div class="comm-modal-head" style="flex-shrink:0; margin-bottom:10px;">
       <div>
         <span class="contest-kicker">FANGAME DE LA COMUNIDAD</span>
         <h3 id="fg-modal-title"></h3>
       </div>
       <button type="button" class="icon-close-wix" id="fg-modal-close" aria-label="Cerrar">✕</button>
     </div>
-    <iframe id="fg-modal-iframe" src="" style="width:100%; flex:1; min-height:0; border:1px solid var(--wix-stone); border-radius:14px; background:#0b111e;"></iframe>
+    <iframe
+      id="fg-modal-iframe"
+      src=""
+      style="width:100%; flex:1; height:500px; min-height:0; border:1px solid var(--wix-stone); border-radius:14px; background:#0b111e; display:block;"
+      allow="fullscreen; autoplay">
+    </iframe>
   </div>
 `;
       document.body.appendChild(modal);
